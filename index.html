@@ -9,6 +9,28 @@
       name="description"
       content="Hosam Semry — Software Engineer building, modernizing, and optimizing production systems with Python, Django, DRF, SQL Server, PostgreSQL, React, Redis, Celery, and Docker."
     />
+    <link rel="canonical" href="https://hosamsemry.github.io/Portfolio/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://hosamsemry.github.io/Portfolio/" />
+    <meta property="og:title" content="Hosam Semry — Software Engineer" />
+    <meta
+      property="og:description"
+      content="Software Engineer specializing in high-performance backend systems, distributed integrations, and resilient web & mobile applications."
+    />
+    <meta
+      property="og:image"
+      content="https://hosamsemry.github.io/Portfolio/me.jpeg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Hosam Semry — Software Engineer" />
+    <meta
+      name="twitter:description"
+      content="Software Engineer specializing in high-performance backend systems, distributed integrations, and resilient web & mobile applications."
+    />
+    <meta
+      name="twitter:image"
+      content="https://hosamsemry.github.io/Portfolio/me.jpeg"
+    />
     <!-- Apply saved theme before paint to avoid a flash -->
     <script>
       (function () {
@@ -168,7 +190,8 @@
           color 0.2s ease,
           background 0.2s ease;
       }
-      .nav-links a:hover {
+      .nav-links a:hover,
+      .nav-links a.active {
         color: var(--text);
         background: var(--surface-hover);
       }
@@ -1734,11 +1757,33 @@
           a.addEventListener("click", () => navLinks.classList.remove("active")),
         );
 
-      // Header scroll
+      // Header scroll + active nav link highlight
       const header = document.getElementById("header");
-      const onScroll = () =>
+      const navAnchors = [...navLinks.querySelectorAll('a[href^="#"]')];
+      const navSections = navAnchors
+        .map((a) => ({
+          link: a,
+          section: document.querySelector(a.getAttribute("href")),
+        }))
+        .filter((item) => item.section);
+
+      const onScroll = () => {
         header.classList.toggle("scrolled", window.scrollY > 20);
-      window.addEventListener("scroll", onScroll);
+        const atBottom =
+          window.innerHeight + window.scrollY >=
+          document.documentElement.scrollHeight - 40;
+        let current = null;
+        if (atBottom) {
+          current = navSections[navSections.length - 1]?.link || null;
+        } else {
+          const offset = window.scrollY + 140;
+          for (const { link, section } of navSections) {
+            if (section.offsetTop <= offset) current = link;
+          }
+        }
+        navAnchors.forEach((a) => a.classList.toggle("active", a === current));
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
       onScroll();
 
       // Reveal on scroll (staggered within each grid)
