@@ -57,10 +57,10 @@
           </a>
 
           <ul class="nav-links" id="navLinks">
-            <li><a href="#impact">Impact</a></li>
+            <li><a href="#skills">Skills</a></li>
             <li><a href="#experience">Work</a></li>
             <li><a href="#projects">Projects</a></li>
-            <li><a href="#skills">Skills</a></li>
+            <li><a href="#impact">Impact</a></li>
             <li><a href="#services">Services</a></li>
             <li><a href="#contact">Contact</a></li>
             <li class="mobile-only-nav">
@@ -252,149 +252,136 @@
         </div>
       </section>
 
-      <!-- Interactive Proof of Speed (Before / After) -->
-      <section class="section" id="impact">
+      <!-- Technical Skills -->
+      <section class="section" id="skills">
         <div class="container">
           <div class="section-header reveal">
             <div>
-              <span class="section-eyebrow">01 / Production Proof</span>
-              <h2 class="section-title">Systems Built to Take the Hit</h2>
+              <span class="section-eyebrow">01 / Technical Stack</span>
+              <h2 class="section-title">Skills &amp; Tooling</h2>
             </div>
 
-            <div
-              class="benchmark-toggle"
-              role="group"
-              aria-label="Compare legacy versus optimized system performance"
-            >
+            <div class="skill-filters" role="group" aria-label="Filter skills">
               <button
                 type="button"
-                class="bench-btn"
-                data-mode="legacy"
-                id="benchLegacyBtn"
-                aria-pressed="false"
+                class="filter-btn active"
+                data-filter="all"
               >
-                Before (Legacy)
+                All
+              </button>
+              <button type="button" class="filter-btn" data-filter="backend">
+                Backend
+              </button>
+              <button type="button" class="filter-btn" data-filter="data">
+                Data
               </button>
               <button
                 type="button"
-                class="bench-btn active"
-                data-mode="optimized"
-                id="benchOptBtn"
-                aria-pressed="true"
+                class="filter-btn"
+                data-filter="distributed"
               >
-                After (Optimized)
+                Distributed
+              </button>
+              <button type="button" class="filter-btn" data-filter="frontend">
+                Frontend
+              </button>
+              <button type="button" class="filter-btn" data-filter="security">
+                Security
+              </button>
+              <button type="button" class="filter-btn" data-filter="infra">
+                Infra
               </button>
             </div>
           </div>
 
-          <div
-            class="benchmark-list"
-            id="benchmarkList"
-            data-bench-state="optimized"
-          >
-            <div class="benchmark-row reveal">
-              <div>
-                <h3 class="bench-title">5M+ Row SQL Server Dashboard</h3>
-                <p class="bench-sub">
-                  Indexing, query tuning &amp; Django ORM refactoring
-                </p>
-              </div>
-              <div class="bench-track-wrap">
-                <div class="bench-track">
-                  <div
-                    class="bench-fill"
-                    style="--fill-leg: 98%; --fill-opt: 6%"
-                  ></div>
-                </div>
-                <div class="bench-caption">
-                  <span>Query response time</span>
-                  <span class="bench-state-label" data-leg="Legacy bottleneck" data-opt="Sub-second production"
-                    >Sub-second production</span
-                  >
-                </div>
-              </div>
-              <div class="bench-metric">
-                <div
-                  class="bench-num"
-                  data-leg="~3 min"
-                  data-opt="&lt; 250ms"
-                >
-                  &lt; 250ms
-                </div>
-                <span
-                  class="bench-delta"
-                  data-leg="180,000ms timeout risk"
-                  data-opt="~700x faster"
-                  >~700x faster</span
-                >
+          <div class="skills-grid" id="skillsGrid">
+            <div class="skill-group reveal" data-category="backend">
+              <h3 class="skill-group-title">
+                <span>Backend &amp; APIs</span>
+                <span class="skill-group-num">01</span>
+              </h3>
+              <div class="tag-row">
+                <span class="tag">Python</span>
+                <span class="tag">Django</span>
+                <span class="tag">DRF</span>
+                <span class="tag">Flask</span>
+                <span class="tag">REST APIs</span>
+                <span class="tag">WebSockets</span>
               </div>
             </div>
 
-            <div class="benchmark-row reveal">
-              <div>
-                <h3 class="bench-title">14-Tenant Oil Integration Platform</h3>
-                <p class="bench-sub">
-                  Django/Celery, Redis locks &amp; per-tenant circuit breakers
-                </p>
-              </div>
-              <div class="bench-track-wrap">
-                <div class="bench-track">
-                  <div
-                    class="bench-fill"
-                    style="--fill-leg: 94%; --fill-opt: 10%"
-                  ></div>
-                </div>
-                <div class="bench-caption">
-                  <span>Sync cycle (~4,000 orders/day)</span>
-                  <span class="bench-state-label" data-leg="Serial blocking jobs" data-opt="56 automated tests"
-                    >56 automated tests</span
-                  >
-                </div>
-              </div>
-              <div class="bench-metric">
-                <div class="bench-num" data-leg="10 min" data-opt="20 sec">
-                  20 sec
-                </div>
-                <span
-                  class="bench-delta"
-                  data-leg="Single-tenant failure cascade"
-                  data-opt="30x faster cycles"
-                  >30x faster cycles</span
-                >
+            <div class="skill-group reveal" data-category="data">
+              <h3 class="skill-group-title">
+                <span>Databases &amp; Performance</span>
+                <span class="skill-group-num">02</span>
+              </h3>
+              <div class="tag-row">
+                <span class="tag">SQL Server</span>
+                <span class="tag">PostgreSQL</span>
+                <span class="tag">MySQL</span>
+                <span class="tag">Redis</span>
+                <span class="tag">SQLite</span>
+                <span class="tag">Query Tuning</span>
               </div>
             </div>
 
-            <div class="benchmark-row reveal">
-              <div>
-                <h3 class="bench-title">3,800+ Stations KPI Dashboard</h3>
-                <p class="bench-sub">
-                  Server-side pagination, Redis caching &amp; payload trim
-                </p>
+            <div class="skill-group reveal" data-category="distributed">
+              <h3 class="skill-group-title">
+                <span>Distributed &amp; Industrial</span>
+                <span class="skill-group-num">03</span>
+              </h3>
+              <div class="tag-row">
+                <span class="tag">Celery</span>
+                <span class="tag">Distributed Locks</span>
+                <span class="tag">Circuit Breakers</span>
+                <span class="tag">Modbus / DNP3</span>
+                <span class="tag">SSRS</span>
+                <span class="tag">Failover</span>
               </div>
-              <div class="bench-track-wrap">
-                <div class="bench-track">
-                  <div
-                    class="bench-fill"
-                    style="--fill-leg: 92%; --fill-opt: 8%"
-                  ></div>
-                </div>
-                <div class="bench-caption">
-                  <span>Table load &amp; page weight</span>
-                  <span class="bench-state-label" data-leg="+4.38 MB unused bloat" data-opt="-4.38 MB trimmed/page"
-                    >-4.38 MB trimmed/page</span
-                  >
-                </div>
+            </div>
+
+            <div class="skill-group reveal" data-category="frontend">
+              <h3 class="skill-group-title">
+                <span>Frontend &amp; Mobile</span>
+                <span class="skill-group-num">04</span>
+              </h3>
+              <div class="tag-row">
+                <span class="tag">React</span>
+                <span class="tag">Next.js</span>
+                <span class="tag">TypeScript</span>
+                <span class="tag">Flutter / Dart</span>
+                <span class="tag">Android (Java)</span>
+                <span class="tag">Tailwind</span>
               </div>
-              <div class="bench-metric">
-                <div class="bench-num" data-leg="2.88s" data-opt="127ms">
-                  127ms
-                </div>
-                <span
-                  class="bench-delta"
-                  data-leg="Heavy client render"
-                  data-opt="95% load reduction"
-                  >95% load reduction</span
-                >
+            </div>
+
+            <div class="skill-group reveal" data-category="security">
+              <h3 class="skill-group-title">
+                <span>Security &amp; Auth</span>
+                <span class="skill-group-num">05</span>
+              </h3>
+              <div class="tag-row">
+                <span class="tag">OAuth2</span>
+                <span class="tag">JWT</span>
+                <span class="tag">AES-256-GCM</span>
+                <span class="tag">Fernet</span>
+                <span class="tag">TLS Pinning</span>
+                <span class="tag">OWASP</span>
+              </div>
+            </div>
+
+            <div class="skill-group reveal" data-category="infra">
+              <h3 class="skill-group-title">
+                <span>Infrastructure &amp; Design</span>
+                <span class="skill-group-num">06</span>
+              </h3>
+              <div class="tag-row">
+                <span class="tag">Docker</span>
+                <span class="tag">Linux</span>
+                <span class="tag">Git</span>
+                <span class="tag">AWS S3</span>
+                <span class="tag">Design Patterns</span>
+                <span class="tag">System Design</span>
               </div>
             </div>
           </div>
@@ -714,136 +701,149 @@
         </div>
       </section>
 
-      <!-- Technical Skills -->
-      <section class="section" id="skills">
+      <!-- Interactive Proof of Speed (Before / After) -->
+      <section class="section" id="impact">
         <div class="container">
           <div class="section-header reveal">
             <div>
-              <span class="section-eyebrow">04 / Technical Stack</span>
-              <h2 class="section-title">Skills &amp; Tooling</h2>
+              <span class="section-eyebrow">04 / Production Proof</span>
+              <h2 class="section-title">Systems Built to Take the Hit</h2>
             </div>
 
-            <div class="skill-filters" role="group" aria-label="Filter skills">
+            <div
+              class="benchmark-toggle"
+              role="group"
+              aria-label="Compare legacy versus optimized system performance"
+            >
               <button
                 type="button"
-                class="filter-btn active"
-                data-filter="all"
+                class="bench-btn"
+                data-mode="legacy"
+                id="benchLegacyBtn"
+                aria-pressed="false"
               >
-                All
-              </button>
-              <button type="button" class="filter-btn" data-filter="backend">
-                Backend
-              </button>
-              <button type="button" class="filter-btn" data-filter="data">
-                Data
+                Before (Legacy)
               </button>
               <button
                 type="button"
-                class="filter-btn"
-                data-filter="distributed"
+                class="bench-btn active"
+                data-mode="optimized"
+                id="benchOptBtn"
+                aria-pressed="true"
               >
-                Distributed
-              </button>
-              <button type="button" class="filter-btn" data-filter="frontend">
-                Frontend
-              </button>
-              <button type="button" class="filter-btn" data-filter="security">
-                Security
-              </button>
-              <button type="button" class="filter-btn" data-filter="infra">
-                Infra
+                After (Optimized)
               </button>
             </div>
           </div>
 
-          <div class="skills-grid" id="skillsGrid">
-            <div class="skill-group reveal" data-category="backend">
-              <h3 class="skill-group-title">
-                <span>Backend &amp; APIs</span>
-                <span class="skill-group-num">01</span>
-              </h3>
-              <div class="tag-row">
-                <span class="tag">Python</span>
-                <span class="tag">Django</span>
-                <span class="tag">DRF</span>
-                <span class="tag">Flask</span>
-                <span class="tag">REST APIs</span>
-                <span class="tag">WebSockets</span>
+          <div
+            class="benchmark-list"
+            id="benchmarkList"
+            data-bench-state="optimized"
+          >
+            <div class="benchmark-row reveal">
+              <div>
+                <h3 class="bench-title">5M+ Row SQL Server Dashboard</h3>
+                <p class="bench-sub">
+                  Indexing, query tuning &amp; Django ORM refactoring
+                </p>
+              </div>
+              <div class="bench-track-wrap">
+                <div class="bench-track">
+                  <div
+                    class="bench-fill"
+                    style="--fill-leg: 98%; --fill-opt: 6%"
+                  ></div>
+                </div>
+                <div class="bench-caption">
+                  <span>Query response time</span>
+                  <span class="bench-state-label" data-leg="Legacy bottleneck" data-opt="Sub-second production"
+                    >Sub-second production</span
+                  >
+                </div>
+              </div>
+              <div class="bench-metric">
+                <div
+                  class="bench-num"
+                  data-leg="~3 min"
+                  data-opt="&lt; 250ms"
+                >
+                  &lt; 250ms
+                </div>
+                <span
+                  class="bench-delta"
+                  data-leg="180,000ms timeout risk"
+                  data-opt="~700x faster"
+                  >~700x faster</span
+                >
               </div>
             </div>
 
-            <div class="skill-group reveal" data-category="data">
-              <h3 class="skill-group-title">
-                <span>Databases &amp; Performance</span>
-                <span class="skill-group-num">02</span>
-              </h3>
-              <div class="tag-row">
-                <span class="tag">SQL Server</span>
-                <span class="tag">PostgreSQL</span>
-                <span class="tag">MySQL</span>
-                <span class="tag">Redis</span>
-                <span class="tag">SQLite</span>
-                <span class="tag">Query Tuning</span>
+            <div class="benchmark-row reveal">
+              <div>
+                <h3 class="bench-title">14-Tenant Oil Integration Platform</h3>
+                <p class="bench-sub">
+                  Django/Celery, Redis locks &amp; per-tenant circuit breakers
+                </p>
+              </div>
+              <div class="bench-track-wrap">
+                <div class="bench-track">
+                  <div
+                    class="bench-fill"
+                    style="--fill-leg: 94%; --fill-opt: 10%"
+                  ></div>
+                </div>
+                <div class="bench-caption">
+                  <span>Sync cycle (~4,000 orders/day)</span>
+                  <span class="bench-state-label" data-leg="Serial blocking jobs" data-opt="56 automated tests"
+                    >56 automated tests</span
+                  >
+                </div>
+              </div>
+              <div class="bench-metric">
+                <div class="bench-num" data-leg="10 min" data-opt="20 sec">
+                  20 sec
+                </div>
+                <span
+                  class="bench-delta"
+                  data-leg="Single-tenant failure cascade"
+                  data-opt="30x faster cycles"
+                  >30x faster cycles</span
+                >
               </div>
             </div>
 
-            <div class="skill-group reveal" data-category="distributed">
-              <h3 class="skill-group-title">
-                <span>Distributed &amp; Industrial</span>
-                <span class="skill-group-num">03</span>
-              </h3>
-              <div class="tag-row">
-                <span class="tag">Celery</span>
-                <span class="tag">Distributed Locks</span>
-                <span class="tag">Circuit Breakers</span>
-                <span class="tag">Modbus / DNP3</span>
-                <span class="tag">SSRS</span>
-                <span class="tag">Failover</span>
+            <div class="benchmark-row reveal">
+              <div>
+                <h3 class="bench-title">3,800+ Stations KPI Dashboard</h3>
+                <p class="bench-sub">
+                  Server-side pagination, Redis caching &amp; payload trim
+                </p>
               </div>
-            </div>
-
-            <div class="skill-group reveal" data-category="frontend">
-              <h3 class="skill-group-title">
-                <span>Frontend &amp; Mobile</span>
-                <span class="skill-group-num">04</span>
-              </h3>
-              <div class="tag-row">
-                <span class="tag">React</span>
-                <span class="tag">Next.js</span>
-                <span class="tag">TypeScript</span>
-                <span class="tag">Flutter / Dart</span>
-                <span class="tag">Android (Java)</span>
-                <span class="tag">Tailwind</span>
+              <div class="bench-track-wrap">
+                <div class="bench-track">
+                  <div
+                    class="bench-fill"
+                    style="--fill-leg: 92%; --fill-opt: 8%"
+                  ></div>
+                </div>
+                <div class="bench-caption">
+                  <span>Table load &amp; page weight</span>
+                  <span class="bench-state-label" data-leg="+4.38 MB unused bloat" data-opt="-4.38 MB trimmed/page"
+                    >-4.38 MB trimmed/page</span
+                  >
+                </div>
               </div>
-            </div>
-
-            <div class="skill-group reveal" data-category="security">
-              <h3 class="skill-group-title">
-                <span>Security &amp; Auth</span>
-                <span class="skill-group-num">05</span>
-              </h3>
-              <div class="tag-row">
-                <span class="tag">OAuth2</span>
-                <span class="tag">JWT</span>
-                <span class="tag">AES-256-GCM</span>
-                <span class="tag">Fernet</span>
-                <span class="tag">TLS Pinning</span>
-                <span class="tag">OWASP</span>
-              </div>
-            </div>
-
-            <div class="skill-group reveal" data-category="infra">
-              <h3 class="skill-group-title">
-                <span>Infrastructure &amp; Design</span>
-                <span class="skill-group-num">06</span>
-              </h3>
-              <div class="tag-row">
-                <span class="tag">Docker</span>
-                <span class="tag">Linux</span>
-                <span class="tag">Git</span>
-                <span class="tag">AWS S3</span>
-                <span class="tag">Design Patterns</span>
-                <span class="tag">System Design</span>
+              <div class="bench-metric">
+                <div class="bench-num" data-leg="2.88s" data-opt="127ms">
+                  127ms
+                </div>
+                <span
+                  class="bench-delta"
+                  data-leg="Heavy client render"
+                  data-opt="95% load reduction"
+                  >95% load reduction</span
+                >
               </div>
             </div>
           </div>
