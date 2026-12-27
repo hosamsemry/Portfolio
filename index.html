@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hosam Semry - Software Engineer</title>
+    <title>Hosam Semry — Software Engineer</title>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta
       name="description"
@@ -15,7 +15,7 @@
     <meta property="og:title" content="Hosam Semry — Software Engineer" />
     <meta
       property="og:description"
-      content="Software Engineer specializing in high-performance backend systems, distributed integrations, and resilient web & mobile applications."
+      content="Software Engineer specializing in high-performance backend systems, distributed integrations, and resilient web &amp; mobile applications."
     />
     <meta
       property="og:image"
@@ -25,27 +25,16 @@
     <meta name="twitter:title" content="Hosam Semry — Software Engineer" />
     <meta
       name="twitter:description"
-      content="Software Engineer specializing in high-performance backend systems, distributed integrations, and resilient web & mobile applications."
+      content="Software Engineer specializing in high-performance backend systems, distributed integrations, and resilient web &amp; mobile applications."
     />
     <meta
       name="twitter:image"
       content="https://hosamsemry.github.io/Portfolio/me.jpeg"
     />
-    <!-- Apply saved theme before paint to avoid a flash -->
-    <script>
-      (function () {
-        var t =
-          localStorage.getItem("theme") ||
-          (matchMedia("(prefers-color-scheme: light)").matches
-            ? "light"
-            : "dark");
-        document.documentElement.dataset.theme = t;
-      })();
-    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
       rel="stylesheet"
       crossorigin="anonymous"
     />
@@ -55,1844 +44,1129 @@
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
     />
-    <style>
-      :root {
-        --bg: #090a0d;
-        --surface: rgba(255, 255, 255, 0.035);
-        --surface-hover: rgba(255, 255, 255, 0.065);
-        --border: rgba(255, 255, 255, 0.08);
-        --border-strong: rgba(255, 255, 255, 0.16);
-        --text: #f4f4f5;
-        --text-secondary: #b4b8c2;
-        --text-muted: #7c8290;
-        --header-bg: rgba(9, 10, 13, 0.7);
-        --accent: #38bdf8;
-        --accent-2: #94a3b8;
-        --accent-3: #0284c7;
-        --gradient: linear-gradient(120deg, var(--accent), var(--accent-2));
-        --btn-gradient: linear-gradient(120deg, #0369a1, #334155);
-        --blob-opacity: 0.28;
-        --radius: 20px;
-        --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-        --font-display: "Space Grotesk", "Inter", sans-serif;
-      }
-
-      [data-theme="light"] {
-        --bg: #f5f6f8;
-        --surface: rgba(255, 255, 255, 0.75);
-        --surface-hover: rgba(255, 255, 255, 0.96);
-        --border: rgba(15, 23, 42, 0.08);
-        --border-strong: rgba(15, 23, 42, 0.18);
-        --text: #111318;
-        --text-secondary: #434752;
-        --text-muted: #646a78;
-        --header-bg: rgba(245, 246, 248, 0.78);
-        --accent: #0284c7;
-        --accent-2: #475569;
-        --accent-3: #38bdf8;
-        --blob-opacity: 0.16;
-      }
-
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-
-      html {
-        scroll-behavior: smooth;
-      }
-
-      body {
-        font-family: var(--font-body);
-        background: var(--bg);
-        color: var(--text);
-        overflow-x: hidden;
-        -webkit-font-smoothing: antialiased;
-        transition:
-          background 0.3s ease,
-          color 0.3s ease;
-      }
-
-      a {
-        color: inherit;
-      }
-
-      ::selection {
-        background: var(--accent);
-        color: #090a0d;
-      }
-
-      /* ─── Layout ─── */
-      .container {
-        max-width: 1120px;
-        margin: 0 auto;
-        padding: 0 1.5rem;
-      }
-
-      .grad {
-        background: var(--gradient);
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-      }
-
-      /* ─── Header ─── */
-      header {
-        position: fixed;
-        top: 0;
-        width: 100%;
-        z-index: 1000;
-        transition:
-          background 0.3s ease,
-          border-color 0.3s ease;
-        border-bottom: 1px solid transparent;
-      }
-      header.scrolled {
-        background: var(--header-bg);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
-        border-bottom-color: var(--border);
-      }
-
-      nav {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 1rem 0;
-      }
-
-      .logo {
-        font-family: var(--font-display);
-        font-size: 1.35rem;
-        font-weight: 700;
-        text-decoration: none;
-        letter-spacing: -0.03em;
-      }
-      .logo span {
-        color: var(--accent);
-      }
-
-      .nav-links {
-        display: flex;
-        list-style: none;
-        gap: 0.25rem;
-        padding: 0.3rem;
-        border: 1px solid var(--border);
-        border-radius: 100px;
-        background: var(--surface);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-      }
-      .nav-links a {
-        display: block;
-        color: var(--text-secondary);
-        text-decoration: none;
-        font-size: 0.875rem;
-        font-weight: 500;
-        padding: 0.45rem 0.95rem;
-        border-radius: 100px;
-        transition:
-          color 0.2s ease,
-          background 0.2s ease;
-      }
-      .nav-links a:hover,
-      .nav-links a.active {
-        color: var(--text);
-        background: var(--surface-hover);
-      }
-
-      .nav-actions {
-        display: flex;
-        gap: 0.5rem;
-        align-items: center;
-      }
-      .icon-btn {
-        width: 40px;
-        height: 40px;
-        display: inline-grid;
-        place-items: center;
-        border-radius: 50%;
-        border: 1px solid var(--border);
-        background: var(--surface);
-        color: var(--text-secondary);
-        font-size: 0.95rem;
-        cursor: pointer;
-        text-decoration: none;
-        transition: all 0.2s ease;
-      }
-      .icon-btn:hover {
-        color: var(--text);
-        border-color: var(--border-strong);
-        transform: translateY(-2px);
-      }
-      [data-theme="dark"] .icon-sun,
-      [data-theme="light"] .icon-moon {
-        display: none;
-      }
-
-      .mobile-menu {
-        display: none;
-      }
-
-      /* ─── Hero ─── */
-      .hero {
-        min-height: 100vh;
-        display: flex;
-        align-items: center;
-        padding: 8rem 0 5rem;
-        position: relative;
-        overflow: hidden;
-      }
-
-      .blobs {
-        position: absolute;
-        inset: 0;
-        pointer-events: none;
-      }
-      .blob {
-        position: absolute;
-        border-radius: 50%;
-        filter: blur(90px);
-        opacity: var(--blob-opacity);
-        animation: float 20s ease-in-out infinite;
-      }
-      .blob-1 {
-        width: 520px;
-        height: 520px;
-        background: var(--accent);
-        top: -160px;
-        left: -140px;
-      }
-      .blob-2 {
-        width: 440px;
-        height: 440px;
-        background: var(--accent-2);
-        top: 15%;
-        right: -160px;
-        animation-delay: -7s;
-      }
-      .blob-3 {
-        width: 380px;
-        height: 380px;
-        background: var(--accent-3);
-        bottom: -160px;
-        left: 35%;
-        opacity: calc(var(--blob-opacity) * 0.55);
-        animation-delay: -14s;
-      }
-      @keyframes float {
-        0%,
-        100% {
-          transform: translate(0, 0) scale(1);
-        }
-        33% {
-          transform: translate(70px, -50px) scale(1.1);
-        }
-        66% {
-          transform: translate(-50px, 40px) scale(0.92);
-        }
-      }
-
-      /* Subtle dotted texture over the glow */
-      .hero::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background-image: radial-gradient(
-          var(--border-strong) 1px,
-          transparent 1px
-        );
-        background-size: 28px 28px;
-        mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
-        -webkit-mask-image: radial-gradient(
-          ellipse at center,
-          black 30%,
-          transparent 75%
-        );
-        pointer-events: none;
-      }
-
-      .hero-content {
-        display: grid;
-        grid-template-columns: 1fr auto;
-        gap: 4rem;
-        align-items: center;
-        position: relative;
-        z-index: 1;
-      }
-
-      .pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.55rem;
-        font-size: 0.8rem;
-        font-weight: 500;
-        color: var(--text-secondary);
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 100px;
-        padding: 0.4rem 0.9rem;
-        margin-bottom: 1.75rem;
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-      }
-      .pill-dot {
-        width: 8px;
-        height: 8px;
-        background: #22c55e;
-        border-radius: 50%;
-        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6);
-        animation: pulse 2s infinite;
-      }
-      @keyframes pulse {
-        70% {
-          box-shadow: 0 0 0 8px rgba(34, 197, 94, 0);
-        }
-        100% {
-          box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
-        }
-      }
-
-      .hero h1 {
-        font-family: var(--font-display);
-        font-size: clamp(2.6rem, 6.5vw, 5.2rem);
-        font-weight: 700;
-        line-height: 1.02;
-        letter-spacing: -0.045em;
-        margin-bottom: 1.5rem;
-      }
-
-      .hero-desc {
-        font-size: 1.1rem;
-        color: var(--text-secondary);
-        line-height: 1.7;
-        max-width: 540px;
-        margin-bottom: 2.25rem;
-      }
-
-      .hero-buttons {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.75rem;
-      }
-
-      .hero-image-wrap {
-        position: relative;
-        padding: 3px;
-        border-radius: 32px;
-        background: var(--gradient);
-        transform: rotate(3deg);
-        transition: transform 0.4s ease;
-        box-shadow: 0 30px 80px -20px rgba(56, 189, 248, 0.3);
-      }
-      .hero-image-wrap:hover {
-        transform: rotate(0deg) scale(1.02);
-      }
-      .hero-image {
-        width: 300px;
-        height: 370px;
-        object-fit: cover;
-        border-radius: 29px;
-        display: block;
-      }
-
-      /* ─── Buttons ─── */
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        padding: 0.85rem 1.5rem;
-        border-radius: 100px;
-        font-family: var(--font-body);
-        font-size: 0.925rem;
-        font-weight: 600;
-        text-decoration: none;
-        transition: all 0.2s ease;
-        cursor: pointer;
-        border: 1px solid transparent;
-      }
-      .btn-primary {
-        background: var(--btn-gradient);
-        color: #fff;
-        box-shadow: 0 10px 30px -10px rgba(2, 132, 199, 0.55);
-      }
-      .btn-primary:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 16px 40px -10px rgba(2, 132, 199, 0.72);
-      }
-      .btn-ghost {
-        background: var(--surface);
-        color: var(--text);
-        border-color: var(--border-strong);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-      }
-      .btn-ghost:hover {
-        background: var(--surface-hover);
-        transform: translateY(-2px);
-      }
-      .btn i {
-        font-size: 0.85em;
-        transition: transform 0.2s ease;
-      }
-      .btn:hover .fa-arrow-right {
-        transform: translateX(3px);
-      }
-
-      /* ─── Sections ─── */
-      section {
-        padding: 6rem 0;
-        position: relative;
-      }
-
-      .section-head {
-        margin-bottom: 3rem;
-      }
-      .section-eyebrow {
-        display: inline-block;
-        font-size: 0.8rem;
-        font-weight: 600;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        margin-bottom: 0.9rem;
-      }
-      .section-title {
-        font-family: var(--font-display);
-        font-size: clamp(2rem, 4.5vw, 3.2rem);
-        font-weight: 700;
-        letter-spacing: -0.035em;
-        line-height: 1.1;
-      }
-      .section-subtitle {
-        color: var(--text-muted);
-        font-size: 1.05rem;
-        margin-top: 0.9rem;
-        max-width: 520px;
-      }
-
-      /* ─── Glass card (shared by all bento tiles) ─── */
-      .card {
-        position: relative;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        padding: 1.75rem;
-        overflow: hidden;
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        transition:
-          transform 0.3s ease,
-          border-color 0.3s ease,
-          background 0.3s ease;
-      }
-      .card::before {
-        content: "";
-        position: absolute;
-        top: -40%;
-        right: -40%;
-        width: 80%;
-        height: 80%;
-        background: radial-gradient(
-          circle,
-          rgba(56, 189, 248, 0.16),
-          transparent 70%
-        );
-        opacity: 0;
-        transition: opacity 0.4s ease;
-        pointer-events: none;
-      }
-      .card:hover {
-        transform: translateY(-4px);
-        border-color: var(--border-strong);
-        background: var(--surface-hover);
-      }
-      .card:hover::before {
-        opacity: 1;
-      }
-
-      .bento {
-        display: grid;
-        gap: 1rem;
-      }
-
-      /* ─── About ─── */
-      .about-content {
-        max-width: 720px;
-      }
-      .about-content p {
-        font-size: 1.08rem;
-        color: var(--text-secondary);
-        line-height: 1.8;
-        margin-bottom: 1.25rem;
-      }
-      .about-content .btn {
-        margin-top: 0.75rem;
-      }
-
-      /* ─── Skills ─── */
-      .skills-bento {
-        grid-template-columns: repeat(3, 1fr);
-      }
-      .span-2 {
-        grid-column: span 2;
-      }
-      .tile-icon {
-        width: 44px;
-        height: 44px;
-        display: grid;
-        place-items: center;
-        border-radius: 12px;
-        background: linear-gradient(
-          135deg,
-          rgba(56, 189, 248, 0.16),
-          rgba(148, 163, 184, 0.14)
-        );
-        border: 1px solid var(--border);
-        color: var(--accent);
-        font-size: 1.05rem;
-        margin-bottom: 1.25rem;
-      }
-      .card h3 {
-        font-family: var(--font-display);
-        font-size: 1.15rem;
-        font-weight: 600;
-        letter-spacing: -0.02em;
-        margin-bottom: 0.9rem;
-      }
-      .chips {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.45rem;
-      }
-      .chip {
-        font-size: 0.78rem;
-        font-weight: 500;
-        color: var(--text-secondary);
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 100px;
-        padding: 0.3rem 0.75rem;
-      }
-
-      /* ─── Projects, Education & Services ─── */
-      .projects-bento,
-      .education-bento,
-      .services-bento {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .service-card {
-        display: flex;
-        flex-direction: column;
-        gap: 0.9rem;
-        padding: 2rem;
-      }
-      .service-card .tile-icon {
-        margin-bottom: 0.25rem;
-      }
-      .service-card h3 {
-        font-size: 1.3rem;
-        margin-bottom: 0;
-      }
-      .service-desc {
-        font-size: 0.95rem;
-        color: var(--text-secondary);
-        line-height: 1.65;
-        flex: 1;
-      }
-      .service-action {
-        margin-top: 0.5rem;
-        padding-top: 1rem;
-        border-top: 1px solid var(--border);
-        display: flex;
-        flex-wrap: wrap;
-        gap: 1rem;
-      }
-      .project {
-        display: flex;
-        flex-direction: column;
-        gap: 1rem;
-        padding: 2rem;
-        min-height: 300px;
-      }
-      .project-top {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-      .project-num {
-        font-family: var(--font-display);
-        font-size: 0.9rem;
-        font-weight: 600;
-        color: var(--text-muted);
-      }
-      .project-arrow {
-        color: var(--text-muted);
-        transition:
-          transform 0.3s ease,
-          color 0.3s ease;
-      }
-      .project:hover .project-arrow {
-        transform: rotate(-45deg);
-        color: var(--accent);
-      }
-      .project h3 {
-        font-size: 1.5rem;
-        margin-bottom: 0;
-      }
-      .project-description {
-        font-size: 0.95rem;
-        color: var(--text-secondary);
-        line-height: 1.7;
-        flex: 1;
-      }
-      .project-links {
-        display: flex;
-        gap: 1.25rem;
-        padding-top: 1rem;
-        border-top: 1px solid var(--border);
-      }
-      .project-link {
-        font-size: 0.875rem;
-        font-weight: 600;
-        color: var(--text-secondary);
-        text-decoration: none;
-        display: inline-flex;
-        align-items: center;
-        gap: 0.4rem;
-        transition: color 0.2s ease;
-        position: relative;
-        z-index: 1;
-      }
-      .project-link:hover {
-        color: var(--accent);
-      }
-
-      /* ─── Experience ─── */
-      .timeline {
-        position: relative;
-        padding-left: 2.25rem;
-      }
-      .timeline::before {
-        content: "";
-        position: absolute;
-        left: 7px;
-        top: 8px;
-        bottom: 8px;
-        width: 2px;
-        background: linear-gradient(
-          to bottom,
-          var(--accent),
-          var(--accent-2),
-          transparent
-        );
-        border-radius: 2px;
-      }
-      .timeline-item {
-        position: relative;
-        margin-bottom: 1.25rem;
-      }
-      .timeline-item::before {
-        content: "";
-        position: absolute;
-        left: calc(-2.25rem + 1px);
-        top: 2rem;
-        width: 14px;
-        height: 14px;
-        border-radius: 50%;
-        background: var(--bg);
-        border: 3px solid var(--accent);
-        box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.15);
-      }
-      .timeline-meta {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 0.6rem 1rem;
-        margin-bottom: 0.5rem;
-      }
-      .timeline-date {
-        font-size: 0.78rem;
-        font-weight: 600;
-        color: var(--text-secondary);
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 100px;
-        padding: 0.25rem 0.7rem;
-      }
-      .timeline-company {
-        font-size: 0.9rem;
-        font-weight: 600;
-      }
-      .timeline-item h3 {
-        font-size: 1.3rem;
-        margin-bottom: 1rem;
-      }
-      .timeline-bullets {
-        list-style: none;
-        display: flex;
-        flex-direction: column;
-        gap: 0.6rem;
-      }
-      .timeline-bullets li {
-        font-size: 0.95rem;
-        color: var(--text-secondary);
-        line-height: 1.65;
-        padding-left: 1.4rem;
-        position: relative;
-      }
-      .timeline-bullets li::before {
-        content: "";
-        position: absolute;
-        left: 0;
-        top: 0.65em;
-        width: 8px;
-        height: 2px;
-        background: var(--gradient);
-      }
-      .timeline-tech {
-        margin-top: 1.25rem;
-      }
-      .timeline-tech a {
-        color: var(--accent);
-        text-decoration: none;
-        font-weight: 600;
-        font-size: 0.85rem;
-        margin-left: 0.25rem;
-      }
-
-      /* ─── Contact ─── */
-      .cta {
-        position: relative;
-        padding: 2px;
-        border-radius: 28px;
-        background: var(--gradient);
-      }
-      .cta-inner {
-        position: relative;
-        border-radius: 26px;
-        background: var(--bg);
-        padding: 3.5rem 2.75rem;
-        overflow: hidden;
-      }
-      .cta-inner::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background:
-          radial-gradient(
-            circle at 20% 0%,
-            rgba(56, 189, 248, 0.18),
-            transparent 50%
-          ),
-          radial-gradient(
-            circle at 80% 100%,
-            rgba(148, 163, 184, 0.14),
-            transparent 50%
-          );
-        pointer-events: none;
-      }
-      .cta-inner > * {
-        position: relative;
-      }
-      .cta-grid {
-        display: grid;
-        grid-template-columns: 1fr 1.05fr;
-        gap: 3rem;
-        align-items: start;
-      }
-      .cta .section-title {
-        font-size: clamp(2rem, 4.5vw, 3.2rem);
-      }
-      .cta .section-subtitle {
-        margin: 1rem 0 2rem;
-      }
-      .contact-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.75rem;
-      }
-      .contact-form {
-        display: flex;
-        flex-direction: column;
-        gap: 0.9rem;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        padding: 1.75rem;
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-      }
-      .form-row {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 0.9rem;
-      }
-      .form-field {
-        display: flex;
-        flex-direction: column;
-        gap: 0.4rem;
-      }
-      .form-field label {
-        font-size: 0.8rem;
-        font-weight: 500;
-        color: var(--text-secondary);
-      }
-      .form-input {
-        width: 100%;
-        padding: 0.75rem 0.95rem;
-        border-radius: 12px;
-        border: 1px solid var(--border-strong);
-        background: var(--bg);
-        color: var(--text);
-        font-family: var(--font-body);
-        font-size: 0.925rem;
-        transition:
-          border-color 0.2s ease,
-          box-shadow 0.2s ease;
-      }
-      .form-input:focus {
-        outline: none;
-        border-color: var(--accent);
-        box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
-      }
-      .form-input option {
-        background: var(--bg);
-        color: var(--text);
-      }
-      textarea.form-input {
-        resize: vertical;
-        min-height: 110px;
-      }
-      .form-status {
-        font-size: 0.85rem;
-        min-height: 1.2em;
-        color: var(--text-secondary);
-      }
-      .form-status.success {
-        color: #22c55e;
-      }
-      .form-status.error {
-        color: #f43f5e;
-      }
-
-      /* ─── Footer ─── */
-      footer {
-        padding: 2rem 0 2.5rem;
-      }
-      .footer-inner {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 1rem;
-      }
-      .footer-copy {
-        font-size: 0.85rem;
-        color: var(--text-muted);
-      }
-      .footer-links {
-        display: flex;
-        gap: 0.5rem;
-      }
-
-      /* ─── Scroll Animations ─── */
-      .reveal {
-        opacity: 0;
-        translate: 0 24px;
-        transition:
-          opacity 0.7s ease,
-          translate 0.7s ease,
-          transform 0.3s ease,
-          border-color 0.3s ease,
-          background 0.3s ease;
-      }
-      .reveal.visible {
-        opacity: 1;
-        translate: 0 0;
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        *,
-        *::before,
-        *::after {
-          animation: none !important;
-          transition: none !important;
-        }
-        .reveal {
-          opacity: 1;
-          translate: none;
-        }
-      }
-
-      /* ─── Responsive ─── */
-      @media (max-width: 900px) {
-        .hero-content {
-          grid-template-columns: 1fr;
-          gap: 3rem;
-        }
-        .hero-image-wrap {
-          order: -1;
-          justify-self: start;
-        }
-        .hero-image {
-          width: 180px;
-          height: 220px;
-        }
-        .skills-bento,
-        .projects-bento {
-          grid-template-columns: repeat(2, 1fr);
-        }
-        .cta-grid {
-          grid-template-columns: 1fr;
-          gap: 2rem;
-        }
-      }
-
-      @media (max-width: 760px) {
-        .nav-links {
-          display: none;
-        }
-        .nav-links.active {
-          display: flex;
-          flex-direction: column;
-          position: absolute;
-          top: 70px;
-          left: 1.5rem;
-          right: 1.5rem;
-          border-radius: var(--radius);
-          padding: 0.75rem;
-          background: var(--header-bg);
-          backdrop-filter: blur(20px);
-          -webkit-backdrop-filter: blur(20px);
-        }
-        .nav-links.active a {
-          padding: 0.8rem 1rem;
-          border-radius: 12px;
-        }
-        .mobile-menu {
-          display: inline-grid;
-        }
-        .nav-github {
-          display: none;
-        }
-      }
-
-      @media (max-width: 640px) {
-        section {
-          padding: 4.5rem 0;
-        }
-        .span-2 {
-          grid-column: span 1;
-        }
-        .skills-bento,
-        .projects-bento,
-        .education-bento,
-        .services-bento,
-        .form-row {
-          grid-template-columns: 1fr;
-        }
-        .cta-inner {
-          padding: 2.5rem 1.25rem;
-        }
-        .footer-inner {
-          flex-direction: column;
-          text-align: center;
-        }
-      }
-    </style>
+    <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
     <!-- Header -->
-    <header id="header">
+    <header class="site-header" id="siteHeader">
       <div class="container">
-        <nav>
-          <a href="#home" class="logo">Hosam</a>
+        <nav class="nav-bar" aria-label="Primary">
+          <a href="#top" class="brand">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span>Hosam Semry</span>
+          </a>
+
           <ul class="nav-links" id="navLinks">
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#experience">Experience</a></li>
+            <li><a href="#impact">Impact</a></li>
+            <li><a href="#experience">Work</a></li>
             <li><a href="#projects">Projects</a></li>
+            <li><a href="#skills">Skills</a></li>
             <li><a href="#services">Services</a></li>
             <li><a href="#contact">Contact</a></li>
+            <li class="mobile-only-nav">
+              <a href="./assets/HosamSemry-SoftwareEngineer.pdf" download
+                >Download CV</a
+              >
+            </li>
           </ul>
+
           <div class="nav-actions">
             <a
-              href="https://github.com/hosamsemry"
-              target="_blank"
-              class="icon-btn nav-github"
-              aria-label="GitHub"
-              ><i class="fab fa-github"></i
-            ></a>
-            <button
-              class="icon-btn"
-              id="themeToggle"
-              aria-label="Toggle theme"
+              href="./assets/HosamSemry-SoftwareEngineer.pdf"
+              class="nav-cv"
+              download
             >
-              <i class="fas fa-moon icon-moon"></i>
-              <i class="fas fa-sun icon-sun"></i>
+              <i class="fas fa-download" aria-hidden="true"></i>
+              <span>CV</span>
+            </a>
+            <button
+              type="button"
+              class="btn-stress-nav"
+              id="navStressBtn"
+              aria-label="Run interactive stress test in hero sandbox"
+            >
+              <i class="fas fa-bolt" aria-hidden="true"></i>
+              <span>Stress Test</span>
             </button>
-            <button class="icon-btn mobile-menu" id="mobileMenu" aria-label="Menu">
-              <i class="fas fa-bars"></i>
+            <button
+              type="button"
+              class="mobile-menu-btn"
+              id="mobileMenuBtn"
+              aria-label="Open navigation menu"
+              aria-expanded="false"
+              aria-controls="navLinks"
+            >
+              <svg
+                class="menu-icon menu-icon-open"
+                width="18"
+                height="18"
+                viewBox="0 0 18 18"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M2.25 4.5H15.75M2.25 9H15.75M2.25 13.5H15.75"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <svg
+                class="menu-icon menu-icon-close"
+                width="18"
+                height="18"
+                viewBox="0 0 18 18"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M4 4L14 14M14 4L4 14"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <span class="menu-btn-label">Menu</span>
             </button>
           </div>
         </nav>
       </div>
     </header>
 
-    <!-- Hero -->
-    <section id="home" class="hero">
-      <div class="blobs" aria-hidden="true">
-        <div class="blob blob-1"></div>
-        <div class="blob blob-2"></div>
-        <div class="blob blob-3"></div>
-      </div>
-      <div class="container">
-        <div class="hero-content">
-          <div class="hero-text">
-            <div class="pill">
-              <span class="pill-dot"></span>Maadi, Egypt · Software Engineer
+    <main id="top">
+      <!-- Hero + Kinetic Physics Sandbox -->
+      <section class="hero" aria-label="Introduction">
+        <div class="container">
+          <div class="hero-top">
+            <div>
+              <p class="hero-kicker">
+                Maadi, Egypt &middot; <strong>Software Engineer</strong>
+              </p>
+              <h1 class="hero-title">
+                Hosam<br />
+                Semry
+              </h1>
+              <p class="hero-subtitle">
+                I build and optimize <em>high-performance backend systems</em>,
+                distributed integrations, and resilient web &amp; mobile apps
+                &mdash; turning 3-minute bottlenecks into sub-250ms production
+                pipelines.
+              </p>
+              <div class="hero-cta-row">
+                <a href="#projects" class="btn btn-primary">
+                  <span>View Projects</span>
+                  <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                </a>
+                <a
+                  href="./assets/HosamSemry-SoftwareEngineer.pdf"
+                  class="btn btn-secondary"
+                  download
+                >
+                  <i class="fas fa-download" aria-hidden="true"></i>
+                  <span>Download Resume</span>
+                </a>
+                <a href="#contact" class="btn btn-ghost">Get In Touch</a>
+              </div>
             </div>
-            <h1>
-              Hi, I'm <span class="grad">Hosam</span>.<br />
-            </h1>
-            <p class="hero-desc">
-              Software Engineer specializing in high-performance backend
-              systems, distributed integrations, and resilient web &amp; mobile
-              applications.
-            </p>
-            <div class="hero-buttons">
-              <a href="#projects" class="btn btn-primary"
-                >View Projects <i class="fas fa-arrow-right"></i
-              ></a>
-              <a href="#contact" class="btn btn-ghost">Get In Touch</a>
-            </div>
-          </div>
-          <div class="hero-image-wrap">
-            <img src="./me.jpeg" alt="Hosam Semry" class="hero-image" />
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- About -->
-    <section id="about">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-eyebrow grad">About</span>
-          <h2 class="section-title">Building things that matter</h2>
+            <figure class="hero-portrait-card">
+              <img
+                src="./me.jpeg"
+                alt="Portrait of Hosam Semry"
+                class="hero-portrait"
+              />
+              <figcaption class="hero-portrait-meta">
+                <span>CAIRO &middot; UTC+2</span>
+                <span class="status-online">OPEN TO WORK</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Interactive 2D Physics & Stress-Test Arena -->
+          <div class="sandbox-shell" id="sandboxShell">
+            <div class="sandbox-bar">
+              <div class="sandbox-label">
+                <span class="sandbox-badge">Interactive Stack Sandbox</span>
+                <span aria-hidden="true">/</span>
+                <span>Drag &amp; toss any block, or fire a live load burst</span>
+              </div>
+              <div class="sandbox-controls">
+                <button
+                  type="button"
+                  class="ctrl-btn is-primary"
+                  id="stressTestBtn"
+                >
+                  <i class="fas fa-bolt" aria-hidden="true"></i>
+                  <span>Run Stress Test</span>
+                </button>
+                <button
+                  type="button"
+                  class="ctrl-btn"
+                  id="zeroGravityBtn"
+                  aria-pressed="false"
+                >
+                  <i class="fas fa-circle-notch" aria-hidden="true"></i>
+                  <span>Zero-G</span>
+                </button>
+                <button type="button" class="ctrl-btn" id="resetSandboxBtn">
+                  <i class="fas fa-rotate-right" aria-hidden="true"></i>
+                  <span>Reset</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="sandbox-viewport" id="sandboxViewport">
+              <canvas
+                id="physicsCanvas"
+                aria-label="Interactive physics playground with draggable technology blocks and stress-test request particles"
+              ></canvas>
+              <div class="sandbox-callout" id="sandboxCallout">
+                Tip: <strong>Grab &amp; throw</strong> any pill or click
+                <strong>Run Stress Test</strong>
+              </div>
+            </div>
+
+            <div class="sandbox-footer">
+              <div class="telemetry-group">
+                <span class="telemetry-item">
+                  <span>PROCESSED</span>
+                  <span class="telemetry-val lime" id="telRequests"
+                    >4,000 REQ/DAY</span
+                  >
+                </span>
+                <span class="telemetry-item">
+                  <span>AVG LATENCY</span>
+                  <span class="telemetry-val" id="telLatency">127ms</span>
+                </span>
+                <span class="telemetry-item">
+                  <span>DROPPED</span>
+                  <span class="telemetry-val ok" id="telDropped">0</span>
+                </span>
+              </div>
+              <span class="telemetry-status" id="telStatus">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="telStatusText">READY &middot; 12 MODULES ONLINE</span>
+              </span>
+            </div>
+          </div>
         </div>
-        <div class="about-content reveal">
-          <p>
-            Software Engineer with professional experience building,
-            modernizing, and optimizing production systems using Python, Django,
-            Django REST Framework, SQL Server, PostgreSQL, React, Redis, Celery,
-            and Docker.
-          </p>
-          <p>
-            Experienced in backend architecture, database performance
-            engineering, distributed processing, multi-tenant external-system
-            integrations, industrial data pipelines, mobile hardware
-            integration, system reliability, and application security — backed
-            by a strong foundation in software architecture, databases, Linux,
-            networking, and system design.
-          </p>
-          <a
-            href="./assets/HosamSemry-SoftwareEngineer.pdf"
-            class="btn btn-primary"
-            download
+      </section>
+
+      <!-- Interactive Proof of Speed (Before / After) -->
+      <section class="section" id="impact">
+        <div class="container">
+          <div class="section-header reveal">
+            <div>
+              <span class="section-eyebrow">01 / Production Proof</span>
+              <h2 class="section-title">Systems Built to Take the Hit</h2>
+            </div>
+
+            <div
+              class="benchmark-toggle"
+              role="group"
+              aria-label="Compare legacy versus optimized system performance"
+            >
+              <button
+                type="button"
+                class="bench-btn"
+                data-mode="legacy"
+                id="benchLegacyBtn"
+                aria-pressed="false"
+              >
+                Before (Legacy)
+              </button>
+              <button
+                type="button"
+                class="bench-btn active"
+                data-mode="optimized"
+                id="benchOptBtn"
+                aria-pressed="true"
+              >
+                After (Optimized)
+              </button>
+            </div>
+          </div>
+
+          <div
+            class="benchmark-list"
+            id="benchmarkList"
+            data-bench-state="optimized"
           >
-            <i class="fas fa-download"></i> Download Resume
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Skills -->
-    <section id="skills">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-eyebrow grad">Expertise</span>
-          <h2 class="section-title">Technical Skills</h2>
-          <p class="section-subtitle">
-            Technologies and tools I work with regularly.
-          </p>
-        </div>
-
-        <div class="bento skills-bento">
-          <div class="card reveal">
-            <div class="tile-icon"><i class="fas fa-server"></i></div>
-            <h3>Backend &amp; APIs</h3>
-            <div class="chips">
-              <span class="chip">Python</span><span class="chip">Django</span
-              ><span class="chip">DRF</span><span class="chip">Flask</span
-              ><span class="chip">REST APIs</span
-              ><span class="chip">WebSockets</span>
-            </div>
-          </div>
-          <div class="card reveal">
-            <div class="tile-icon"><i class="fas fa-database"></i></div>
-            <h3>Databases &amp; Performance</h3>
-            <div class="chips">
-              <span class="chip">SQL Server</span
-              ><span class="chip">PostgreSQL</span><span class="chip">MySQL</span
-              ><span class="chip">Redis</span><span class="chip">SQLite</span
-              ><span class="chip">Query Tuning</span>
-            </div>
-          </div>
-          <div class="card reveal">
-            <div class="tile-icon"><i class="fas fa-gears"></i></div>
-            <h3>Distributed &amp; Industrial</h3>
-            <div class="chips">
-              <span class="chip">Celery</span
-              ><span class="chip">Distributed Locks</span
-              ><span class="chip">Circuit Breakers</span
-              ><span class="chip">Modbus / DNP3</span
-              ><span class="chip">SSRS</span><span class="chip">Failover</span>
-            </div>
-          </div>
-          <div class="card reveal">
-            <div class="tile-icon"><i class="fas fa-palette"></i></div>
-            <h3>Frontend &amp; Mobile</h3>
-            <div class="chips">
-              <span class="chip">React</span><span class="chip">Next.js</span
-              ><span class="chip">TypeScript</span
-              ><span class="chip">Flutter / Dart</span
-              ><span class="chip">Android (Java)</span
-              ><span class="chip">Tailwind</span>
-            </div>
-          </div>
-          <div class="card reveal">
-            <div class="tile-icon"><i class="fas fa-shield-halved"></i></div>
-            <h3>Security &amp; Auth</h3>
-            <div class="chips">
-              <span class="chip">OAuth2</span><span class="chip">JWT</span
-              ><span class="chip">AES-256-GCM</span
-              ><span class="chip">Fernet</span
-              ><span class="chip">TLS Pinning</span><span class="chip">OWASP</span>
-            </div>
-          </div>
-          <div class="card reveal">
-            <div class="tile-icon"><i class="fas fa-screwdriver-wrench"></i></div>
-            <h3>Infrastructure &amp; Design</h3>
-            <div class="chips">
-              <span class="chip">Docker</span><span class="chip">Linux</span
-              ><span class="chip">Git</span><span class="chip">AWS S3</span
-              ><span class="chip">Design Patterns</span
-              ><span class="chip">System Design</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Experience -->
-    <section id="experience">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-eyebrow grad">Career</span>
-          <h2 class="section-title">Experience</h2>
-          <p class="section-subtitle">Where I've worked and what I've built.</p>
-        </div>
-
-        <div class="timeline">
-          <div class="card timeline-item reveal">
-            <div class="timeline-meta">
-              <span class="timeline-date">Jan 2026 – Present</span>
-              <span class="timeline-company grad">Global Technical Services</span>
-            </div>
-            <h3>Software Engineer</h3>
-            <ul class="timeline-bullets">
-              <li>
-                Cut dashboard query latency from ~3 minutes to under 250ms
-                (~700x) on a 5M+ record SQL Server database through indexing,
-                query tuning, and Django ORM refactoring.
-              </li>
-              <li>
-                Independently re-architected a legacy integration service into a
-                multi-tenant Django/Celery platform for 14 oil distribution
-                companies (~4,000 orders/day), cutting each cycle from 10
-                minutes to 20 seconds using Redis distributed locks, per-tenant
-                circuit breakers, Fernet-encrypted credentials, and a pluggable
-                Adapter/Factory provider layer backed by 56 automated tests.
-              </li>
-              <li>
-                Reduced station-table load time by 95% (2.88s → 127ms) and cut
-                4.38 MB of unused assets per page across 3,800+ stations via
-                server-side pagination, Redis caching, and KPI dashboard
-                redesigns.
-              </li>
-              <li>
-                Architected a fault-tolerant SCADA-to-ERP pipeline and SSRS
-                reporting engine (Modbus/DNP3 → SAP/MII) with Active/Standby
-                failover, automating daily billing, 5-minute maintenance
-                triggers, and 10 engineering reports.
-              </li>
-              <li>
-                Built an offline-resilient Android/Java hardware bridge for PAX
-                Smart POS terminals and Bluebird UHF RFID sleds with AES-256-GCM
-                encrypted SQLite sync, 4G TLS certificate pinning, and
-                signature-gated IPC.
-              </li>
-            </ul>
-            <div class="chips timeline-tech">
-              <span class="chip">Python</span
-              ><span class="chip">Django / DRF</span
-              ><span class="chip">Celery</span><span class="chip">Redis</span
-              ><span class="chip">SQL Server</span
-              ><span class="chip">Java / Android</span
-              ><span class="chip">SSRS</span>
-            </div>
-          </div>
-
-          <div class="card timeline-item reveal">
-            <div class="timeline-meta">
-              <span class="timeline-date">May 2025 – Dec 2025</span>
-              <span class="timeline-company grad">Al-Alanda</span>
-            </div>
-            <h3>Full-Stack Developer</h3>
-            <ul class="timeline-bullets">
-              <li>
-                Developed and launched a multilingual showcase website
-                supporting Arabic and English.
-              </li>
-              <li>
-                Optimized backend performance by implementing in-memory caching
-                for a large, rarely changing product catalog, reducing redundant
-                database hits.
-              </li> 
-            </ul>
-            <div class="chips timeline-tech">
-              <span class="chip">Python</span><span class="chip">Django</span
-              ><span class="chip">django-parler</span
-              ><span class="chip">Bootstrap</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Education -->
-    <section id="education">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-eyebrow grad">Background</span>
-          <h2 class="section-title">Education</h2>
-        </div>
-
-        <div class="bento education-bento">
-          <div class="card reveal">
-            <div class="timeline-meta">
-              <span class="timeline-date">Sep 2019 – Jun 2024</span>
-              <span class="timeline-company grad">Mansoura University</span>
-            </div>
-            <h3>Bachelor's Degree in Computer Engineering</h3>
-          </div>
-
-          <div class="card reveal">
-            <div class="timeline-meta">
-              <span class="timeline-date">Nov 2024 – Apr 2025</span>
-              <span class="timeline-company grad"
-                >Information Technology Institute (ITI)</span
-              >
-            </div>
-            <h3>Python Full Stack Web Development</h3>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Projects -->
-    <section id="projects">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-eyebrow grad">Side Projects</span>
-          <h2 class="section-title">Featured Projects</h2>
-          <p class="section-subtitle">A selection of recent builds.</p>
-        </div>
-
-        <div class="bento projects-bento">
-          <div class="card project reveal">
-            <div class="project-top">
-              <span class="project-num">01</span>
-              <i class="fas fa-arrow-right project-arrow"></i>
-            </div>
-            <h3>Club Management System</h3>
-            <p class="project-description">
-              Full-stack Club Management System with role-based authorization
-              covering sales, tickets, events, inventory, and reporting.
-              Features a unified transactions and analytics module with advanced
-              filtering and data export, Celery background jobs, DRF APIs, and a
-              React frontend containerized with Docker.
-            </p>
-            <div class="chips">
-              <span class="chip">Django</span><span class="chip">DRF</span
-              ><span class="chip">PostgreSQL</span><span class="chip">Redis</span
-              ><span class="chip">Celery</span><span class="chip">React</span
-              ><span class="chip">Docker</span>
-            </div>
-            <div class="project-links">
-              <a
-                href="https://github.com/hosamsemry/club-api"
-                target="_blank"
-                class="project-link"
-                ><i class="fab fa-github"></i> Backend</a
-              >
-              <a
-                href="https://github.com/hosamsemry/Club-UI"
-                target="_blank"
-                class="project-link"
-                ><i class="fab fa-github"></i> Frontend</a
-              >
-            </div>
-          </div>
-
-          <div class="card project reveal">
-            <div class="project-top">
-              <span class="project-num">02</span>
-              <i class="fas fa-arrow-right project-arrow"></i>
-            </div>
-            <h3>Webify — Multi-Vendor E-Commerce</h3>
-            <p class="project-description">
-              ITI Graduation Project. Multi-vendor e-commerce platform with
-              dedicated administrator and seller dashboards, REST APIs built
-              with Django REST Framework, Paymob online payment processing, JWT
-              and Google authentication, and a React/Redux frontend.
-            </p>
-            <div class="chips">
-              <span class="chip">Django REST Framework</span
-              ><span class="chip">PostgreSQL</span><span class="chip">JWT</span
-              ><span class="chip">Google Auth</span
-              ><span class="chip">React</span><span class="chip">Redux</span
-              ><span class="chip">Bootstrap</span>
-            </div>
-            <div class="project-links">
-              <a
-                href="https://webify-front.onrender.com/"
-                target="_blank"
-                class="project-link"
-                ><i class="fas fa-arrow-up-right-from-square"></i> Live Site</a
-              >
-              <a
-                href="https://github.com/FatmaMahmoudElraey/ITI_Grad_Project"
-                target="_blank"
-                class="project-link"
-                ><i class="fab fa-github"></i> View Code</a
-              >
-            </div>
-          </div>
-
-          <div class="card project reveal">
-            <div class="project-top">
-              <span class="project-num">03</span>
-              <i class="fas fa-arrow-right project-arrow"></i>
-            </div>
-            <h3>Paydial — Offline-First Personal Finance</h3>
-            <p class="project-description">
-              Private, offline-first mobile budgeting app aligned with custom
-              payday cycles. Built with Clean Architecture, exact 64-bit integer
-              financial math, SQLCipher-encrypted local SQLite storage,
-              biometric/PBKDF2 PIN lock, AES-256-GCM encrypted backups, and full
-              Arabic/English RTL localization.
-            </p>
-            <div class="chips">
-              <span class="chip">Flutter</span><span class="chip">Dart</span
-              ><span class="chip">Riverpod</span><span class="chip">Drift</span
-              ><span class="chip">SQLCipher</span
-              ><span class="chip">AES-256-GCM</span
-              ><span class="chip">Clean Architecture</span>
-            </div>
-            <div class="project-links">
-              <a
-                href="https://github.com/hosamsemry/Paydial"
-                target="_blank"
-                class="project-link"
-                ><i class="fab fa-github"></i> View Code</a
-              >
-            </div>
-          </div>
-
-          <div class="card project reveal">
-            <div class="project-top">
-              <span class="project-num">04</span>
-              <i class="fas fa-arrow-right project-arrow"></i>
-            </div>
-            <h3>Ask-hs — Community Q&amp;A Platform</h3>
-            <p class="project-description">
-              Community-driven Q&amp;A platform supporting user following,
-              question posting, and answer voting, with real-time notifications
-              built on Django Channels, Daphne, Redis, and PostgreSQL.
-            </p>
-            <div class="chips">
-              <span class="chip">Django</span><span class="chip">DRF</span
-              ><span class="chip">Django Channels</span
-              ><span class="chip">Redis</span><span class="chip">Daphne</span
-              ><span class="chip">PostgreSQL</span>
-            </div>
-            <div class="project-links">
-              <a
-                href="https://ask-hs.onrender.com/"
-                target="_blank"
-                class="project-link"
-                ><i class="fas fa-arrow-up-right-from-square"></i> Live Site</a
-              >
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Services -->
-    <section id="services">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-eyebrow grad">Freelance &amp; Consulting</span>
-          <h2 class="section-title">Services</h2>
-          <p class="section-subtitle">
-            Available for freelance projects, custom websites, and technical
-            problem-solving.
-          </p>
-        </div>
-
-        <div class="bento services-bento">
-          <div class="card service-card reveal">
-            <div class="tile-icon"><i class="fas fa-globe"></i></div>
-            <h3>Websites &amp; Portfolios</h3>
-            <p class="service-desc">
-              Fast, responsive personal portfolios, landing pages, and bilingual
-              (Arabic/English) showcase websites tailored to your brand.
-            </p>
-            <div class="chips">
-              <span class="chip">Portfolios</span
-              ><span class="chip">Landing Pages</span
-              ><span class="chip">Bilingual AR/EN</span
-              ><span class="chip">Responsive UI</span>
-            </div>
-            <div class="service-action">
-              <a
-                href="#contact"
-                class="project-link service-inquire"
-                data-service="Website / Portfolio"
-                ><i class="fas fa-arrow-right"></i> Inquire via Form</a
-              >
-              <a
-                href="https://wa.me/201092155992?text=Hi%20Hosam%2C%20I%27m%20interested%20in%20building%20a%20Website%20%2F%20Portfolio."
-                target="_blank"
-                class="project-link"
-                ><i class="fab fa-whatsapp"></i> WhatsApp</a
-              >
-            </div>
-          </div>
-
-          <div class="card service-card reveal">
-            <div class="tile-icon"><i class="fas fa-layer-group"></i></div>
-            <h3>Full-Stack Web Apps &amp; APIs</h3>
-            <p class="service-desc">
-              End-to-end web applications, admin dashboards, REST APIs,
-              authentication, background jobs, and payment or third-party
-              integrations.
-            </p>
-            <div class="chips">
-              <span class="chip">Django &amp; DRF</span
-              ><span class="chip">React / Next.js</span
-              ><span class="chip">PostgreSQL / SQL Server</span
-              ><span class="chip">Docker</span>
-            </div>
-            <div class="service-action">
-              <a
-                href="#contact"
-                class="project-link service-inquire"
-                data-service="Full-Stack Web App / API"
-                ><i class="fas fa-arrow-right"></i> Inquire via Form</a
-              >
-              <a
-                href="https://wa.me/201092155992?text=Hi%20Hosam%2C%20I%27m%20interested%20in%20a%20Full-Stack%20Web%20App%20%2F%20API%20project."
-                target="_blank"
-                class="project-link"
-                ><i class="fab fa-whatsapp"></i> WhatsApp</a
-              >
-            </div>
-          </div>
-
-          <div class="card service-card reveal">
-            <div class="tile-icon">
-              <i class="fas fa-screwdriver-wrench"></i>
-            </div>
-            <h3>Bug Fixing &amp; Performance</h3>
-            <p class="service-desc">
-              Debugging production issues, speeding up slow SQL and Django
-              queries, implementing Redis caching and pagination, and cleaning
-              up legacy codebases.
-            </p>
-            <div class="chips">
-              <span class="chip">Bug Fixes</span
-              ><span class="chip">SQL Optimization</span
-              ><span class="chip">Redis Caching</span
-              ><span class="chip">Refactoring</span>
-            </div>
-            <div class="service-action">
-              <a
-                href="#contact"
-                class="project-link service-inquire"
-                data-service="Bug Fixing & Optimization"
-                ><i class="fas fa-arrow-right"></i> Inquire via Form</a
-              >
-              <a
-                href="https://wa.me/201092155992?text=Hi%20Hosam%2C%20I%20need%20help%20with%20Bug%20Fixing%20%2F%20Performance%20Optimization."
-                target="_blank"
-                class="project-link"
-                ><i class="fab fa-whatsapp"></i> WhatsApp</a
-              >
-            </div>
-          </div>
-
-          <div class="card service-card reveal">
-            <div class="tile-icon">
-              <i class="fas fa-mobile-screen-button"></i>
-            </div>
-            <h3>Mobile Applications</h3>
-            <p class="service-desc">
-              Cross-platform Flutter apps with offline-first encrypted storage,
-              clean mobile UX, and full Arabic/English RTL localization.
-            </p>
-            <div class="chips">
-              <span class="chip">Flutter</span
-              ><span class="chip">Android &amp; iOS</span
-              ><span class="chip">Offline-First</span
-              ><span class="chip">SQLite</span>
-            </div>
-            <div class="service-action">
-              <a
-                href="#contact"
-                class="project-link service-inquire"
-                data-service="Mobile App"
-                ><i class="fas fa-arrow-right"></i> Inquire via Form</a
-              >
-              <a
-                href="https://wa.me/201092155992?text=Hi%20Hosam%2C%20I%27m%20interested%20in%20building%20a%20Mobile%20App."
-                target="_blank"
-                class="project-link"
-                ><i class="fab fa-whatsapp"></i> WhatsApp</a
-              >
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section id="contact">
-      <div class="container">
-        <div class="cta reveal">
-          <div class="cta-inner">
-            <div class="cta-grid">
+            <div class="benchmark-row reveal">
               <div>
-                <span class="section-eyebrow grad">Contact</span>
-                <h2 class="section-title">
-                  Let's build <span class="grad">together</span>
-                </h2>
-                <p class="section-subtitle">
-                  Based in Maadi, Egypt. Open to full-time roles, freelance
-                  projects, websites, portfolios, and bug-fixing work.
+                <h3 class="bench-title">5M+ Row SQL Server Dashboard</h3>
+                <p class="bench-sub">
+                  Indexing, query tuning &amp; Django ORM refactoring
                 </p>
-                <div class="contact-actions">
-                  <a
-                    id="whatsappCta"
-                    href="https://wa.me/201092155992?text=Hi%20Hosam%2C%20I%27d%20like%20to%20discuss%20a%20project%20with%20you."
-                    target="_blank"
-                    class="btn btn-primary"
-                    ><i class="fab fa-whatsapp"></i> WhatsApp</a
-                  >
-                  <a
-                    id="emailCta"
-                    href="mailto:semryhosam@gmail.com?subject=Project%20Inquiry"
-                    class="btn btn-ghost"
-                    ><i class="fas fa-envelope"></i> semryhosam@gmail.com</a
-                  >
-                  <a href="tel:+201092155992" class="btn btn-ghost"
-                    ><i class="fas fa-phone"></i> +20 109 215 5992</a
-                  >
-                  <a
-                    href="https://www.linkedin.com/in/hosam-semry"
-                    target="_blank"
-                    class="btn btn-ghost"
-                    ><i class="fab fa-linkedin"></i> LinkedIn</a
-                  >
-                  <a
-                    href="https://github.com/hosamsemry"
-                    target="_blank"
-                    class="btn btn-ghost"
-                    ><i class="fab fa-github"></i> GitHub</a
+              </div>
+              <div class="bench-track-wrap">
+                <div class="bench-track">
+                  <div
+                    class="bench-fill"
+                    style="--fill-leg: 98%; --fill-opt: 6%"
+                  ></div>
+                </div>
+                <div class="bench-caption">
+                  <span>Query response time</span>
+                  <span class="bench-state-label" data-leg="Legacy bottleneck" data-opt="Sub-second production"
+                    >Sub-second production</span
                   >
                 </div>
               </div>
-
-              <form id="contactForm" class="contact-form">
-                <input
-                  type="checkbox"
-                  name="botcheck"
-                  style="display: none"
-                  tabindex="-1"
-                  autocomplete="off"
-                />
-                <div class="form-row">
-                  <div class="form-field">
-                    <label for="contactName">Name</label>
-                    <input
-                      id="contactName"
-                      name="name"
-                      type="text"
-                      class="form-input"
-                      placeholder="Your name"
-                      required
-                    />
-                  </div>
-                  <div class="form-field">
-                    <label for="contactEmail">Email</label>
-                    <input
-                      id="contactEmail"
-                      name="email"
-                      type="email"
-                      class="form-input"
-                      placeholder="you@example.com"
-                      required
-                    />
-                  </div>
-                </div>
-                <div class="form-field">
-                  <label for="contactService">What do you need?</label>
-                  <select
-                    id="contactService"
-                    name="service"
-                    class="form-input"
-                  >
-                    <option value="Website / Portfolio">
-                      Website / Portfolio
-                    </option>
-                    <option value="Full-Stack Web App / API">
-                      Full-Stack Web App / API
-                    </option>
-                    <option value="Bug Fixing & Optimization">
-                      Bug Fixing &amp; Performance Optimization
-                    </option>
-                    <option value="Mobile App">Mobile Application</option>
-                    <option value="Full-Time Opportunity">
-                      Full-Time Opportunity
-                    </option>
-                    <option value="Other">Other</option>
-                  </select>
-                </div>
-                <div class="form-field">
-                  <label for="contactMessage">Project Details</label>
-                  <textarea
-                    id="contactMessage"
-                    name="message"
-                    class="form-input"
-                    placeholder="Tell me about your project, timeline, or bug..."
-                    required
-                  ></textarea>
-                </div>
-                <button
-                  type="submit"
-                  id="contactSubmit"
-                  class="btn btn-primary"
-                  style="justify-content: center"
+              <div class="bench-metric">
+                <div
+                  class="bench-num"
+                  data-leg="~3 min"
+                  data-opt="&lt; 250ms"
                 >
-                  <i class="fas fa-paper-plane"></i> Send Message
-                </button>
-                <div id="formStatus" class="form-status" role="status"></div>
-              </form>
+                  &lt; 250ms
+                </div>
+                <span
+                  class="bench-delta"
+                  data-leg="180,000ms timeout risk"
+                  data-opt="~700x faster"
+                  >~700x faster</span
+                >
+              </div>
+            </div>
+
+            <div class="benchmark-row reveal">
+              <div>
+                <h3 class="bench-title">14-Tenant Oil Integration Platform</h3>
+                <p class="bench-sub">
+                  Django/Celery, Redis locks &amp; per-tenant circuit breakers
+                </p>
+              </div>
+              <div class="bench-track-wrap">
+                <div class="bench-track">
+                  <div
+                    class="bench-fill"
+                    style="--fill-leg: 94%; --fill-opt: 10%"
+                  ></div>
+                </div>
+                <div class="bench-caption">
+                  <span>Sync cycle (~4,000 orders/day)</span>
+                  <span class="bench-state-label" data-leg="Serial blocking jobs" data-opt="56 automated tests"
+                    >56 automated tests</span
+                  >
+                </div>
+              </div>
+              <div class="bench-metric">
+                <div class="bench-num" data-leg="10 min" data-opt="20 sec">
+                  20 sec
+                </div>
+                <span
+                  class="bench-delta"
+                  data-leg="Single-tenant failure cascade"
+                  data-opt="30x faster cycles"
+                  >30x faster cycles</span
+                >
+              </div>
+            </div>
+
+            <div class="benchmark-row reveal">
+              <div>
+                <h3 class="bench-title">3,800+ Stations KPI Dashboard</h3>
+                <p class="bench-sub">
+                  Server-side pagination, Redis caching &amp; payload trim
+                </p>
+              </div>
+              <div class="bench-track-wrap">
+                <div class="bench-track">
+                  <div
+                    class="bench-fill"
+                    style="--fill-leg: 92%; --fill-opt: 8%"
+                  ></div>
+                </div>
+                <div class="bench-caption">
+                  <span>Table load &amp; page weight</span>
+                  <span class="bench-state-label" data-leg="+4.38 MB unused bloat" data-opt="-4.38 MB trimmed/page"
+                    >-4.38 MB trimmed/page</span
+                  >
+                </div>
+              </div>
+              <div class="bench-metric">
+                <div class="bench-num" data-leg="2.88s" data-opt="127ms">
+                  127ms
+                </div>
+                <span
+                  class="bench-delta"
+                  data-leg="Heavy client render"
+                  data-opt="95% load reduction"
+                  >95% load reduction</span
+                >
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <!-- About, Experience & Education -->
+      <section class="section" id="experience">
+        <div class="container">
+          <div class="section-header reveal">
+            <div>
+              <span class="section-eyebrow">02 / Experience</span>
+              <h2 class="section-title">Where I&rsquo;ve Built &amp; Shipped</h2>
+            </div>
+            <p class="section-desc">
+              Production engineering across backend architecture, industrial
+              data pipelines, and full-stack delivery.
+            </p>
+          </div>
+
+          <p class="about-lead reveal">
+            Software Engineer experienced in
+            <strong>backend architecture, database performance engineering,
+            distributed processing, multi-tenant integrations, industrial
+            SCADA pipelines, mobile hardware bridges, and application
+            security</strong>
+            &mdash; grounded in computer engineering, Linux, networking, and
+            system design.
+          </p>
+
+          <div class="experience-list">
+            <article class="exp-row reveal">
+              <div>
+                <p class="exp-date">Jan 2026 &ndash; Present</p>
+                <h3 class="exp-company">Global Technical Services</h3>
+                <p class="exp-location">Egypt</p>
+              </div>
+              <div>
+                <h4 class="exp-role">Software Engineer</h4>
+                <ul class="exp-bullets">
+                  <li>
+                    Cut dashboard query latency from <strong>~3 minutes to under 250ms (~700x)</strong>
+                    on a 5M+ record SQL Server database through indexing, query
+                    tuning, and Django ORM refactoring.
+                  </li>
+                  <li>
+                    Independently re-architected a legacy integration service
+                    into a <strong>multi-tenant Django/Celery platform</strong>
+                    for 14 oil distribution companies (~4,000 orders/day),
+                    cutting each cycle from <strong>10 minutes to 20 seconds</strong>
+                    using Redis distributed locks, per-tenant circuit breakers,
+                    Fernet-encrypted credentials, and a pluggable Adapter/Factory
+                    layer backed by 56 automated tests.
+                  </li>
+                  <li>
+                    Reduced station-table load time by <strong>95% (2.88s &rarr; 127ms)</strong>
+                    and cut <strong>4.38 MB</strong> of unused assets per page
+                    across 3,800+ stations via server-side pagination, Redis
+                    caching, and KPI dashboard redesigns.
+                  </li>
+                  <li>
+                    Architected a fault-tolerant <strong>SCADA-to-ERP pipeline</strong>
+                    and SSRS reporting engine (Modbus/DNP3 &rarr; SAP/MII) with
+                    Active/Standby failover, automating daily billing, 5-minute
+                    maintenance triggers, and 10 engineering reports.
+                  </li>
+                  <li>
+                    Built an offline-resilient <strong>Android/Java hardware bridge</strong>
+                    for PAX Smart POS terminals and Bluebird UHF RFID sleds with
+                    AES-256-GCM encrypted SQLite sync, 4G TLS certificate
+                    pinning, and signature-gated IPC.
+                  </li>
+                </ul>
+                <div class="tag-row">
+                  <span class="tag">Python</span>
+                  <span class="tag">Django / DRF</span>
+                  <span class="tag">Celery</span>
+                  <span class="tag">Redis</span>
+                  <span class="tag">SQL Server</span>
+                  <span class="tag">Java / Android</span>
+                  <span class="tag">SSRS</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="exp-row reveal">
+              <div>
+                <p class="exp-date">May 2025 &ndash; Dec 2025</p>
+                <h3 class="exp-company">Al-Alanda</h3>
+                <p class="exp-location">Egypt</p>
+              </div>
+              <div>
+                <h4 class="exp-role">Full-Stack Developer</h4>
+                <ul class="exp-bullets">
+                  <li>
+                    Developed and launched a <strong>multilingual showcase website</strong>
+                    supporting Arabic and English.
+                  </li>
+                  <li>
+                    Optimized backend performance by implementing
+                    <strong>in-memory caching</strong> for a large, rarely
+                    changing product catalog, reducing redundant database hits.
+                  </li>
+                </ul>
+                <div class="tag-row">
+                  <span class="tag">Python</span>
+                  <span class="tag">Django</span>
+                  <span class="tag">django-parler</span>
+                  <span class="tag">Bootstrap</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Education -->
+          <div class="edu-grid reveal" id="education">
+            <div class="edu-item">
+              <div class="edu-meta">
+                <span class="edu-school">Mansoura University</span>
+                <span>Sep 2019 &ndash; Jun 2024</span>
+              </div>
+              <h3 class="edu-degree">
+                Bachelor&rsquo;s Degree in Computer Engineering
+              </h3>
+            </div>
+            <div class="edu-item">
+              <div class="edu-meta">
+                <span class="edu-school"
+                  >Information Technology Institute (ITI)</span
+                >
+                <span>Nov 2024 &ndash; Apr 2025</span>
+              </div>
+              <h3 class="edu-degree">Python Full Stack Web Development</h3>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Projects -->
+      <section class="section" id="projects">
+        <div class="container">
+          <div class="section-header reveal">
+            <div>
+              <span class="section-eyebrow">03 / Selected Builds</span>
+              <h2 class="section-title">Featured Projects</h2>
+            </div>
+            <p class="section-desc">
+              End-to-end web, API, and offline-first mobile applications built
+              for real-world reliability.
+            </p>
+          </div>
+
+          <div class="projects-grid">
+            <article class="project-card reveal">
+              <div class="project-head">
+                <span class="project-num">01</span>
+                <span class="project-type">Full-Stack &middot; Dockerized</span>
+              </div>
+              <h3 class="project-title">Club Management System</h3>
+              <p class="project-desc">
+                Full-stack Club Management System with role-based authorization
+                covering sales, tickets, events, inventory, and reporting.
+                Features a unified transactions and analytics module with
+                advanced filtering and data export, Celery background jobs, DRF
+                APIs, and a React frontend containerized with Docker.
+              </p>
+              <div class="tag-row">
+                <span class="tag">Django</span>
+                <span class="tag">DRF</span>
+                <span class="tag">PostgreSQL</span>
+                <span class="tag">Redis</span>
+                <span class="tag">Celery</span>
+                <span class="tag">React</span>
+                <span class="tag">Docker</span>
+              </div>
+              <div class="project-links">
+                <a
+                  href="https://github.com/hosamsemry/club-api"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-action"
+                >
+                  <i class="fab fa-github" aria-hidden="true"></i>
+                  <span>Backend</span>
+                </a>
+                <a
+                  href="https://github.com/hosamsemry/Club-UI"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-action"
+                >
+                  <i class="fab fa-github" aria-hidden="true"></i>
+                  <span>Frontend</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="project-card reveal">
+              <div class="project-head">
+                <span class="project-num">02</span>
+                <span class="project-type">ITI Graduation Project</span>
+              </div>
+              <h3 class="project-title">Webify &mdash; Multi-Vendor E-Commerce</h3>
+              <p class="project-desc">
+                Multi-vendor e-commerce platform with dedicated administrator
+                and seller dashboards, REST APIs built with Django REST
+                Framework, Paymob online payment processing, JWT and Google
+                authentication, and a React/Redux frontend.
+              </p>
+              <div class="tag-row">
+                <span class="tag">Django REST Framework</span>
+                <span class="tag">PostgreSQL</span>
+                <span class="tag">JWT</span>
+                <span class="tag">Google Auth</span>
+                <span class="tag">React</span>
+                <span class="tag">Redux</span>
+                <span class="tag">Bootstrap</span>
+              </div>
+              <div class="project-links">
+                <a
+                  href="https://webify-front.onrender.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-action"
+                >
+                  <i
+                    class="fas fa-arrow-up-right-from-square"
+                    aria-hidden="true"
+                  ></i>
+                  <span>Live Site</span>
+                </a>
+                <a
+                  href="https://github.com/FatmaMahmoudElraey/ITI_Grad_Project"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-action"
+                >
+                  <i class="fab fa-github" aria-hidden="true"></i>
+                  <span>View Code</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="project-card reveal">
+              <div class="project-head">
+                <span class="project-num">03</span>
+                <span class="project-type">Mobile &middot; Encrypted</span>
+              </div>
+              <h3 class="project-title">
+                Paydial &mdash; Offline-First Personal Finance
+              </h3>
+              <p class="project-desc">
+                Private, offline-first mobile budgeting app aligned with custom
+                payday cycles. Built with Clean Architecture, exact 64-bit
+                integer financial math, SQLCipher-encrypted local SQLite
+                storage, biometric/PBKDF2 PIN lock, AES-256-GCM encrypted
+                backups, and full Arabic/English RTL localization.
+              </p>
+              <div class="tag-row">
+                <span class="tag">Flutter</span>
+                <span class="tag">Dart</span>
+                <span class="tag">Riverpod</span>
+                <span class="tag">Drift</span>
+                <span class="tag">SQLCipher</span>
+                <span class="tag">AES-256-GCM</span>
+                <span class="tag">Clean Architecture</span>
+              </div>
+              <div class="project-links">
+                <a
+                  href="https://github.com/hosamsemry/Paydial"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-action"
+                >
+                  <i class="fab fa-github" aria-hidden="true"></i>
+                  <span>View Code</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="project-card reveal">
+              <div class="project-head">
+                <span class="project-num">04</span>
+                <span class="project-type">Real-Time &middot; WebSockets</span>
+              </div>
+              <h3 class="project-title">Ask-hs &mdash; Community Q&amp;A</h3>
+              <p class="project-desc">
+                Community-driven Q&amp;A platform supporting user following,
+                question posting, and answer voting, with real-time
+                notifications built on Django Channels, Daphne, Redis, and
+                PostgreSQL.
+              </p>
+              <div class="tag-row">
+                <span class="tag">Django</span>
+                <span class="tag">DRF</span>
+                <span class="tag">Django Channels</span>
+                <span class="tag">Redis</span>
+                <span class="tag">Daphne</span>
+                <span class="tag">PostgreSQL</span>
+              </div>
+              <div class="project-links">
+                <a
+                  href="https://ask-hs.onrender.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-action"
+                >
+                  <i
+                    class="fas fa-arrow-up-right-from-square"
+                    aria-hidden="true"
+                  ></i>
+                  <span>Live Site</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Technical Skills -->
+      <section class="section" id="skills">
+        <div class="container">
+          <div class="section-header reveal">
+            <div>
+              <span class="section-eyebrow">04 / Technical Stack</span>
+              <h2 class="section-title">Skills &amp; Tooling</h2>
+            </div>
+
+            <div class="skill-filters" role="group" aria-label="Filter skills">
+              <button
+                type="button"
+                class="filter-btn active"
+                data-filter="all"
+              >
+                All
+              </button>
+              <button type="button" class="filter-btn" data-filter="backend">
+                Backend
+              </button>
+              <button type="button" class="filter-btn" data-filter="data">
+                Data
+              </button>
+              <button
+                type="button"
+                class="filter-btn"
+                data-filter="distributed"
+              >
+                Distributed
+              </button>
+              <button type="button" class="filter-btn" data-filter="frontend">
+                Frontend
+              </button>
+              <button type="button" class="filter-btn" data-filter="security">
+                Security
+              </button>
+              <button type="button" class="filter-btn" data-filter="infra">
+                Infra
+              </button>
+            </div>
+          </div>
+
+          <div class="skills-grid" id="skillsGrid">
+            <div class="skill-group reveal" data-category="backend">
+              <h3 class="skill-group-title">
+                <span>Backend &amp; APIs</span>
+                <span class="skill-group-num">01</span>
+              </h3>
+              <div class="tag-row">
+                <span class="tag">Python</span>
+                <span class="tag">Django</span>
+                <span class="tag">DRF</span>
+                <span class="tag">Flask</span>
+                <span class="tag">REST APIs</span>
+                <span class="tag">WebSockets</span>
+              </div>
+            </div>
+
+            <div class="skill-group reveal" data-category="data">
+              <h3 class="skill-group-title">
+                <span>Databases &amp; Performance</span>
+                <span class="skill-group-num">02</span>
+              </h3>
+              <div class="tag-row">
+                <span class="tag">SQL Server</span>
+                <span class="tag">PostgreSQL</span>
+                <span class="tag">MySQL</span>
+                <span class="tag">Redis</span>
+                <span class="tag">SQLite</span>
+                <span class="tag">Query Tuning</span>
+              </div>
+            </div>
+
+            <div class="skill-group reveal" data-category="distributed">
+              <h3 class="skill-group-title">
+                <span>Distributed &amp; Industrial</span>
+                <span class="skill-group-num">03</span>
+              </h3>
+              <div class="tag-row">
+                <span class="tag">Celery</span>
+                <span class="tag">Distributed Locks</span>
+                <span class="tag">Circuit Breakers</span>
+                <span class="tag">Modbus / DNP3</span>
+                <span class="tag">SSRS</span>
+                <span class="tag">Failover</span>
+              </div>
+            </div>
+
+            <div class="skill-group reveal" data-category="frontend">
+              <h3 class="skill-group-title">
+                <span>Frontend &amp; Mobile</span>
+                <span class="skill-group-num">04</span>
+              </h3>
+              <div class="tag-row">
+                <span class="tag">React</span>
+                <span class="tag">Next.js</span>
+                <span class="tag">TypeScript</span>
+                <span class="tag">Flutter / Dart</span>
+                <span class="tag">Android (Java)</span>
+                <span class="tag">Tailwind</span>
+              </div>
+            </div>
+
+            <div class="skill-group reveal" data-category="security">
+              <h3 class="skill-group-title">
+                <span>Security &amp; Auth</span>
+                <span class="skill-group-num">05</span>
+              </h3>
+              <div class="tag-row">
+                <span class="tag">OAuth2</span>
+                <span class="tag">JWT</span>
+                <span class="tag">AES-256-GCM</span>
+                <span class="tag">Fernet</span>
+                <span class="tag">TLS Pinning</span>
+                <span class="tag">OWASP</span>
+              </div>
+            </div>
+
+            <div class="skill-group reveal" data-category="infra">
+              <h3 class="skill-group-title">
+                <span>Infrastructure &amp; Design</span>
+                <span class="skill-group-num">06</span>
+              </h3>
+              <div class="tag-row">
+                <span class="tag">Docker</span>
+                <span class="tag">Linux</span>
+                <span class="tag">Git</span>
+                <span class="tag">AWS S3</span>
+                <span class="tag">Design Patterns</span>
+                <span class="tag">System Design</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Freelance Services -->
+      <section class="section" id="services">
+        <div class="container">
+          <div class="section-header reveal">
+            <div>
+              <span class="section-eyebrow">05 / Freelance &amp; Consulting</span>
+              <h2 class="section-title">Services</h2>
+            </div>
+            <p class="section-desc">
+              Available for freelance builds, custom websites, performance
+              audits, and technical problem-solving.
+            </p>
+          </div>
+
+          <div class="services-grid">
+            <div class="service-item reveal">
+              <h3 class="service-title">Websites &amp; Portfolios</h3>
+              <p class="service-desc">
+                Fast, responsive personal portfolios, landing pages, and
+                bilingual (Arabic/English) showcase websites tailored to your
+                brand.
+              </p>
+              <div class="tag-row">
+                <span class="tag">Portfolios</span>
+                <span class="tag">Landing Pages</span>
+                <span class="tag">Bilingual AR/EN</span>
+                <span class="tag">Responsive UI</span>
+              </div>
+              <div class="service-actions">
+                <a
+                  href="#contact"
+                  class="link-action service-inquire"
+                  data-service="Website / Portfolio"
+                >
+                  <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                  <span>Inquire via Form</span>
+                </a>
+                <a
+                  href="https://wa.me/201092155992?text=Hi%20Hosam%2C%20I%27m%20interested%20in%20building%20a%20Website%20%2F%20Portfolio."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-action"
+                >
+                  <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                  <span>WhatsApp</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="service-item reveal">
+              <h3 class="service-title">Full-Stack Web Apps &amp; APIs</h3>
+              <p class="service-desc">
+                End-to-end web applications, admin dashboards, REST APIs,
+                authentication, background jobs, and payment or third-party
+                integrations.
+              </p>
+              <div class="tag-row">
+                <span class="tag">Django &amp; DRF</span>
+                <span class="tag">React / Next.js</span>
+                <span class="tag">PostgreSQL / SQL Server</span>
+                <span class="tag">Docker</span>
+              </div>
+              <div class="service-actions">
+                <a
+                  href="#contact"
+                  class="link-action service-inquire"
+                  data-service="Full-Stack Web App / API"
+                >
+                  <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                  <span>Inquire via Form</span>
+                </a>
+                <a
+                  href="https://wa.me/201092155992?text=Hi%20Hosam%2C%20I%27m%20interested%20in%20a%20Full-Stack%20Web%20App%20%2F%20API%20project."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-action"
+                >
+                  <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                  <span>WhatsApp</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="service-item reveal">
+              <h3 class="service-title">Bug Fixing &amp; Performance</h3>
+              <p class="service-desc">
+                Debugging production issues, speeding up slow SQL and Django
+                queries, implementing Redis caching and pagination, and cleaning
+                up legacy codebases.
+              </p>
+              <div class="tag-row">
+                <span class="tag">Bug Fixes</span>
+                <span class="tag">SQL Optimization</span>
+                <span class="tag">Redis Caching</span>
+                <span class="tag">Refactoring</span>
+              </div>
+              <div class="service-actions">
+                <a
+                  href="#contact"
+                  class="link-action service-inquire"
+                  data-service="Bug Fixing & Optimization"
+                >
+                  <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                  <span>Inquire via Form</span>
+                </a>
+                <a
+                  href="https://wa.me/201092155992?text=Hi%20Hosam%2C%20I%20need%20help%20with%20Bug%20Fixing%20%2F%20Performance%20Optimization."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-action"
+                >
+                  <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                  <span>WhatsApp</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="service-item reveal">
+              <h3 class="service-title">Mobile Applications</h3>
+              <p class="service-desc">
+                Cross-platform Flutter apps with offline-first encrypted
+                storage, clean mobile UX, and full Arabic/English RTL
+                localization.
+              </p>
+              <div class="tag-row">
+                <span class="tag">Flutter</span>
+                <span class="tag">Android &amp; iOS</span>
+                <span class="tag">Offline-First</span>
+                <span class="tag">SQLite</span>
+              </div>
+              <div class="service-actions">
+                <a
+                  href="#contact"
+                  class="link-action service-inquire"
+                  data-service="Mobile App"
+                >
+                  <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                  <span>Inquire via Form</span>
+                </a>
+                <a
+                  href="https://wa.me/201092155992?text=Hi%20Hosam%2C%20I%27m%20interested%20in%20building%20a%20Mobile%20App."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-action"
+                >
+                  <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                  <span>WhatsApp</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section class="section" id="contact">
+        <div class="container">
+          <div class="contact-panel reveal">
+            <div>
+              <span class="section-eyebrow">06 / Contact</span>
+              <h2 class="section-title">Let&rsquo;s Build Together</h2>
+              <p class="contact-lead">
+                Based in Maadi, Egypt. Open to full-time backend/full-stack
+                roles, freelance projects, custom websites, and performance
+                engineering.
+              </p>
+
+              <div class="contact-links">
+                <a
+                  id="whatsappCta"
+                  href="https://wa.me/201092155992?text=Hi%20Hosam%2C%20I%27d%20like%20to%20discuss%20a%20project%20with%20you."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary"
+                >
+                  <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                  <span>WhatsApp</span>
+                </a>
+                <a
+                  id="emailCta"
+                  href="mailto:semryhosam@gmail.com?subject=Project%20Inquiry"
+                  class="btn btn-secondary"
+                >
+                  <i class="fas fa-envelope" aria-hidden="true"></i>
+                  <span>semryhosam@gmail.com</span>
+                </a>
+                <a href="tel:+201092155992" class="btn btn-ghost">
+                  <i class="fas fa-phone" aria-hidden="true"></i>
+                  <span>+20 109 215 5992</span>
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/hosam-semry"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-ghost"
+                >
+                  <i class="fab fa-linkedin" aria-hidden="true"></i>
+                  <span>LinkedIn</span>
+                </a>
+                <a
+                  href="https://github.com/hosamsemry"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-ghost"
+                >
+                  <i class="fab fa-github" aria-hidden="true"></i>
+                  <span>GitHub</span>
+                </a>
+              </div>
+            </div>
+
+            <form id="contactForm" class="contact-form">
+              <input
+                type="checkbox"
+                name="botcheck"
+                style="display: none"
+                tabindex="-1"
+                autocomplete="off"
+              />
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="contactName">Name</label>
+                  <input
+                    id="contactName"
+                    name="name"
+                    type="text"
+                    class="form-input"
+                    placeholder="Your name"
+                    required
+                  />
+                </div>
+                <div class="form-field">
+                  <label for="contactEmail">Email</label>
+                  <input
+                    id="contactEmail"
+                    name="email"
+                    type="email"
+                    class="form-input"
+                    placeholder="you@example.com"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="contactService">What do you need?</label>
+                <select id="contactService" name="service" class="form-input">
+                  <option value="Website / Portfolio">
+                    Website / Portfolio
+                  </option>
+                  <option value="Full-Stack Web App / API">
+                    Full-Stack Web App / API
+                  </option>
+                  <option value="Bug Fixing & Optimization">
+                    Bug Fixing &amp; Performance
+                  </option>
+                  <option value="Mobile App">Mobile Application</option>
+                  <option value="Full-Time Opportunity">
+                    Full-Time Opportunity
+                  </option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="contactMessage">Project Details</label>
+                <textarea
+                  id="contactMessage"
+                  name="message"
+                  class="form-input"
+                  placeholder="Tell me about your project, timeline, or bottleneck..."
+                  required
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                id="contactSubmit"
+                class="btn btn-primary"
+              >
+                <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                <span>Send Message</span>
+              </button>
+              <div id="formStatus" class="form-status" role="status"></div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
 
     <!-- Footer -->
-    <footer>
+    <footer class="site-footer">
       <div class="container">
         <div class="footer-inner">
-          <span class="footer-copy"
-            >© <span id="year"></span> Hosam Semry. Crafted with care.</span
-          >
+          <span>&copy; <span id="year"></span> Hosam Semry &middot; Built in Cairo.</span>
           <div class="footer-links">
             <a
               href="https://github.com/hosamsemry"
               target="_blank"
-              class="icon-btn"
-              aria-label="GitHub"
-              ><i class="fab fa-github"></i
-            ></a>
+              rel="noopener noreferrer"
+              >GitHub</a
+            >
             <a
               href="https://www.linkedin.com/in/hosam-semry"
               target="_blank"
-              class="icon-btn"
-              aria-label="LinkedIn"
-              ><i class="fab fa-linkedin"></i
-            ></a>
-            <a
-              href="mailto:semryhosam@gmail.com"
-              class="icon-btn"
-              aria-label="Email"
-              ><i class="fas fa-envelope"></i
-            ></a>
+              rel="noopener noreferrer"
+              >LinkedIn</a
+            >
+            <a href="mailto:semryhosam@gmail.com">Email</a>
+            <a href="#top">Back to top &uarr;</a>
           </div>
         </div>
       </div>
     </footer>
 
-    <script>
-      // Footer year
-      document.getElementById("year").textContent = new Date().getFullYear();
-
-      // Theme toggle
-      document.getElementById("themeToggle").addEventListener("click", () => {
-        const root = document.documentElement;
-        const next = root.dataset.theme === "light" ? "dark" : "light";
-        root.dataset.theme = next;
-        localStorage.setItem("theme", next);
-      });
-
-      // Mobile nav
-      const navLinks = document.getElementById("navLinks");
-      document
-        .getElementById("mobileMenu")
-        .addEventListener("click", () => navLinks.classList.toggle("active"));
-      navLinks
-        .querySelectorAll("a")
-        .forEach((a) =>
-          a.addEventListener("click", () => navLinks.classList.remove("active")),
-        );
-
-      // Header scroll + active nav link highlight
-      const header = document.getElementById("header");
-      const navAnchors = [...navLinks.querySelectorAll('a[href^="#"]')];
-      const navSections = navAnchors
-        .map((a) => ({
-          link: a,
-          section: document.querySelector(a.getAttribute("href")),
-        }))
-        .filter((item) => item.section);
-
-      const onScroll = () => {
-        header.classList.toggle("scrolled", window.scrollY > 20);
-        const atBottom =
-          window.innerHeight + window.scrollY >=
-          document.documentElement.scrollHeight - 40;
-        let current = null;
-        if (atBottom) {
-          current = navSections[navSections.length - 1]?.link || null;
-        } else {
-          const offset = window.scrollY + 140;
-          for (const { link, section } of navSections) {
-            if (section.offsetTop <= offset) current = link;
-          }
-        }
-        navAnchors.forEach((a) => a.classList.toggle("active", a === current));
-      };
-      window.addEventListener("scroll", onScroll, { passive: true });
-      onScroll();
-
-      // Reveal on scroll (staggered within each grid)
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((e) => {
-            if (e.isIntersecting) {
-              e.target.classList.add("visible");
-              observer.unobserve(e.target);
-              setTimeout(() => (e.target.style.transitionDelay = ""), 1200);
-            }
-          });
-        },
-        { threshold: 0.1, rootMargin: "0px 0px -40px 0px" },
-      );
-      document.querySelectorAll(".reveal").forEach((el) => {
-        const siblings = [...el.parentElement.children].filter((c) =>
-          c.classList.contains("reveal"),
-        );
-        el.style.transitionDelay = siblings.indexOf(el) * 0.07 + "s";
-        observer.observe(el);
-      });
-
-      // Services inquiry pre-fill + Contact form (Web3Forms with mailto fallback)
-      const WEB3FORMS_KEY = "07a1fe73-1e33-49b1-b27e-55366876f37a"; // Paste your free access key from https://web3forms.com
-      const contactForm = document.getElementById("contactForm");
-      const contactService = document.getElementById("contactService");
-      const contactName = document.getElementById("contactName");
-      const contactSubmit = document.getElementById("contactSubmit");
-      const formStatus = document.getElementById("formStatus");
-      const whatsappCta = document.getElementById("whatsappCta");
-      const emailCta = document.getElementById("emailCta");
-
-      const syncContactLinks = (service) => {
-        const waText = `Hi Hosam, I'm interested in: ${service}.`;
-        whatsappCta.href = `https://wa.me/201092155992?text=${encodeURIComponent(waText)}`;
-        emailCta.href = `mailto:semryhosam@gmail.com?subject=${encodeURIComponent(`${service} Inquiry`)}`;
-      };
-
-      document.querySelectorAll(".service-inquire").forEach((link) => {
-        link.addEventListener("click", () => {
-          const service = link.dataset.service;
-          contactService.value = service;
-          syncContactLinks(service);
-          setTimeout(() => contactName.focus(), 450);
-        });
-      });
-
-      contactService.addEventListener("change", () =>
-        syncContactLinks(contactService.value),
-      );
-
-      contactForm.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const data = Object.fromEntries(new FormData(contactForm));
-        if (data.botcheck) return;
-
-        if (!WEB3FORMS_KEY) {
-          const subject = `${data.service} Inquiry — ${data.name}`;
-          const body = `Name: ${data.name}\nEmail: ${data.email}\nService: ${data.service}\n\n${data.message}`;
-          window.location.href = `mailto:semryhosam@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-          formStatus.className = "form-status success";
-          formStatus.textContent = "Opening your email app with your message pre-filled.";
-          return;
-        }
-
-        contactSubmit.disabled = true;
-        formStatus.className = "form-status";
-        formStatus.textContent = "Sending...";
-
-        try {
-          const res = await fetch("https://api.web3forms.com/submit", {
-            method: "POST",
-            headers: { "Content-Type": "application/json", Accept: "application/json" },
-            body: JSON.stringify({
-              access_key: WEB3FORMS_KEY,
-              subject: `${data.service} Inquiry — ${data.name}`,
-              from_name: data.name,
-              replyto: data.email,
-              name: data.name,
-              email: data.email,
-              service: data.service,
-              message: data.message,
-            }),
-          });
-          const result = await res.json();
-          if (res.ok && result.success) {
-            formStatus.className = "form-status success";
-            formStatus.textContent = "Message sent! I'll get back to you soon.";
-            contactForm.reset();
-          } else {
-            throw new Error(result.message || "Failed to send");
-          }
-        } catch {
-          formStatus.className = "form-status error";
-          formStatus.textContent =
-            "Couldn't send right now — please reach out via WhatsApp or Email.";
-        } finally {
-          contactSubmit.disabled = false;
-        }
-      });
-    </script>
-    <!-- GoatCounter Analytics (claim https://hosamsemry.goatcounter.com or update the subdomain) -->
+    <script src="./app.js" defer></script>
+    <!-- GoatCounter Analytics -->
     <script
       data-goatcounter="https://hosamsemry.goatcounter.com/count"
       async
