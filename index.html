@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-mode="paper">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -31,29 +31,33 @@
       name="twitter:image"
       content="https://hosamsemry.github.io/Portfolio/me.jpeg"
     />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("hs_sheet_mode");
+        if (saved === "blueprint" || saved === "paper") {
+          document.documentElement.dataset.mode = saved;
+        }
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
       crossorigin="anonymous"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
     />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
+    <div class="scroll-meter" id="scrollMeter" aria-hidden="true"></div>
+
     <!-- Header -->
     <header class="site-header" id="siteHeader">
       <div class="container">
         <nav class="nav-bar" aria-label="Primary">
           <a href="#top" class="brand">
-            <span class="brand-mark" aria-hidden="true"></span>
-            <span>Hosam Semry</span>
+            <span class="brand-name">Hosam Semry</span>
+            <span class="brand-code">Folio &rsquo;26</span>
           </a>
 
           <ul class="nav-links" id="navLinks">
@@ -65,7 +69,7 @@
             <li><a href="#contact">Contact</a></li>
             <li class="mobile-only-nav">
               <a href="./assets/HosamSemry-SoftwareEngineer.pdf" download
-                >Download CV</a
+                >Download CV &darr;</a
               >
             </li>
           </ul>
@@ -76,17 +80,36 @@
               class="nav-cv"
               download
             >
-              <i class="fas fa-download" aria-hidden="true"></i>
-              <span>CV</span>
+              <span>CV &darr;</span>
             </a>
             <button
               type="button"
-              class="btn-stress-nav"
-              id="navStressBtn"
-              aria-label="Run interactive stress test in hero sandbox"
+              class="mode-toggle"
+              id="modeToggleBtn"
+              aria-pressed="false"
+              aria-label="Toggle full-page Cyanotype Blueprint mode"
             >
-              <i class="fas fa-bolt" aria-hidden="true"></i>
-              <span>Stress Test</span>
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 16 16"
+                fill="none"
+                aria-hidden="true"
+              >
+                <circle
+                  cx="8"
+                  cy="8"
+                  r="6"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                />
+                <path
+                  d="M8 2V14M2 8H14"
+                  stroke="currentColor"
+                  stroke-width="1.2"
+                />
+              </svg>
+              <span id="modeToggleLabel">Blueprint</span>
             </button>
             <button
               type="button"
@@ -98,8 +121,8 @@
             >
               <svg
                 class="menu-icon menu-icon-open"
-                width="18"
-                height="18"
+                width="17"
+                height="17"
                 viewBox="0 0 18 18"
                 fill="none"
                 aria-hidden="true"
@@ -113,8 +136,8 @@
               </svg>
               <svg
                 class="menu-icon menu-icon-close"
-                width="18"
-                height="18"
+                width="17"
+                height="17"
                 viewBox="0 0 18 18"
                 fill="none"
                 aria-hidden="true"
@@ -134,351 +157,832 @@
     </header>
 
     <main id="top">
-      <!-- Hero + Kinetic Physics Sandbox -->
+      <!-- Hero: Editorial Sheet + Live Interactive X-Ray Blueprint Lens -->
       <section class="hero" aria-label="Introduction">
         <div class="container">
-          <div class="hero-top">
+          <div class="sheet-meta-strip">
+            <span><strong>Maadi, Cairo</strong> &middot; 30.0&deg;N 31.2&deg;E</span>
+            <span>Software Engineer &mdash; Backend &amp; Distributed Systems</span>
+            <span class="sheet-status">&bull; Open to Opportunities</span>
+          </div>
+
+          <div class="hero-grid">
             <div>
-              <p class="hero-kicker">
-                Maadi, Egypt &middot; <strong>Software Engineer</strong>
-              </p>
               <h1 class="hero-title">
                 Hosam<br />
-                Semry
+                <em>Semry</em>
               </h1>
-              <p class="hero-subtitle">
-                I build and optimize <em>high-performance backend systems</em>,
-                distributed integrations, and resilient web &amp; mobile apps
-                &mdash; turning 3-minute bottlenecks into sub-250ms production
-                pipelines.
+
+              <p class="hero-lead">
+                I engineer <strong>high-performance backend architectures</strong>,
+                multi-tenant industrial pipelines, and resilient web &amp; mobile
+                applications &mdash; taking legacy bottlenecks and rebuilding
+                them into sub-second production systems.
               </p>
-              <div class="hero-cta-row">
-                <a href="#projects" class="btn btn-primary">
-                  <span>View Projects</span>
-                  <i class="fas fa-arrow-right" aria-hidden="true"></i>
+
+              <!-- Hand-drawn architect's red-pencil markup -->
+              <div class="red-pencil-note" aria-label="Key production speedup: 3 minutes reduced to under 250 milliseconds, roughly 700 times faster">
+                <span class="rp-metric">
+                  <span class="rp-old">~3 min</span>
+                  <span class="rp-arrow" aria-hidden="true">&rarr;</span>
+                  <span class="rp-new">
+                    &lt; 250ms
+                    <svg
+                      class="rp-circle-svg"
+                      viewBox="0 0 110 42"
+                      preserveAspectRatio="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        class="rp-circle-path"
+                        d="M14,22 C10,7 45,3 78,6 C104,9 108,25 94,34 C76,43 22,40 9,29 C3,23 8,14 26,11"
+                      />
+                    </svg>
+                  </span>
+                </span>
+                <span class="rp-caption"
+                  >~700&times; speedup on a 5M+ row SQL Server database</span
+                >
+              </div>
+
+              <div class="hero-actions">
+                <a href="#projects" class="btn btn-ink">
+                  <span>View Selected Builds</span>
+                  <span aria-hidden="true">&rarr;</span>
                 </a>
                 <a
                   href="./assets/HosamSemry-SoftwareEngineer.pdf"
-                  class="btn btn-secondary"
+                  class="btn btn-outline"
                   download
                 >
-                  <i class="fas fa-download" aria-hidden="true"></i>
-                  <span>Download Resume</span>
+                  <span>Download CV</span>
+                  <span aria-hidden="true">&darr;</span>
                 </a>
-                <a href="#contact" class="btn btn-ghost">Get In Touch</a>
+                <a href="#contact" class="btn btn-link">Get In Touch</a>
               </div>
             </div>
 
-            <figure class="hero-portrait-card">
-              <img
-                src="./me.jpeg"
-                alt="Portrait of Hosam Semry"
-                class="hero-portrait"
-              />
-              <figcaption class="hero-portrait-meta">
-                <span>CAIRO &middot; UTC+2</span>
-                <span class="status-online">OPEN TO WORK</span>
-              </figcaption>
-            </figure>
-          </div>
+            <!-- Interactive X-Ray Blueprint Drafting Plate -->
+            <div class="xray-stage-wrap">
+              <div
+                class="xray-stage"
+                id="xrayStage"
+                aria-label="Interactive architectural dossier plate: move pointer or drag to inspect the cyanotype blueprint schematic underneath"
+              >
+                <!-- Layer 1: Archival Paper Dossier -->
+                <div class="xray-paper-layer">
+                  <div class="dossier-top">
+                    <div class="dossier-index">
+                      <strong>SHEET 01 // DOSSIER</strong>
+                      <span>SYSTEMS ARCHITECTURE</span><br />
+                      <span>PYTHON &middot; DJANGO &middot; SQL</span><br />
+                      <span>REDIS &middot; CELERY &middot; SCADA</span>
+                    </div>
 
-          <!-- Interactive 2D Physics & Stress-Test Arena -->
-          <div class="sandbox-shell" id="sandboxShell">
-            <div class="sandbox-bar">
-              <div class="sandbox-label">
-                <span class="sandbox-badge">Interactive Stack Sandbox</span>
-                <span aria-hidden="true">/</span>
-                <span>Drag &amp; toss any block, or fire a live load burst</span>
-              </div>
-              <div class="sandbox-controls">
-                <button
-                  type="button"
-                  class="ctrl-btn is-primary"
-                  id="stressTestBtn"
-                >
-                  <i class="fas fa-bolt" aria-hidden="true"></i>
-                  <span>Run Stress Test</span>
-                </button>
-                <button
-                  type="button"
-                  class="ctrl-btn"
-                  id="zeroGravityBtn"
-                  aria-pressed="false"
-                >
-                  <i class="fas fa-circle-notch" aria-hidden="true"></i>
-                  <span>Zero-G</span>
-                </button>
-                <button type="button" class="ctrl-btn" id="resetSandboxBtn">
-                  <i class="fas fa-rotate-right" aria-hidden="true"></i>
-                  <span>Reset</span>
-                </button>
-              </div>
-            </div>
+                    <figure class="portrait-print">
+                      <!-- Realistic Silver Paperclip SVG -->
+                      <svg
+                        class="portrait-clip"
+                        viewBox="0 0 24 46"
+                        fill="none"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M17 12V32C17 36.4 13.4 40 9 40C4.6 40 1 36.4 1 32V10C1 4.8 5.2 1 10.4 1C15.6 1 19.8 4.8 19.8 10V29C19.8 31.8 17.5 34 14.7 34C11.9 34 9.6 31.8 9.6 29V12"
+                          stroke="#8C877F"
+                          stroke-width="2.1"
+                          stroke-linecap="round"
+                        />
+                        <path
+                          d="M17 12V32C17 36.4 13.4 40 9 40C4.6 40 1 36.4 1 32V10C1 4.8 5.2 1 10.4 1C15.6 1 19.8 4.8 19.8 10V29"
+                          stroke="#E5E0D8"
+                          stroke-width="0.7"
+                          stroke-linecap="round"
+                        />
+                      </svg>
+                      <img
+                        src="./me.jpeg"
+                        alt="Portrait of Hosam Semry"
+                      />
+                      <figcaption class="portrait-caption">
+                        <span>FIG. 01</span>
+                        <span>MAADI, EG</span>
+                      </figcaption>
+                    </figure>
+                  </div>
 
-            <div class="sandbox-viewport" id="sandboxViewport">
-              <canvas
-                id="physicsCanvas"
-                aria-label="Interactive physics playground with draggable technology blocks and stress-test request particles"
-              ></canvas>
-              <div class="sandbox-callout" id="sandboxCallout">
-                Tip: <strong>Grab &amp; throw</strong> any pill or click
-                <strong>Run Stress Test</strong>
-              </div>
-            </div>
+                  <div class="dossier-metrics">
+                    <div>
+                      <div class="dm-val is-vermilion">~700&times;</div>
+                      <div class="dm-label">SQL Query Speedup</div>
+                    </div>
+                    <div>
+                      <div class="dm-val">14</div>
+                      <div class="dm-label">Oil Tenant Pipelines</div>
+                    </div>
+                    <div>
+                      <div class="dm-val">127ms</div>
+                      <div class="dm-label">3,800+ Stations Load</div>
+                    </div>
+                    <div>
+                      <div class="dm-val">4,000/d</div>
+                      <div class="dm-label">Automated Orders</div>
+                    </div>
+                  </div>
+                </div>
 
-            <div class="sandbox-footer">
-              <div class="telemetry-group">
-                <span class="telemetry-item">
-                  <span>PROCESSED</span>
-                  <span class="telemetry-val lime" id="telRequests"
-                    >4,000 REQ/DAY</span
+                <!-- Layer 2: Cyanotype Blueprint X-Ray Revealed Inside Loupe -->
+                <div class="xray-blueprint-layer" aria-hidden="true">
+                  <svg
+                    class="xray-blueprint-svg"
+                    viewBox="0 0 460 470"
+                    fill="none"
                   >
-                </span>
-                <span class="telemetry-item">
-                  <span>AVG LATENCY</span>
-                  <span class="telemetry-val" id="telLatency">127ms</span>
-                </span>
-                <span class="telemetry-item">
-                  <span>DROPPED</span>
-                  <span class="telemetry-val ok" id="telDropped">0</span>
-                </span>
+                    <!-- Blueprint border & coordinates -->
+                    <rect
+                      x="14"
+                      y="14"
+                      width="432"
+                      height="442"
+                      stroke="rgba(255,255,255,0.45)"
+                      stroke-width="1"
+                    />
+                    <text
+                      x="26"
+                      y="36"
+                      fill="#F4F7FF"
+                      font-family="JetBrains Mono, monospace"
+                      font-size="10"
+                      letter-spacing="1.4"
+                    >
+                      CYANOTYPE X-RAY // LIVE ARCHITECTURE SCHEMATIC
+                    </text>
+                    <text
+                      x="26"
+                      y="52"
+                      fill="#9EC0FF"
+                      font-family="JetBrains Mono, monospace"
+                      font-size="9"
+                    >
+                      SCALE 1:1 · 5M+ ROWS · ZERO-DOWNTIME TOPOLOGY
+                    </text>
+
+                    <!-- B-Tree SQL Index Schematic -->
+                    <g transform="translate(34, 82)">
+                      <text
+                        x="0"
+                        y="0"
+                        fill="#FF9F43"
+                        font-family="JetBrains Mono, monospace"
+                        font-size="9.5"
+                        font-weight="600"
+                      >
+                        01. SQL SERVER COVERING INDEX
+                      </text>
+                      <rect
+                        x="66"
+                        y="14"
+                        width="72"
+                        height="22"
+                        stroke="#F4F7FF"
+                        stroke-width="1.2"
+                      />
+                      <text
+                        x="102"
+                        y="28"
+                        text-anchor="middle"
+                        fill="#F4F7FF"
+                        font-family="JetBrains Mono, monospace"
+                        font-size="8.5"
+                      >
+                        ROOT B+
+                      </text>
+                      <path
+                        d="M84 36 L44 62 M120 36 L160 62"
+                        stroke="#9EC0FF"
+                        stroke-width="1.2"
+                        class="bp-flow"
+                      />
+                      <rect
+                        x="10"
+                        y="62"
+                        width="68"
+                        height="20"
+                        stroke="#F4F7FF"
+                        stroke-width="1.1"
+                      />
+                      <text
+                        x="44"
+                        y="75"
+                        text-anchor="middle"
+                        fill="#D3E1FF"
+                        font-family="JetBrains Mono, monospace"
+                        font-size="8"
+                      >
+                        SEEK 18ms
+                      </text>
+                      <rect
+                        x="126"
+                        y="62"
+                        width="68"
+                        height="20"
+                        stroke="#F4F7FF"
+                        stroke-width="1.1"
+                      />
+                      <text
+                        x="160"
+                        y="75"
+                        text-anchor="middle"
+                        fill="#D3E1FF"
+                        font-family="JetBrains Mono, monospace"
+                        font-size="8"
+                      >
+                        CACHE HIT
+                      </text>
+                      <text
+                        x="212"
+                        y="56"
+                        fill="#F4F7FF"
+                        font-family="JetBrains Mono, monospace"
+                        font-size="11"
+                        font-weight="700"
+                      >
+                        180s → 250ms
+                      </text>
+                      <text
+                        x="212"
+                        y="72"
+                        fill="#9EC0FF"
+                        font-family="JetBrains Mono, monospace"
+                        font-size="8.5"
+                      >
+                        ORM REFACTOR + IDX
+                      </text>
+                    </g>
+
+                    <!-- Horizontal divider -->
+                    <line
+                      x1="26"
+                      y1="196"
+                      x2="434"
+                      y2="196"
+                      stroke="rgba(255,255,255,0.28)"
+                      stroke-dasharray="4 4"
+                    />
+
+                    <!-- Redis Distributed Lock & 14-Tenant Fanout -->
+                    <g transform="translate(34, 224)">
+                      <text
+                        x="0"
+                        y="0"
+                        fill="#FF9F43"
+                        font-family="JetBrains Mono, monospace"
+                        font-size="9.5"
+                        font-weight="600"
+                      >
+                        02. MULTI-TENANT CELERY / REDIS BUS
+                      </text>
+                      <rect
+                        x="0"
+                        y="18"
+                        width="92"
+                        height="44"
+                        stroke="#F4F7FF"
+                        stroke-width="1.3"
+                      />
+                      <text
+                        x="46"
+                        y="37"
+                        text-anchor="middle"
+                        fill="#F4F7FF"
+                        font-family="JetBrains Mono, monospace"
+                        font-size="8.5"
+                      >
+                        REDIS LOCK
+                      </text>
+                      <text
+                        x="46"
+                        y="51"
+                        text-anchor="middle"
+                        fill="#9EC0FF"
+                        font-family="JetBrains Mono, monospace"
+                        font-size="7.5"
+                      >
+                        FERNET VAULT
+                      </text>
+
+                      <path
+                        d="M92 40 L146 22 M92 40 L146 40 M92 40 L146 58"
+                        stroke="#F4F7FF"
+                        stroke-width="1.2"
+                        class="bp-flow"
+                      />
+
+                      <rect
+                        x="146"
+                        y="12"
+                        width="116"
+                        height="56"
+                        stroke="#F4F7FF"
+                        stroke-width="1.2"
+                      />
+                      <text
+                        x="204"
+                        y="32"
+                        text-anchor="middle"
+                        fill="#F4F7FF"
+                        font-family="JetBrains Mono, monospace"
+                        font-size="8.5"
+                      >
+                        14 CIRCUIT BREAKERS
+                      </text>
+                      <text
+                        x="204"
+                        y="47"
+                        text-anchor="middle"
+                        fill="#5EEAD4"
+                        font-family="JetBrains Mono, monospace"
+                        font-size="8"
+                      >
+                        ISOLATED ADAPTERS
+                      </text>
+                      <text
+                        x="204"
+                        y="60"
+                        text-anchor="middle"
+                        fill="#9EC0FF"
+                        font-family="JetBrains Mono, monospace"
+                        font-size="7.5"
+                      >
+                        20s CYCLE · 56 TESTS
+                      </text>
+
+                      <path
+                        d="M262 40 L306 40"
+                        stroke="#5EEAD4"
+                        stroke-width="1.3"
+                        class="bp-flow"
+                      />
+                      <circle
+                        cx="342"
+                        cy="40"
+                        r="26"
+                        stroke="#F4F7FF"
+                        stroke-width="1.2"
+                      />
+                      <text
+                        x="342"
+                        y="37"
+                        text-anchor="middle"
+                        fill="#F4F7FF"
+                        font-family="JetBrains Mono, monospace"
+                        font-size="8"
+                      >
+                        SAP/MII
+                      </text>
+                      <text
+                        x="342"
+                        y="49"
+                        text-anchor="middle"
+                        fill="#9EC0FF"
+                        font-family="JetBrains Mono, monospace"
+                        font-size="7.2"
+                      >
+                        FAILOVER
+                      </text>
+                    </g>
+
+                    <line
+                      x1="26"
+                      y1="322"
+                      x2="434"
+                      y2="322"
+                      stroke="rgba(255,255,255,0.28)"
+                      stroke-dasharray="4 4"
+                    />
+
+                    <!-- Hardware & Encryption Layer -->
+                    <g transform="translate(34, 348)">
+                      <text
+                        x="0"
+                        y="0"
+                        fill="#FF9F43"
+                        font-family="JetBrains Mono, monospace"
+                        font-size="9.5"
+                        font-weight="600"
+                      >
+                        03. HARDWARE BRIDGE &amp; ENCRYPTION
+                      </text>
+                      <rect
+                        x="0"
+                        y="18"
+                        width="115"
+                        height="38"
+                        stroke="#F4F7FF"
+                        stroke-width="1.2"
+                      />
+                      <text
+                        x="57"
+                        y="35"
+                        text-anchor="middle"
+                        fill="#F4F7FF"
+                        font-family="JetBrains Mono, monospace"
+                        font-size="8"
+                      >
+                        PAX POS + RFID
+                      </text>
+                      <text
+                        x="57"
+                        y="48"
+                        text-anchor="middle"
+                        fill="#9EC0FF"
+                        font-family="JetBrains Mono, monospace"
+                        font-size="7.2"
+                      >
+                        SIGNATURE IPC
+                      </text>
+                      <path
+                        d="M115 37 L160 37"
+                        stroke="#F4F7FF"
+                        stroke-width="1.2"
+                        class="bp-flow"
+                      />
+                      <rect
+                        x="160"
+                        y="18"
+                        width="115"
+                        height="38"
+                        stroke="#5EEAD4"
+                        stroke-width="1.2"
+                      />
+                      <text
+                        x="217"
+                        y="35"
+                        text-anchor="middle"
+                        fill="#5EEAD4"
+                        font-family="JetBrains Mono, monospace"
+                        font-size="8"
+                      >
+                        AES-256-GCM
+                      </text>
+                      <text
+                        x="217"
+                        y="48"
+                        text-anchor="middle"
+                        fill="#D3E1FF"
+                        font-family="JetBrains Mono, monospace"
+                        font-size="7.2"
+                      >
+                        4G TLS PINNING
+                      </text>
+                      <path
+                        d="M275 37 L315 37"
+                        stroke="#F4F7FF"
+                        stroke-width="1.2"
+                        class="bp-flow"
+                      />
+                      <rect
+                        x="315"
+                        y="18"
+                        width="76"
+                        height="38"
+                        stroke="#F4F7FF"
+                        stroke-width="1.2"
+                      />
+                      <text
+                        x="353"
+                        y="35"
+                        text-anchor="middle"
+                        fill="#F4F7FF"
+                        font-family="JetBrains Mono, monospace"
+                        font-size="8"
+                      >
+                        SQLITE
+                      </text>
+                      <text
+                        x="353"
+                        y="48"
+                        text-anchor="middle"
+                        fill="#9EC0FF"
+                        font-family="JetBrains Mono, monospace"
+                        font-size="7.2"
+                      >
+                        OFFLINE
+                      </text>
+                    </g>
+
+                    <!-- Bottom Blueprint Stamp -->
+                    <text
+                      x="26"
+                      y="442"
+                      fill="#9EC0FF"
+                      font-family="JetBrains Mono, monospace"
+                      font-size="8.5"
+                    >
+                      ENG. HOSAM SEMRY // VERIFIED PRODUCTION SCHEMATIC
+                    </text>
+                  </svg>
+                </div>
+
+                <!-- Engraved Circular Loupe Rim -->
+                <div class="xray-lens-ring" aria-hidden="true">
+                  <svg viewBox="0 0 240 240" fill="none">
+                    <circle
+                      cx="120"
+                      cy="120"
+                      r="116"
+                      stroke="rgba(22,20,18,0.45)"
+                      stroke-width="1.2"
+                      stroke-dasharray="2 8"
+                    />
+                    <path
+                      d="M120 2V12 M120 228V238 M2 120H12 M228 120H238"
+                      stroke="#D1341F"
+                      stroke-width="1.8"
+                    />
+                  </svg>
+                </div>
               </div>
-              <span class="telemetry-status" id="telStatus">
-                <span class="status-dot" aria-hidden="true"></span>
-                <span id="telStatusText">READY &middot; 12 MODULES ONLINE</span>
-              </span>
+
+              <div class="xray-caption-bar">
+                <span>
+                  <span class="xray-hint-badge">Interactive X-Ray:</span> Move
+                  cursor or drag across the plate to inspect blueprint
+                </span>
+                <span id="xrayCoords">X:42 Y:56</span>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Technical Skills -->
+      <!-- 01 / Technical Stack (Skills & Tooling — Museum Editorial Index) -->
       <section class="section" id="skills">
         <div class="container">
-          <div class="section-header reveal">
-            <div>
-              <span class="section-eyebrow">01 / Technical Stack</span>
+          <div class="section-head reveal">
+            <span class="section-index">01 / Technical Stack</span>
+            <div class="section-head-main">
               <h2 class="section-title">Skills &amp; Tooling</h2>
-            </div>
 
-            <div class="skill-filters" role="group" aria-label="Filter skills">
-              <button
-                type="button"
-                class="filter-btn active"
-                data-filter="all"
+              <div
+                class="filter-strip"
+                role="group"
+                aria-label="Filter skill categories"
               >
-                All
-              </button>
-              <button type="button" class="filter-btn" data-filter="backend">
-                Backend
-              </button>
-              <button type="button" class="filter-btn" data-filter="data">
-                Data
-              </button>
-              <button
-                type="button"
-                class="filter-btn"
-                data-filter="distributed"
-              >
-                Distributed
-              </button>
-              <button type="button" class="filter-btn" data-filter="frontend">
-                Frontend
-              </button>
-              <button type="button" class="filter-btn" data-filter="security">
-                Security
-              </button>
-              <button type="button" class="filter-btn" data-filter="infra">
-                Infra
-              </button>
+                <button
+                  type="button"
+                  class="filter-tab active"
+                  data-filter="all"
+                >
+                  All
+                </button>
+                <button type="button" class="filter-tab" data-filter="backend">
+                  Backend
+                </button>
+                <button type="button" class="filter-tab" data-filter="data">
+                  Data
+                </button>
+                <button
+                  type="button"
+                  class="filter-tab"
+                  data-filter="distributed"
+                >
+                  Distributed
+                </button>
+                <button type="button" class="filter-tab" data-filter="frontend">
+                  Frontend
+                </button>
+                <button type="button" class="filter-tab" data-filter="security">
+                  Security
+                </button>
+                <button type="button" class="filter-tab" data-filter="infra">
+                  Infra
+                </button>
+              </div>
             </div>
           </div>
 
-          <div class="skills-grid" id="skillsGrid">
-            <div class="skill-group reveal" data-category="backend">
-              <h3 class="skill-group-title">
+          <div class="skills-ledger" id="skillsGrid">
+            <div class="skill-row reveal" data-category="backend">
+              <div class="skill-cat">
+                <span class="skill-cat-num">A.</span>
                 <span>Backend &amp; APIs</span>
-                <span class="skill-group-num">01</span>
-              </h3>
-              <div class="tag-row">
-                <span class="tag">Python</span>
-                <span class="tag">Django</span>
-                <span class="tag">DRF</span>
-                <span class="tag">Flask</span>
-                <span class="tag">REST APIs</span>
-                <span class="tag">WebSockets</span>
+              </div>
+              <div class="skill-serif-list">
+                <span>Python</span><span class="skill-sep">/</span>
+                <span>Django</span><span class="skill-sep">/</span>
+                <span>Django REST Framework</span><span class="skill-sep">/</span>
+                <span>Flask</span><span class="skill-sep">/</span>
+                <span>REST APIs</span><span class="skill-sep">/</span>
+                <span>WebSockets</span>
               </div>
             </div>
 
-            <div class="skill-group reveal" data-category="data">
-              <h3 class="skill-group-title">
-                <span>Databases &amp; Performance</span>
-                <span class="skill-group-num">02</span>
-              </h3>
-              <div class="tag-row">
-                <span class="tag">SQL Server</span>
-                <span class="tag">PostgreSQL</span>
-                <span class="tag">MySQL</span>
-                <span class="tag">Redis</span>
-                <span class="tag">SQLite</span>
-                <span class="tag">Query Tuning</span>
+            <div class="skill-row reveal" data-category="data">
+              <div class="skill-cat">
+                <span class="skill-cat-num">B.</span>
+                <span>Databases &amp; Speed</span>
+              </div>
+              <div class="skill-serif-list">
+                <span>SQL Server</span><span class="skill-sep">/</span>
+                <span>PostgreSQL</span><span class="skill-sep">/</span>
+                <span>MySQL</span><span class="skill-sep">/</span>
+                <span>Redis</span><span class="skill-sep">/</span>
+                <span>SQLite</span><span class="skill-sep">/</span>
+                <span>Query Tuning</span>
               </div>
             </div>
 
-            <div class="skill-group reveal" data-category="distributed">
-              <h3 class="skill-group-title">
-                <span>Distributed &amp; Industrial</span>
-                <span class="skill-group-num">03</span>
-              </h3>
-              <div class="tag-row">
-                <span class="tag">Celery</span>
-                <span class="tag">Distributed Locks</span>
-                <span class="tag">Circuit Breakers</span>
-                <span class="tag">Modbus / DNP3</span>
-                <span class="tag">SSRS</span>
-                <span class="tag">Failover</span>
+            <div class="skill-row reveal" data-category="distributed">
+              <div class="skill-cat">
+                <span class="skill-cat-num">C.</span>
+                <span>Distributed &amp; SCADA</span>
+              </div>
+              <div class="skill-serif-list">
+                <span>Celery</span><span class="skill-sep">/</span>
+                <span>Distributed Locks</span><span class="skill-sep">/</span>
+                <span>Circuit Breakers</span><span class="skill-sep">/</span>
+                <span>Modbus &amp; DNP3</span><span class="skill-sep">/</span>
+                <span>SSRS</span><span class="skill-sep">/</span>
+                <span>Active/Standby Failover</span>
               </div>
             </div>
 
-            <div class="skill-group reveal" data-category="frontend">
-              <h3 class="skill-group-title">
+            <div class="skill-row reveal" data-category="frontend">
+              <div class="skill-cat">
+                <span class="skill-cat-num">D.</span>
                 <span>Frontend &amp; Mobile</span>
-                <span class="skill-group-num">04</span>
-              </h3>
-              <div class="tag-row">
-                <span class="tag">React</span>
-                <span class="tag">Next.js</span>
-                <span class="tag">TypeScript</span>
-                <span class="tag">Flutter / Dart</span>
-                <span class="tag">Android (Java)</span>
-                <span class="tag">Tailwind</span>
+              </div>
+              <div class="skill-serif-list">
+                <span>React</span><span class="skill-sep">/</span>
+                <span>Next.js</span><span class="skill-sep">/</span>
+                <span>TypeScript</span><span class="skill-sep">/</span>
+                <span>Flutter &amp; Dart</span><span class="skill-sep">/</span>
+                <span>Android (Java)</span><span class="skill-sep">/</span>
+                <span>Tailwind</span>
               </div>
             </div>
 
-            <div class="skill-group reveal" data-category="security">
-              <h3 class="skill-group-title">
+            <div class="skill-row reveal" data-category="security">
+              <div class="skill-cat">
+                <span class="skill-cat-num">E.</span>
                 <span>Security &amp; Auth</span>
-                <span class="skill-group-num">05</span>
-              </h3>
-              <div class="tag-row">
-                <span class="tag">OAuth2</span>
-                <span class="tag">JWT</span>
-                <span class="tag">AES-256-GCM</span>
-                <span class="tag">Fernet</span>
-                <span class="tag">TLS Pinning</span>
-                <span class="tag">OWASP</span>
+              </div>
+              <div class="skill-serif-list">
+                <span>OAuth2</span><span class="skill-sep">/</span>
+                <span>JWT</span><span class="skill-sep">/</span>
+                <span>AES-256-GCM</span><span class="skill-sep">/</span>
+                <span>Fernet</span><span class="skill-sep">/</span>
+                <span>TLS Pinning</span><span class="skill-sep">/</span>
+                <span>OWASP</span>
               </div>
             </div>
 
-            <div class="skill-group reveal" data-category="infra">
-              <h3 class="skill-group-title">
-                <span>Infrastructure &amp; Design</span>
-                <span class="skill-group-num">06</span>
-              </h3>
-              <div class="tag-row">
-                <span class="tag">Docker</span>
-                <span class="tag">Linux</span>
-                <span class="tag">Git</span>
-                <span class="tag">AWS S3</span>
-                <span class="tag">Design Patterns</span>
-                <span class="tag">System Design</span>
+            <div class="skill-row reveal" data-category="infra">
+              <div class="skill-cat">
+                <span class="skill-cat-num">F.</span>
+                <span>Infrastructure</span>
+              </div>
+              <div class="skill-serif-list">
+                <span>Docker</span><span class="skill-sep">/</span>
+                <span>Linux</span><span class="skill-sep">/</span>
+                <span>Git</span><span class="skill-sep">/</span>
+                <span>AWS S3</span><span class="skill-sep">/</span>
+                <span>Design Patterns</span><span class="skill-sep">/</span>
+                <span>System Design</span>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- About, Experience & Education -->
+      <!-- 02 / Experience & Education -->
       <section class="section" id="experience">
         <div class="container">
-          <div class="section-header reveal">
-            <div>
-              <span class="section-eyebrow">02 / Experience</span>
-              <h2 class="section-title">Where I&rsquo;ve Built &amp; Shipped</h2>
+          <div class="section-head reveal">
+            <span class="section-index">02 / Experience</span>
+            <div class="section-head-main">
+              <h2 class="section-title">Production Engineering</h2>
+              <p class="section-subtitle">
+                Modernizing critical infrastructure, industrial data pipelines,
+                and full-stack web &amp; hardware systems.
+              </p>
             </div>
-            <p class="section-desc">
-              Production engineering across backend architecture, industrial
-              data pipelines, and full-stack delivery.
+          </div>
+
+          <div class="about-statement reveal">
+            <span class="about-label">Profile Summary</span>
+            <p class="about-text">
+              Software Engineer with hands-on production ownership across
+              <strong>backend architecture, database performance tuning,
+              distributed multi-tenant platforms, industrial SCADA-to-ERP
+              failover, mobile POS/RFID bridges, and application security</strong>
+              &mdash; backed by a computer engineering foundation in Linux,
+              networking, and system design.
             </p>
           </div>
 
-          <p class="about-lead reveal">
-            Software Engineer experienced in
-            <strong>backend architecture, database performance engineering,
-            distributed processing, multi-tenant integrations, industrial
-            SCADA pipelines, mobile hardware bridges, and application
-            security</strong>
-            &mdash; grounded in computer engineering, Linux, networking, and
-            system design.
-          </p>
-
-          <div class="experience-list">
-            <article class="exp-row reveal">
+          <div class="exp-ledger">
+            <article class="exp-entry reveal">
               <div>
-                <p class="exp-date">Jan 2026 &ndash; Present</p>
+                <p class="exp-period">Jan 2026 &ndash; Present</p>
                 <h3 class="exp-company">Global Technical Services</h3>
-                <p class="exp-location">Egypt</p>
+                <p class="exp-loc">Egypt</p>
               </div>
               <div>
                 <h4 class="exp-role">Software Engineer</h4>
-                <ul class="exp-bullets">
+                <ul class="exp-list">
                   <li>
-                    Cut dashboard query latency from <strong>~3 minutes to under 250ms (~700x)</strong>
-                    on a 5M+ record SQL Server database through indexing, query
+                    Cut dashboard query latency from
+                    <strong>~3 minutes to under 250ms (~700&times;)</strong> on
+                    a 5M+ record SQL Server database through indexing, query
                     tuning, and Django ORM refactoring.
                   </li>
                   <li>
                     Independently re-architected a legacy integration service
                     into a <strong>multi-tenant Django/Celery platform</strong>
                     for 14 oil distribution companies (~4,000 orders/day),
-                    cutting each cycle from <strong>10 minutes to 20 seconds</strong>
-                    using Redis distributed locks, per-tenant circuit breakers,
-                    Fernet-encrypted credentials, and a pluggable Adapter/Factory
-                    layer backed by 56 automated tests.
+                    cutting each cycle from
+                    <strong>10 minutes to 20 seconds</strong> using Redis
+                    distributed locks, per-tenant circuit breakers,
+                    Fernet-encrypted credentials, and a pluggable
+                    Adapter/Factory provider layer backed by 56 automated tests.
                   </li>
                   <li>
-                    Reduced station-table load time by <strong>95% (2.88s &rarr; 127ms)</strong>
-                    and cut <strong>4.38 MB</strong> of unused assets per page
-                    across 3,800+ stations via server-side pagination, Redis
-                    caching, and KPI dashboard redesigns.
+                    Reduced station-table load time by
+                    <strong>95% (2.88s &rarr; 127ms)</strong> and cut
+                    <strong>4.38 MB</strong> of unused assets per page across
+                    3,800+ stations via server-side pagination, Redis caching,
+                    and KPI dashboard redesigns.
                   </li>
                   <li>
-                    Architected a fault-tolerant <strong>SCADA-to-ERP pipeline</strong>
-                    and SSRS reporting engine (Modbus/DNP3 &rarr; SAP/MII) with
-                    Active/Standby failover, automating daily billing, 5-minute
-                    maintenance triggers, and 10 engineering reports.
+                    Architected a fault-tolerant
+                    <strong>SCADA-to-ERP pipeline</strong> and SSRS reporting
+                    engine (Modbus/DNP3 &rarr; SAP/MII) with Active/Standby
+                    failover, automating daily billing, 5-minute maintenance
+                    triggers, and 10 engineering reports.
                   </li>
                   <li>
-                    Built an offline-resilient <strong>Android/Java hardware bridge</strong>
-                    for PAX Smart POS terminals and Bluebird UHF RFID sleds with
-                    AES-256-GCM encrypted SQLite sync, 4G TLS certificate
-                    pinning, and signature-gated IPC.
+                    Built an offline-resilient
+                    <strong>Android/Java hardware bridge</strong> for PAX Smart
+                    POS terminals and Bluebird UHF RFID sleds with AES-256-GCM
+                    encrypted SQLite sync, 4G TLS certificate pinning, and
+                    signature-gated IPC.
                   </li>
                 </ul>
-                <div class="tag-row">
-                  <span class="tag">Python</span>
-                  <span class="tag">Django / DRF</span>
-                  <span class="tag">Celery</span>
-                  <span class="tag">Redis</span>
-                  <span class="tag">SQL Server</span>
-                  <span class="tag">Java / Android</span>
-                  <span class="tag">SSRS</span>
+
+                <!-- Interactive 14-Tenant Circuit Breaker Bus -->
+                <div class="breaker-panel" id="breakerPanel">
+                  <div class="breaker-top">
+                    <span class="breaker-title"
+                      >Interactive Margin Demo &mdash; 14-Tenant Circuit Breaker
+                      Bus</span
+                    >
+                    <span class="breaker-status" id="breakerStatus"
+                      >14 / 14 TENANTS ONLINE &middot; ZERO CASCADE</span
+                    >
+                  </div>
+                  <div
+                    class="breaker-bus"
+                    id="breakerBus"
+                    role="group"
+                    aria-label="Click any tenant switch to simulate a per-tenant circuit breaker fault"
+                  ></div>
+                  <div class="breaker-foot">
+                    <span
+                      >Click any tenant (T01&ndash;T14) to inject a fault &mdash;
+                      the breaker isolates it while others keep syncing.</span
+                    >
+                    <button
+                      type="button"
+                      class="breaker-reset"
+                      id="breakerResetBtn"
+                    >
+                      Reset all breakers
+                    </button>
+                  </div>
                 </div>
+
+                <p class="inline-stack">
+                  Python &middot; Django / DRF &middot; Celery &middot; Redis
+                  &middot; SQL Server &middot; Java / Android &middot; SSRS
+                </p>
               </div>
             </article>
 
-            <article class="exp-row reveal">
+            <article class="exp-entry reveal">
               <div>
-                <p class="exp-date">May 2025 &ndash; Dec 2025</p>
+                <p class="exp-period">May 2025 &ndash; Dec 2025</p>
                 <h3 class="exp-company">Al-Alanda</h3>
-                <p class="exp-location">Egypt</p>
+                <p class="exp-loc">Egypt</p>
               </div>
               <div>
                 <h4 class="exp-role">Full-Stack Developer</h4>
-                <ul class="exp-bullets">
+                <ul class="exp-list">
                   <li>
-                    Developed and launched a <strong>multilingual showcase website</strong>
-                    supporting Arabic and English.
+                    Developed and launched a
+                    <strong>multilingual showcase website</strong> supporting
+                    Arabic and English.
                   </li>
                   <li>
                     Optimized backend performance by implementing
@@ -486,214 +990,199 @@
                     changing product catalog, reducing redundant database hits.
                   </li>
                 </ul>
-                <div class="tag-row">
-                  <span class="tag">Python</span>
-                  <span class="tag">Django</span>
-                  <span class="tag">django-parler</span>
-                  <span class="tag">Bootstrap</span>
-                </div>
+                <p class="inline-stack">
+                  Python &middot; Django &middot; django-parler &middot;
+                  Bootstrap
+                </p>
               </div>
             </article>
           </div>
 
-          <!-- Education -->
-          <div class="edu-grid reveal" id="education">
-            <div class="edu-item">
-              <div class="edu-meta">
-                <span class="edu-school">Mansoura University</span>
-                <span>Sep 2019 &ndash; Jun 2024</span>
+          <!-- Education Ledger -->
+          <div class="edu-ledger reveal" id="education">
+            <span class="about-label">Education</span>
+            <div class="edu-items">
+              <div class="edu-entry">
+                <p class="edu-dates">Sep 2019 &ndash; Jun 2024</p>
+                <p class="edu-school">Mansoura University</p>
+                <h3 class="edu-degree">
+                  Bachelor&rsquo;s Degree in Computer Engineering
+                </h3>
               </div>
-              <h3 class="edu-degree">
-                Bachelor&rsquo;s Degree in Computer Engineering
-              </h3>
-            </div>
-            <div class="edu-item">
-              <div class="edu-meta">
-                <span class="edu-school"
-                  >Information Technology Institute (ITI)</span
-                >
-                <span>Nov 2024 &ndash; Apr 2025</span>
+              <div class="edu-entry">
+                <p class="edu-dates">Nov 2024 &ndash; Apr 2025</p>
+                <p class="edu-school">
+                  Information Technology Institute (ITI)
+                </p>
+                <h3 class="edu-degree">Python Full Stack Web Development</h3>
               </div>
-              <h3 class="edu-degree">Python Full Stack Web Development</h3>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Featured Projects -->
+      <!-- 03 / Selected Builds (Architectural Plates) -->
       <section class="section" id="projects">
         <div class="container">
-          <div class="section-header reveal">
-            <div>
-              <span class="section-eyebrow">03 / Selected Builds</span>
+          <div class="section-head reveal">
+            <span class="section-index">03 / Selected Builds</span>
+            <div class="section-head-main">
               <h2 class="section-title">Featured Projects</h2>
+              <p class="section-subtitle">
+                Full-stack platforms, real-time web apps, and offline-first
+                encrypted mobile software.
+              </p>
             </div>
-            <p class="section-desc">
-              End-to-end web, API, and offline-first mobile applications built
-              for real-world reliability.
-            </p>
           </div>
 
-          <div class="projects-grid">
-            <article class="project-card reveal">
-              <div class="project-head">
-                <span class="project-num">01</span>
-                <span class="project-type">Full-Stack &middot; Dockerized</span>
+          <div class="plates-list">
+            <article class="plate-row reveal">
+              <div>
+                <p class="plate-meta-num">Plate I</p>
+                <p class="plate-meta-type">Full-Stack &middot; Docker</p>
               </div>
-              <h3 class="project-title">Club Management System</h3>
-              <p class="project-desc">
-                Full-stack Club Management System with role-based authorization
-                covering sales, tickets, events, inventory, and reporting.
-                Features a unified transactions and analytics module with
-                advanced filtering and data export, Celery background jobs, DRF
-                APIs, and a React frontend containerized with Docker.
-              </p>
-              <div class="tag-row">
-                <span class="tag">Django</span>
-                <span class="tag">DRF</span>
-                <span class="tag">PostgreSQL</span>
-                <span class="tag">Redis</span>
-                <span class="tag">Celery</span>
-                <span class="tag">React</span>
-                <span class="tag">Docker</span>
+              <div>
+                <h3 class="plate-title">Club Management System</h3>
+                <p class="plate-desc">
+                  Full-stack Club Management System with role-based
+                  authorization covering sales, tickets, events, inventory, and
+                  reporting. Features a unified transactions and analytics
+                  module with advanced filtering and data export, Celery
+                  background jobs, DRF APIs, and a React frontend containerized
+                  with Docker.
+                </p>
+                <p class="inline-stack">
+                  Django &middot; DRF &middot; PostgreSQL &middot; Redis
+                  &middot; Celery &middot; React &middot; Docker
+                </p>
               </div>
-              <div class="project-links">
+              <div class="plate-links">
                 <a
                   href="https://github.com/hosamsemry/club-api"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="link-action"
+                  class="plate-link"
                 >
-                  <i class="fab fa-github" aria-hidden="true"></i>
-                  <span>Backend</span>
+                  <span>Backend Repo</span>
+                  <span aria-hidden="true">&nearr;</span>
                 </a>
                 <a
                   href="https://github.com/hosamsemry/Club-UI"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="link-action"
+                  class="plate-link"
                 >
-                  <i class="fab fa-github" aria-hidden="true"></i>
-                  <span>Frontend</span>
+                  <span>Frontend Repo</span>
+                  <span aria-hidden="true">&nearr;</span>
                 </a>
               </div>
             </article>
 
-            <article class="project-card reveal">
-              <div class="project-head">
-                <span class="project-num">02</span>
-                <span class="project-type">ITI Graduation Project</span>
+            <article class="plate-row reveal">
+              <div>
+                <p class="plate-meta-num">Plate II</p>
+                <p class="plate-meta-type">ITI Graduation Project</p>
               </div>
-              <h3 class="project-title">Webify &mdash; Multi-Vendor E-Commerce</h3>
-              <p class="project-desc">
-                Multi-vendor e-commerce platform with dedicated administrator
-                and seller dashboards, REST APIs built with Django REST
-                Framework, Paymob online payment processing, JWT and Google
-                authentication, and a React/Redux frontend.
-              </p>
-              <div class="tag-row">
-                <span class="tag">Django REST Framework</span>
-                <span class="tag">PostgreSQL</span>
-                <span class="tag">JWT</span>
-                <span class="tag">Google Auth</span>
-                <span class="tag">React</span>
-                <span class="tag">Redux</span>
-                <span class="tag">Bootstrap</span>
+              <div>
+                <h3 class="plate-title">
+                  Webify &mdash; Multi-Vendor E-Commerce
+                </h3>
+                <p class="plate-desc">
+                  Multi-vendor e-commerce platform with dedicated administrator
+                  and seller dashboards, REST APIs built with Django REST
+                  Framework, Paymob online payment processing, JWT and Google
+                  authentication, and a React/Redux frontend.
+                </p>
+                <p class="inline-stack">
+                  Django REST Framework &middot; PostgreSQL &middot; JWT
+                  &middot; Google Auth &middot; React &middot; Redux &middot;
+                  Bootstrap
+                </p>
               </div>
-              <div class="project-links">
+              <div class="plate-links">
                 <a
                   href="https://webify-front.onrender.com/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="link-action"
+                  class="plate-link"
                 >
-                  <i
-                    class="fas fa-arrow-up-right-from-square"
-                    aria-hidden="true"
-                  ></i>
                   <span>Live Site</span>
+                  <span aria-hidden="true">&nearr;</span>
                 </a>
                 <a
                   href="https://github.com/FatmaMahmoudElraey/ITI_Grad_Project"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="link-action"
+                  class="plate-link"
                 >
-                  <i class="fab fa-github" aria-hidden="true"></i>
                   <span>View Code</span>
+                  <span aria-hidden="true">&nearr;</span>
                 </a>
               </div>
             </article>
 
-            <article class="project-card reveal">
-              <div class="project-head">
-                <span class="project-num">03</span>
-                <span class="project-type">Mobile &middot; Encrypted</span>
+            <article class="plate-row reveal">
+              <div>
+                <p class="plate-meta-num">Plate III</p>
+                <p class="plate-meta-type">Mobile &middot; Encrypted</p>
               </div>
-              <h3 class="project-title">
-                Paydial &mdash; Offline-First Personal Finance
-              </h3>
-              <p class="project-desc">
-                Private, offline-first mobile budgeting app aligned with custom
-                payday cycles. Built with Clean Architecture, exact 64-bit
-                integer financial math, SQLCipher-encrypted local SQLite
-                storage, biometric/PBKDF2 PIN lock, AES-256-GCM encrypted
-                backups, and full Arabic/English RTL localization.
-              </p>
-              <div class="tag-row">
-                <span class="tag">Flutter</span>
-                <span class="tag">Dart</span>
-                <span class="tag">Riverpod</span>
-                <span class="tag">Drift</span>
-                <span class="tag">SQLCipher</span>
-                <span class="tag">AES-256-GCM</span>
-                <span class="tag">Clean Architecture</span>
+              <div>
+                <h3 class="plate-title">
+                  Paydial &mdash; Offline-First Personal Finance
+                </h3>
+                <p class="plate-desc">
+                  Private, offline-first mobile budgeting app aligned with
+                  custom payday cycles. Built with Clean Architecture, exact
+                  64-bit integer financial math, SQLCipher-encrypted local
+                  SQLite storage, biometric/PBKDF2 PIN lock, AES-256-GCM
+                  encrypted backups, and full Arabic/English RTL localization.
+                </p>
+                <p class="inline-stack">
+                  Flutter &middot; Dart &middot; Riverpod &middot; Drift
+                  &middot; SQLCipher &middot; AES-256-GCM &middot; Clean
+                  Architecture
+                </p>
               </div>
-              <div class="project-links">
+              <div class="plate-links">
                 <a
                   href="https://github.com/hosamsemry/Paydial"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="link-action"
+                  class="plate-link"
                 >
-                  <i class="fab fa-github" aria-hidden="true"></i>
                   <span>View Code</span>
+                  <span aria-hidden="true">&nearr;</span>
                 </a>
               </div>
             </article>
 
-            <article class="project-card reveal">
-              <div class="project-head">
-                <span class="project-num">04</span>
-                <span class="project-type">Real-Time &middot; WebSockets</span>
+            <article class="plate-row reveal">
+              <div>
+                <p class="plate-meta-num">Plate IV</p>
+                <p class="plate-meta-type">Real-Time &middot; WebSockets</p>
               </div>
-              <h3 class="project-title">Ask-hs &mdash; Community Q&amp;A</h3>
-              <p class="project-desc">
-                Community-driven Q&amp;A platform supporting user following,
-                question posting, and answer voting, with real-time
-                notifications built on Django Channels, Daphne, Redis, and
-                PostgreSQL.
-              </p>
-              <div class="tag-row">
-                <span class="tag">Django</span>
-                <span class="tag">DRF</span>
-                <span class="tag">Django Channels</span>
-                <span class="tag">Redis</span>
-                <span class="tag">Daphne</span>
-                <span class="tag">PostgreSQL</span>
+              <div>
+                <h3 class="plate-title">Ask-hs &mdash; Community Q&amp;A</h3>
+                <p class="plate-desc">
+                  Community-driven Q&amp;A platform supporting user following,
+                  question posting, and answer voting, with real-time
+                  notifications built on Django Channels, Daphne, Redis, and
+                  PostgreSQL.
+                </p>
+                <p class="inline-stack">
+                  Django &middot; DRF &middot; Django Channels &middot; Redis
+                  &middot; Daphne &middot; PostgreSQL
+                </p>
               </div>
-              <div class="project-links">
+              <div class="plate-links">
                 <a
                   href="https://ask-hs.onrender.com/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="link-action"
+                  class="plate-link"
                 >
-                  <i
-                    class="fas fa-arrow-up-right-from-square"
-                    aria-hidden="true"
-                  ></i>
                   <span>Live Site</span>
+                  <span aria-hidden="true">&nearr;</span>
                 </a>
               </div>
             </article>
@@ -701,145 +1190,150 @@
         </div>
       </section>
 
-      <!-- Interactive Proof of Speed (Before / After) -->
+      <!-- 04 / Production Proof (Interactive Before / After Drafting Plate) -->
       <section class="section" id="impact">
         <div class="container">
-          <div class="section-header reveal">
-            <div>
-              <span class="section-eyebrow">04 / Production Proof</span>
-              <h2 class="section-title">Systems Built to Take the Hit</h2>
-            </div>
+          <div class="section-head reveal">
+            <span class="section-index">04 / Production Proof</span>
+            <div class="section-head-main">
+              <h2 class="section-title">Measured Benchmarks</h2>
 
-            <div
-              class="benchmark-toggle"
-              role="group"
-              aria-label="Compare legacy versus optimized system performance"
-            >
-              <button
-                type="button"
-                class="bench-btn"
-                data-mode="legacy"
-                id="benchLegacyBtn"
-                aria-pressed="false"
+              <div
+                class="bench-switch"
+                role="group"
+                aria-label="Compare legacy versus optimized production performance"
               >
-                Before (Legacy)
-              </button>
-              <button
-                type="button"
-                class="bench-btn active"
-                data-mode="optimized"
-                id="benchOptBtn"
-                aria-pressed="true"
-              >
-                After (Optimized)
-              </button>
+                <button
+                  type="button"
+                  class="bench-btn"
+                  data-mode="legacy"
+                  id="benchLegacyBtn"
+                  aria-pressed="false"
+                >
+                  Before (Legacy)
+                </button>
+                <button
+                  type="button"
+                  class="bench-btn active"
+                  data-mode="optimized"
+                  id="benchOptBtn"
+                  aria-pressed="true"
+                >
+                  After (Optimized)
+                </button>
+              </div>
             </div>
           </div>
 
           <div
-            class="benchmark-list"
+            class="proof-ledger"
             id="benchmarkList"
             data-bench-state="optimized"
           >
-            <div class="benchmark-row reveal">
+            <div class="proof-row reveal">
               <div>
-                <h3 class="bench-title">5M+ Row SQL Server Dashboard</h3>
-                <p class="bench-sub">
+                <h3 class="proof-title">5M+ Row SQL Server Dashboard</h3>
+                <p class="proof-sub">
                   Indexing, query tuning &amp; Django ORM refactoring
                 </p>
               </div>
-              <div class="bench-track-wrap">
-                <div class="bench-track">
+              <div>
+                <div class="proof-bar-track">
                   <div
-                    class="bench-fill"
+                    class="proof-bar-fill"
                     style="--fill-leg: 98%; --fill-opt: 6%"
                   ></div>
                 </div>
-                <div class="bench-caption">
+                <div class="proof-bar-labels">
                   <span>Query response time</span>
-                  <span class="bench-state-label" data-leg="Legacy bottleneck" data-opt="Sub-second production"
+                  <span
+                    class="bench-state-label"
+                    data-leg="Legacy bottleneck"
+                    data-opt="Sub-second production"
                     >Sub-second production</span
                   >
                 </div>
               </div>
-              <div class="bench-metric">
-                <div
-                  class="bench-num"
-                  data-leg="~3 min"
-                  data-opt="&lt; 250ms"
-                >
+              <div class="proof-stat">
+                <div class="proof-num" data-leg="~3 min" data-opt="&lt; 250ms">
                   &lt; 250ms
                 </div>
                 <span
-                  class="bench-delta"
+                  class="proof-delta"
                   data-leg="180,000ms timeout risk"
-                  data-opt="~700x faster"
-                  >~700x faster</span
+                  data-opt="~700× faster"
+                  >~700&times; faster</span
                 >
               </div>
             </div>
 
-            <div class="benchmark-row reveal">
+            <div class="proof-row reveal">
               <div>
-                <h3 class="bench-title">14-Tenant Oil Integration Platform</h3>
-                <p class="bench-sub">
+                <h3 class="proof-title">14-Tenant Oil Integration Platform</h3>
+                <p class="proof-sub">
                   Django/Celery, Redis locks &amp; per-tenant circuit breakers
                 </p>
               </div>
-              <div class="bench-track-wrap">
-                <div class="bench-track">
+              <div>
+                <div class="proof-bar-track">
                   <div
-                    class="bench-fill"
+                    class="proof-bar-fill"
                     style="--fill-leg: 94%; --fill-opt: 10%"
                   ></div>
                 </div>
-                <div class="bench-caption">
+                <div class="proof-bar-labels">
                   <span>Sync cycle (~4,000 orders/day)</span>
-                  <span class="bench-state-label" data-leg="Serial blocking jobs" data-opt="56 automated tests"
+                  <span
+                    class="bench-state-label"
+                    data-leg="Serial blocking jobs"
+                    data-opt="56 automated tests"
                     >56 automated tests</span
                   >
                 </div>
               </div>
-              <div class="bench-metric">
-                <div class="bench-num" data-leg="10 min" data-opt="20 sec">
+              <div class="proof-stat">
+                <div class="proof-num" data-leg="10 min" data-opt="20 sec">
                   20 sec
                 </div>
                 <span
-                  class="bench-delta"
-                  data-leg="Single-tenant failure cascade"
-                  data-opt="30x faster cycles"
-                  >30x faster cycles</span
+                  class="proof-delta"
+                  data-leg="Single-tenant cascade"
+                  data-opt="30× faster cycles"
+                  >30&times; faster cycles</span
                 >
               </div>
             </div>
 
-            <div class="benchmark-row reveal">
+            <div class="proof-row reveal">
               <div>
-                <h3 class="bench-title">3,800+ Stations KPI Dashboard</h3>
-                <p class="bench-sub">
+                <h3 class="proof-title">3,800+ Stations KPI Dashboard</h3>
+                <p class="proof-sub">
                   Server-side pagination, Redis caching &amp; payload trim
                 </p>
               </div>
-              <div class="bench-track-wrap">
-                <div class="bench-track">
+              <div>
+                <div class="proof-bar-track">
                   <div
-                    class="bench-fill"
+                    class="proof-bar-fill"
                     style="--fill-leg: 92%; --fill-opt: 8%"
                   ></div>
                 </div>
-                <div class="bench-caption">
+                <div class="proof-bar-labels">
                   <span>Table load &amp; page weight</span>
-                  <span class="bench-state-label" data-leg="+4.38 MB unused bloat" data-opt="-4.38 MB trimmed/page"
+                  <span
+                    class="bench-state-label"
+                    data-leg="+4.38 MB unused bloat"
+                    data-opt="-4.38 MB trimmed/page"
                     >-4.38 MB trimmed/page</span
                   >
                 </div>
               </div>
-              <div class="bench-metric">
-                <div class="bench-num" data-leg="2.88s" data-opt="127ms">
+              <div class="proof-stat">
+                <div class="proof-num" data-leg="2.88s" data-opt="127ms">
                   127ms
                 </div>
                 <span
-                  class="bench-delta"
+                  class="proof-delta"
                   data-leg="Heavy client render"
                   data-opt="95% load reduction"
                   >95% load reduction</span
@@ -850,153 +1344,141 @@
         </div>
       </section>
 
-      <!-- Freelance Services -->
+      <!-- 05 / Freelance & Consulting Services -->
       <section class="section" id="services">
         <div class="container">
-          <div class="section-header reveal">
-            <div>
-              <span class="section-eyebrow">05 / Freelance &amp; Consulting</span>
-              <h2 class="section-title">Services</h2>
+          <div class="section-head reveal">
+            <span class="section-index">05 / Services</span>
+            <div class="section-head-main">
+              <h2 class="section-title">Freelance &amp; Consulting</h2>
+              <p class="section-subtitle">
+                Available for custom websites, full-stack systems, SQL
+                performance audits, and Flutter mobile apps.
+              </p>
             </div>
-            <p class="section-desc">
-              Available for freelance builds, custom websites, performance
-              audits, and technical problem-solving.
-            </p>
           </div>
 
-          <div class="services-grid">
-            <div class="service-item reveal">
+          <div class="services-spec">
+            <div class="service-cell reveal">
+              <span class="service-num">SPEC 01</span>
               <h3 class="service-title">Websites &amp; Portfolios</h3>
               <p class="service-desc">
-                Fast, responsive personal portfolios, landing pages, and
+                Fast, distinctive personal portfolios, landing pages, and
                 bilingual (Arabic/English) showcase websites tailored to your
                 brand.
               </p>
-              <div class="tag-row">
-                <span class="tag">Portfolios</span>
-                <span class="tag">Landing Pages</span>
-                <span class="tag">Bilingual AR/EN</span>
-                <span class="tag">Responsive UI</span>
-              </div>
-              <div class="service-actions">
+              <p class="inline-stack">
+                Portfolios &middot; Landing Pages &middot; Bilingual AR/EN
+                &middot; Responsive UI
+              </p>
+              <div class="service-links">
                 <a
                   href="#contact"
-                  class="link-action service-inquire"
+                  class="service-link service-inquire"
                   data-service="Website / Portfolio"
                 >
-                  <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                  <span>Inquire via Form</span>
+                  <span>Inquire via Form &rarr;</span>
                 </a>
                 <a
                   href="https://wa.me/201092155992?text=Hi%20Hosam%2C%20I%27m%20interested%20in%20building%20a%20Website%20%2F%20Portfolio."
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="link-action"
+                  class="service-link"
                 >
-                  <i class="fab fa-whatsapp" aria-hidden="true"></i>
-                  <span>WhatsApp</span>
+                  <span>WhatsApp &nearr;</span>
                 </a>
               </div>
             </div>
 
-            <div class="service-item reveal">
+            <div class="service-cell reveal">
+              <span class="service-num">SPEC 02</span>
               <h3 class="service-title">Full-Stack Web Apps &amp; APIs</h3>
               <p class="service-desc">
                 End-to-end web applications, admin dashboards, REST APIs,
                 authentication, background jobs, and payment or third-party
                 integrations.
               </p>
-              <div class="tag-row">
-                <span class="tag">Django &amp; DRF</span>
-                <span class="tag">React / Next.js</span>
-                <span class="tag">PostgreSQL / SQL Server</span>
-                <span class="tag">Docker</span>
-              </div>
-              <div class="service-actions">
+              <p class="inline-stack">
+                Django &amp; DRF &middot; React / Next.js &middot; PostgreSQL /
+                SQL Server &middot; Docker
+              </p>
+              <div class="service-links">
                 <a
                   href="#contact"
-                  class="link-action service-inquire"
+                  class="service-link service-inquire"
                   data-service="Full-Stack Web App / API"
                 >
-                  <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                  <span>Inquire via Form</span>
+                  <span>Inquire via Form &rarr;</span>
                 </a>
                 <a
                   href="https://wa.me/201092155992?text=Hi%20Hosam%2C%20I%27m%20interested%20in%20a%20Full-Stack%20Web%20App%20%2F%20API%20project."
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="link-action"
+                  class="service-link"
                 >
-                  <i class="fab fa-whatsapp" aria-hidden="true"></i>
-                  <span>WhatsApp</span>
+                  <span>WhatsApp &nearr;</span>
                 </a>
               </div>
             </div>
 
-            <div class="service-item reveal">
+            <div class="service-cell reveal">
+              <span class="service-num">SPEC 03</span>
               <h3 class="service-title">Bug Fixing &amp; Performance</h3>
               <p class="service-desc">
                 Debugging production issues, speeding up slow SQL and Django
                 queries, implementing Redis caching and pagination, and cleaning
                 up legacy codebases.
               </p>
-              <div class="tag-row">
-                <span class="tag">Bug Fixes</span>
-                <span class="tag">SQL Optimization</span>
-                <span class="tag">Redis Caching</span>
-                <span class="tag">Refactoring</span>
-              </div>
-              <div class="service-actions">
+              <p class="inline-stack">
+                Bug Fixes &middot; SQL Optimization &middot; Redis Caching
+                &middot; Refactoring
+              </p>
+              <div class="service-links">
                 <a
                   href="#contact"
-                  class="link-action service-inquire"
+                  class="service-link service-inquire"
                   data-service="Bug Fixing & Optimization"
                 >
-                  <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                  <span>Inquire via Form</span>
+                  <span>Inquire via Form &rarr;</span>
                 </a>
                 <a
                   href="https://wa.me/201092155992?text=Hi%20Hosam%2C%20I%20need%20help%20with%20Bug%20Fixing%20%2F%20Performance%20Optimization."
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="link-action"
+                  class="service-link"
                 >
-                  <i class="fab fa-whatsapp" aria-hidden="true"></i>
-                  <span>WhatsApp</span>
+                  <span>WhatsApp &nearr;</span>
                 </a>
               </div>
             </div>
 
-            <div class="service-item reveal">
+            <div class="service-cell reveal">
+              <span class="service-num">SPEC 04</span>
               <h3 class="service-title">Mobile Applications</h3>
               <p class="service-desc">
                 Cross-platform Flutter apps with offline-first encrypted
                 storage, clean mobile UX, and full Arabic/English RTL
                 localization.
               </p>
-              <div class="tag-row">
-                <span class="tag">Flutter</span>
-                <span class="tag">Android &amp; iOS</span>
-                <span class="tag">Offline-First</span>
-                <span class="tag">SQLite</span>
-              </div>
-              <div class="service-actions">
+              <p class="inline-stack">
+                Flutter &middot; Android &amp; iOS &middot; Offline-First
+                &middot; SQLite
+              </p>
+              <div class="service-links">
                 <a
                   href="#contact"
-                  class="link-action service-inquire"
+                  class="service-link service-inquire"
                   data-service="Mobile App"
                 >
-                  <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                  <span>Inquire via Form</span>
+                  <span>Inquire via Form &rarr;</span>
                 </a>
                 <a
                   href="https://wa.me/201092155992?text=Hi%20Hosam%2C%20I%27m%20interested%20in%20building%20a%20Mobile%20App."
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="link-action"
+                  class="service-link"
                 >
-                  <i class="fab fa-whatsapp" aria-hidden="true"></i>
-                  <span>WhatsApp</span>
+                  <span>WhatsApp &nearr;</span>
                 </a>
               </div>
             </div>
@@ -1004,64 +1486,65 @@
         </div>
       </section>
 
-      <!-- Contact -->
+      <!-- 06 / Contact — Studio Dispatch -->
       <section class="section" id="contact">
         <div class="container">
-          <div class="contact-panel reveal">
-            <div>
-              <span class="section-eyebrow">06 / Contact</span>
+          <div class="section-head reveal">
+            <span class="section-index">06 / Dispatch</span>
+            <div class="section-head-main">
               <h2 class="section-title">Let&rsquo;s Build Together</h2>
-              <p class="contact-lead">
+            </div>
+          </div>
+
+          <div class="dispatch-grid reveal">
+            <div>
+              <p class="dispatch-lead">
                 Based in Maadi, Egypt. Open to full-time backend/full-stack
-                roles, freelance projects, custom websites, and performance
-                engineering.
+                engineering roles, freelance builds, custom websites, and
+                performance optimization.
               </p>
 
-              <div class="contact-links">
+              <div class="dispatch-channels">
                 <a
                   id="whatsappCta"
                   href="https://wa.me/201092155992?text=Hi%20Hosam%2C%20I%27d%20like%20to%20discuss%20a%20project%20with%20you."
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="btn btn-primary"
+                  class="channel-row"
                 >
-                  <i class="fab fa-whatsapp" aria-hidden="true"></i>
-                  <span>WhatsApp</span>
+                  <span class="channel-label">WhatsApp</span>
+                  <span class="channel-val">+20 109 215 5992 &nearr;</span>
                 </a>
                 <a
                   id="emailCta"
                   href="mailto:semryhosam@gmail.com?subject=Project%20Inquiry"
-                  class="btn btn-secondary"
+                  class="channel-row"
                 >
-                  <i class="fas fa-envelope" aria-hidden="true"></i>
-                  <span>semryhosam@gmail.com</span>
-                </a>
-                <a href="tel:+201092155992" class="btn btn-ghost">
-                  <i class="fas fa-phone" aria-hidden="true"></i>
-                  <span>+20 109 215 5992</span>
+                  <span class="channel-label">Email</span>
+                  <span class="channel-val">semryhosam@gmail.com &nearr;</span>
                 </a>
                 <a
                   href="https://www.linkedin.com/in/hosam-semry"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="btn btn-ghost"
+                  class="channel-row"
                 >
-                  <i class="fab fa-linkedin" aria-hidden="true"></i>
-                  <span>LinkedIn</span>
+                  <span class="channel-label">LinkedIn</span>
+                  <span class="channel-val">/in/hosam-semry &nearr;</span>
                 </a>
                 <a
                   href="https://github.com/hosamsemry"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="btn btn-ghost"
+                  class="channel-row"
                 >
-                  <i class="fab fa-github" aria-hidden="true"></i>
-                  <span>GitHub</span>
+                  <span class="channel-label">GitHub</span>
+                  <span class="channel-val">@hosamsemry &nearr;</span>
                 </a>
               </div>
             </div>
 
-            <form id="contactForm" class="contact-form">
+            <form id="contactForm" class="dispatch-form">
               <input
                 type="checkbox"
                 name="botcheck"
@@ -1069,34 +1552,34 @@
                 tabindex="-1"
                 autocomplete="off"
               />
-              <div class="form-row">
-                <div class="form-field">
+              <div class="form-grid-2">
+                <div class="field">
                   <label for="contactName">Name</label>
                   <input
                     id="contactName"
                     name="name"
                     type="text"
-                    class="form-input"
+                    class="field-input"
                     placeholder="Your name"
                     required
                   />
                 </div>
-                <div class="form-field">
+                <div class="field">
                   <label for="contactEmail">Email</label>
                   <input
                     id="contactEmail"
                     name="email"
                     type="email"
-                    class="form-input"
+                    class="field-input"
                     placeholder="you@example.com"
                     required
                   />
                 </div>
               </div>
 
-              <div class="form-field">
-                <label for="contactService">What do you need?</label>
-                <select id="contactService" name="service" class="form-input">
+              <div class="field">
+                <label for="contactService">Scope of Work</label>
+                <select id="contactService" name="service" class="field-input">
                   <option value="Website / Portfolio">
                     Website / Portfolio
                   </option>
@@ -1114,24 +1597,20 @@
                 </select>
               </div>
 
-              <div class="form-field">
-                <label for="contactMessage">Project Details</label>
+              <div class="field">
+                <label for="contactMessage">Project Brief</label>
                 <textarea
                   id="contactMessage"
                   name="message"
-                  class="form-input"
+                  class="field-input"
                   placeholder="Tell me about your project, timeline, or bottleneck..."
                   required
                 ></textarea>
               </div>
 
-              <button
-                type="submit"
-                id="contactSubmit"
-                class="btn btn-primary"
-              >
-                <i class="fas fa-paper-plane" aria-hidden="true"></i>
-                <span>Send Message</span>
+              <button type="submit" id="contactSubmit" class="btn btn-ink">
+                <span>Transmit Dispatch</span>
+                <span aria-hidden="true">&rarr;</span>
               </button>
               <div id="formStatus" class="form-status" role="status"></div>
             </form>
@@ -1144,7 +1623,10 @@
     <footer class="site-footer">
       <div class="container">
         <div class="footer-inner">
-          <span>&copy; <span id="year"></span> Hosam Semry &middot; Built in Cairo.</span>
+          <span
+            >&copy; <span id="year"></span> Hosam Semry &middot; Archival Folio
+            &middot; Maadi, Cairo.</span
+          >
           <div class="footer-links">
             <a
               href="https://github.com/hosamsemry"
@@ -1159,7 +1641,7 @@
               >LinkedIn</a
             >
             <a href="mailto:semryhosam@gmail.com">Email</a>
-            <a href="#top">Back to top &uarr;</a>
+            <a href="#top">Top &uarr;</a>
           </div>
         </div>
       </div>
