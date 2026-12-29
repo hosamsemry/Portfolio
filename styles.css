@@ -409,85 +409,6 @@ textarea {
   font-weight: 600;
 }
 
-/* Red-Pencil Hand-Drawn Margin Annotation */
-.red-pencil-note {
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.7rem 1.15rem;
-  padding: 0.85rem 0;
-  margin-bottom: 1.9rem;
-  border-top: 1px dashed var(--rule-strong);
-  border-bottom: 1px dashed var(--rule-strong);
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-}
-
-.rp-metric {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-}
-
-.rp-old {
-  position: relative;
-  color: var(--ink-muted);
-  padding: 0 0.2rem;
-}
-
-.rp-old::after {
-  content: "";
-  position: absolute;
-  left: -3px;
-  right: -3px;
-  top: 52%;
-  height: 2px;
-  background: var(--vermilion);
-  transform: rotate(-7deg);
-}
-
-.rp-arrow {
-  color: var(--vermilion);
-  font-weight: 700;
-}
-
-.rp-new {
-  position: relative;
-  color: var(--vermilion);
-  font-weight: 700;
-  padding: 0.14rem 0.55rem;
-}
-
-.rp-circle-svg {
-  position: absolute;
-  inset: -6px -8px;
-  width: calc(100% + 16px);
-  height: calc(100% + 12px);
-  pointer-events: none;
-  overflow: visible;
-}
-
-.rp-circle-path {
-  fill: none;
-  stroke: var(--vermilion);
-  stroke-width: 1.9;
-  stroke-linecap: round;
-  stroke-dasharray: 220;
-  stroke-dashoffset: 220;
-  animation: drawStroke 1.1s var(--ease) 0.45s forwards;
-}
-
-@keyframes drawStroke {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-.rp-caption {
-  color: var(--ink-muted);
-  font-size: 0.76rem;
-}
-
 /* Action Row */
 .hero-actions {
   display: flex;
@@ -553,237 +474,68 @@ textarea {
   border-bottom-color: var(--vermilion);
 }
 
-/* ─── Right Column: Interactive X-Ray Blueprint Stage + Clipped Dossier Photo ─── */
-.xray-stage-wrap {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.xray-stage {
+/* ─── Right Column: Clean Archival Portrait Plate ─── */
+.hero-portrait-frame {
   position: relative;
   width: 100%;
-  aspect-ratio: 1 / 1.02;
-  min-height: 360px;
-  border: 1px solid var(--rule-strong);
-  background: var(--paper-deep);
-  overflow: hidden;
-  cursor: crosshair;
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
+  max-width: 390px;
+  justify-self: end;
 }
 
-/* Architectural corner registration marks */
-.xray-stage::before,
-.xray-stage::after {
+.portrait-mat {
+  position: relative;
+  padding: 0.85rem;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper-deep);
+  transition: border-color 0.3s ease, transform 0.35s var(--ease);
+}
+
+.hero-portrait-frame:hover .portrait-mat {
+  border-color: var(--ink);
+  transform: translateY(-3px);
+}
+
+.portrait-mat::before,
+.portrait-mat::after {
   content: "+";
   position: absolute;
   font-family: var(--font-mono);
-  font-size: 0.85rem;
-  color: var(--ink-muted);
-  z-index: 6;
-  pointer-events: none;
-}
-.xray-stage::before {
-  top: 0.5rem;
-  left: 0.65rem;
-}
-.xray-stage::after {
-  bottom: 0.5rem;
-  right: 0.65rem;
-}
-
-/* Layer 1: Warm Paper Editorial Surface (Visible outside X-Ray lens) */
-.xray-paper-layer {
-  position: absolute;
-  inset: 0;
-  padding: 1.85rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  background:
-    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.35), transparent 60%),
-    var(--paper-deep);
-}
-
-[data-mode="blueprint"] .xray-paper-layer {
-  background: var(--paper-deep);
-}
-
-.dossier-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 1rem;
-}
-
-.dossier-index {
-  font-family: var(--font-mono);
-  font-size: 0.69rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
-  line-height: 1.55;
-}
-
-.dossier-index strong {
-  display: block;
-  color: var(--ink);
-  font-size: 0.76rem;
-}
-
-/* Clipped Studio Portrait Print */
-.portrait-print {
-  position: relative;
-  width: 146px;
-  background: #fdfbf7;
-  padding: 0.42rem 0.42rem 0.6rem;
-  box-shadow: 0 12px 28px rgba(22, 20, 18, 0.16);
-  transform: rotate(2.2deg);
-  flex-shrink: 0;
-  transition: transform 0.35s var(--ease);
-}
-
-.xray-stage:hover .portrait-print {
-  transform: rotate(0.6deg);
-}
-
-.portrait-clip {
-  position: absolute;
-  top: -15px;
-  right: 16px;
-  width: 22px;
-  height: 40px;
-  z-index: 3;
-  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.22));
-}
-
-.portrait-print img {
-  width: 100%;
-  aspect-ratio: 4 / 4.3;
-  object-fit: cover;
-  object-position: center 22%;
-  display: block;
-  filter: contrast(1.03) saturate(0.95);
-}
-
-.portrait-caption {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 0.4rem;
-  font-family: var(--font-mono);
-  font-size: 0.58rem;
-  letter-spacing: 0.04em;
-  color: #554f47;
-  text-transform: uppercase;
-}
-
-.dossier-metrics {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1rem 1.25rem;
-  padding-top: 1.15rem;
-  border-top: 1px solid var(--rule);
-}
-
-.dm-val {
-  font-family: var(--font-serif);
-  font-size: 1.85rem;
-  font-weight: 600;
+  font-size: 0.78rem;
   line-height: 1;
-  letter-spacing: -0.03em;
-  color: var(--ink);
-}
-
-.dm-val.is-vermilion {
-  color: var(--vermilion);
-}
-
-.dm-label {
-  margin-top: 0.25rem;
-  font-family: var(--font-mono);
-  font-size: 0.67rem;
   color: var(--ink-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-/* Layer 2: Live Cobalt Cyanotype Blueprint Revealed Inside Circular X-Ray Lens */
-.xray-blueprint-layer {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  background:
-    linear-gradient(to right, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
-    radial-gradient(circle at 50% 50%, #1444a3 0%, #0b2660 100%);
-  background-size: 24px 24px, 24px 24px, 100% 100%;
-  clip-path: circle(var(--lens-r, 118px) at var(--lens-x, 42%) var(--lens-y, 56%));
-  -webkit-clip-path: circle(var(--lens-r, 118px) at var(--lens-x, 42%) var(--lens-y, 56%));
   pointer-events: none;
-  transition: clip-path 0.05s linear;
 }
 
-.xray-blueprint-svg {
+.portrait-mat::before {
+  top: 0.25rem;
+  left: 0.32rem;
+}
+
+.portrait-mat::after {
+  bottom: 0.25rem;
+  right: 0.32rem;
+}
+
+.portrait-img {
   width: 100%;
-  height: 100%;
+  aspect-ratio: 4 / 4.55;
+  object-fit: cover;
+  object-position: center 20%;
   display: block;
+  filter: contrast(1.03);
 }
 
-/* Pulsing blueprint packet path animation */
-.bp-flow {
-  stroke-dasharray: 5 5;
-  animation: bpFlow 1.8s linear infinite;
-}
-
-@keyframes bpFlow {
-  to {
-    stroke-dashoffset: -20;
-  }
-}
-
-/* Circular Loupe Rim with Engraved Degree Ticks */
-.xray-lens-ring {
-  position: absolute;
-  width: calc(var(--lens-r, 118px) * 2);
-  height: calc(var(--lens-r, 118px) * 2);
-  left: var(--lens-x, 42%);
-  top: var(--lens-y, 56%);
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  z-index: 5;
-  pointer-events: none;
-  box-shadow:
-    0 14px 36px rgba(11, 38, 96, 0.34),
-    inset 0 0 0 1.5px rgba(255, 255, 255, 0.65);
-}
-
-.xray-lens-ring svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.xray-caption-bar {
+.portrait-plate-meta {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
+  padding-top: 0.75rem;
   font-family: var(--font-mono);
   font-size: 0.71rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
   color: var(--ink-muted);
-}
-
-.xray-hint-badge {
-  color: var(--cobalt);
-  font-weight: 600;
-}
-
-#xrayCoords {
-  white-space: nowrap;
-  flex-shrink: 0;
 }
 
 /* ─── Sections (Zero Cards — Pure Editorial Monograph) ─── */
@@ -1041,111 +793,6 @@ textarea {
   font-size: 0.74rem;
   color: var(--ink-muted);
   letter-spacing: 0.03em;
-}
-
-/* Interactive 14-Tenant Circuit Breaker Bus (Live Engineering Demo on the Paper) */
-.breaker-panel {
-  margin: 1.6rem 0 1.4rem;
-  padding: 1.25rem 1.35rem;
-  border: 1px dashed var(--rule-strong);
-  background: var(--paper-deep);
-}
-
-.breaker-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.65rem;
-  margin-bottom: 0.95rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-}
-
-.breaker-title {
-  color: var(--ink);
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.breaker-status {
-  color: var(--emerald);
-  font-weight: 600;
-}
-
-.breaker-status.has-trip {
-  color: var(--vermilion);
-}
-
-.breaker-bus {
-  display: grid;
-  grid-template-columns: repeat(14, minmax(0, 1fr));
-  gap: 0.35rem;
-}
-
-.tenant-switch {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.5rem 0.2rem;
-  border: 1px solid var(--rule-strong);
-  background: var(--paper);
-  cursor: pointer;
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
-  font-weight: 600;
-  color: var(--ink-muted);
-  transition: transform 0.14s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
-}
-
-.tenant-switch:hover {
-  transform: translateY(-2px);
-  border-color: var(--ink);
-  color: var(--ink);
-}
-
-.tenant-led {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--emerald);
-  transition: background-color 0.2s ease, transform 0.2s ease;
-}
-
-.tenant-switch.is-tripped {
-  background: var(--vermilion);
-  border-color: var(--vermilion);
-  color: #ffffff;
-}
-
-.tenant-switch.is-tripped .tenant-led {
-  background: #ffffff;
-  transform: scale(0.85);
-}
-
-.breaker-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 0.75rem;
-  font-family: var(--font-mono);
-  font-size: 0.69rem;
-  color: var(--ink-muted);
-}
-
-.breaker-reset {
-  border: none;
-  background: none;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 600;
-  color: var(--cobalt);
-  text-decoration: underline;
-  cursor: pointer;
 }
 
 /* Education Ledger */
@@ -1636,10 +1283,9 @@ textarea.field-input {
     gap: 2.25rem;
   }
 
-  .xray-stage {
-    max-width: 560px;
-    aspect-ratio: 4 / 3.45;
-    min-height: 340px;
+  .hero-portrait-frame {
+    max-width: 360px;
+    justify-self: start;
   }
 
   .section-head,
@@ -1661,10 +1307,6 @@ textarea.field-input {
 
   .proof-stat {
     text-align: left;
-  }
-
-  .breaker-bus {
-    grid-template-columns: repeat(7, minmax(0, 1fr));
   }
 
   .dispatch-grid {
@@ -1726,21 +1368,8 @@ textarea.field-input {
     padding: 1.75rem 0 2.75rem;
   }
 
-  .xray-stage {
-    aspect-ratio: auto;
-    min-height: 372px;
-  }
-
-  .xray-paper-layer {
-    padding: 1.25rem;
-  }
-
-  .dm-val {
-    font-size: 1.5rem;
-  }
-
-  .portrait-print {
-    width: 118px;
+  .hero-portrait-frame {
+    max-width: 300px;
   }
 
   .services-spec,
@@ -1790,14 +1419,5 @@ textarea.field-input {
     opacity: 1;
     transform: none;
     transition: none;
-  }
-
-  .rp-circle-path {
-    stroke-dashoffset: 0;
-    animation: none;
-  }
-
-  .bp-flow {
-    animation: none;
   }
 }
