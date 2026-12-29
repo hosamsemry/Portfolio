@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════
-   HOSAM SEMRY — ARCHIVAL DRAFTING MONOGRAPH & CYANOTYPE X-RAY
-   Zero cards. Pure typography, warm paper, live blueprint ink.
+   HOSAM SEMRY — ARCHIVAL EDITORIAL MONOGRAPH (PAPER / DARK)
+   Zero cards. Pure typography, warm cotton paper & dark inkstone.
    ═══════════════════════════════════════════════════════════ */
 
 :root {
@@ -15,7 +15,7 @@
   --rule: rgba(22, 20, 18, 0.14);
   --rule-strong: rgba(22, 20, 18, 0.32);
 
-  /* Architectural Accents */
+  /* Editorial Accents */
   --vermilion: #d1341f;
   --vermilion-soft: rgba(209, 52, 31, 0.11);
   --cobalt: #113b8c;
@@ -32,23 +32,23 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Full-Page Cyanotype Blueprint Mode */
-[data-mode="blueprint"] {
-  --paper: #0b2660;
-  --paper-deep: #081d4c;
-  --paper-tint: rgba(11, 38, 96, 0.9);
-  --ink: #f4f7ff;
-  --ink-body: #d3e1ff;
-  --ink-muted: #8fb0eb;
-  --ink-faint: #5e82c4;
-  --rule: rgba(211, 225, 255, 0.2);
-  --rule-strong: rgba(244, 247, 255, 0.44);
+/* Warm Editorial Dark Mode (Archival Inkstone & Ivory) */
+[data-mode="dark"] {
+  --paper: #121110;
+  --paper-deep: #1a1816;
+  --paper-tint: rgba(18, 17, 16, 0.88);
+  --ink: #f2ece1;
+  --ink-body: #c7bfb3;
+  --ink-muted: #8e867b;
+  --ink-faint: #5e5850;
+  --rule: rgba(242, 236, 225, 0.12);
+  --rule-strong: rgba(242, 236, 225, 0.28);
 
-  --vermilion: #ff9f43;
-  --vermilion-soft: rgba(255, 159, 67, 0.16);
-  --cobalt: #7db4ff;
-  --cobalt-soft: rgba(125, 180, 255, 0.16);
-  --emerald: #5eead4;
+  --vermilion: #e8553f;
+  --vermilion-soft: rgba(232, 85, 63, 0.14);
+  --cobalt: #d9b675;
+  --cobalt-soft: rgba(217, 182, 117, 0.14);
+  --emerald: #4ade80;
 }
 
 /* ─── Base & Reset ─── */
@@ -72,7 +72,7 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color 0.5s var(--ease), color 0.4s var(--ease);
+  transition: background-color 0.45s var(--ease), color 0.35s var(--ease);
 }
 
 /* Fine archival paper fiber grain (subtle, tactile depth) */
@@ -82,22 +82,8 @@ body::before {
   inset: 0;
   pointer-events: none;
   z-index: 999;
-  opacity: 0.045;
+  opacity: 0.04;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-}
-
-/* Cyanotype drafting crosshairs subtle overlay only in Blueprint Mode */
-[data-mode="blueprint"] body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.16;
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.25) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.25) 1px, transparent 1px);
-  background-size: 64px 64px;
 }
 
 a {
@@ -269,18 +255,24 @@ textarea {
   letter-spacing: 0.05em;
   text-transform: uppercase;
   padding: 0.48rem 0.88rem;
-  border: 1.5px solid var(--cobalt);
-  background: var(--cobalt);
-  color: #f4f7ff;
+  border: 1.5px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
   cursor: pointer;
   white-space: nowrap;
   transition: transform 0.16s var(--ease), background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 
-[data-mode="blueprint"] .mode-toggle {
-  background: #f4efe6;
-  border-color: #f4efe6;
-  color: #0b2660;
+.mode-toggle .mode-icon-sun {
+  display: none;
+}
+
+[data-mode="dark"] .mode-toggle .mode-icon-moon {
+  display: none;
+}
+
+[data-mode="dark"] .mode-toggle .mode-icon-sun {
+  display: block;
 }
 
 .mode-toggle:hover {
@@ -946,9 +938,9 @@ textarea {
   color: #ffffff;
 }
 
-[data-mode="blueprint"] .bench-btn.active[data-mode="optimized"] {
-  background: #f4efe6;
-  color: #0b2660;
+[data-mode="dark"] .bench-btn.active[data-mode="optimized"] {
+  background: var(--cobalt);
+  color: #121110;
 }
 
 .bench-btn.active[data-mode="legacy"] {

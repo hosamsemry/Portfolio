@@ -18,16 +18,17 @@
     scrollMeter.style.width = `${pct.toFixed(2)}%`;
   };
 
-  /* ─── 2. Paper ↔ Cyanotype Blueprint Full-Page Toggle ─── */
+  /* ─── 2. Paper ↔ Dark Mode Toggle ─── */
   const modeToggleBtn = document.getElementById("modeToggleBtn");
   const modeToggleLabel = document.getElementById("modeToggleLabel");
 
   const syncModeUI = (mode) => {
-    const isBlueprint = mode === "blueprint";
-    document.documentElement.dataset.mode = mode;
-    modeToggleBtn?.setAttribute("aria-pressed", String(isBlueprint));
+    const normalized = mode === "dark" ? "dark" : "paper";
+    const isDark = normalized === "dark";
+    document.documentElement.dataset.mode = normalized;
+    modeToggleBtn?.setAttribute("aria-pressed", String(isDark));
     if (modeToggleLabel) {
-      modeToggleLabel.textContent = isBlueprint ? "Paper" : "Blueprint";
+      modeToggleLabel.textContent = isDark ? "Paper" : "Dark";
     }
   };
 
@@ -35,9 +36,7 @@
 
   modeToggleBtn?.addEventListener("click", () => {
     const next =
-      document.documentElement.dataset.mode === "blueprint"
-        ? "paper"
-        : "blueprint";
+      document.documentElement.dataset.mode === "dark" ? "paper" : "dark";
     syncModeUI(next);
     try {
       localStorage.setItem("hs_sheet_mode", next);

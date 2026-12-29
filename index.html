@@ -34,8 +34,10 @@
     <script>
       (function () {
         var saved = localStorage.getItem("hs_sheet_mode");
-        if (saved === "blueprint" || saved === "paper") {
+        if (saved === "dark" || saved === "paper") {
           document.documentElement.dataset.mode = saved;
+        } else if (saved === "blueprint") {
+          document.documentElement.dataset.mode = "dark";
         }
       })();
     </script>
@@ -87,9 +89,26 @@
               class="mode-toggle"
               id="modeToggleBtn"
               aria-pressed="false"
-              aria-label="Toggle full-page Cyanotype Blueprint mode"
+              aria-label="Toggle Dark and Paper mode"
             >
               <svg
+                class="mode-icon-moon"
+                width="15"
+                height="15"
+                viewBox="0 0 16 16"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M13.5 9.8A5.8 5.8 0 0 1 6.2 2.5a5.8 5.8 0 1 0 7.3 7.3Z"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <svg
+                class="mode-icon-sun"
                 width="15"
                 height="15"
                 viewBox="0 0 16 16"
@@ -99,17 +118,18 @@
                 <circle
                   cx="8"
                   cy="8"
-                  r="6"
+                  r="3.2"
                   stroke="currentColor"
-                  stroke-width="1.6"
+                  stroke-width="1.5"
                 />
                 <path
-                  d="M8 2V14M2 8H14"
+                  d="M8 1.5V3M8 13V14.5M1.5 8H3M13 8H14.5M3.4 3.4L4.5 4.5M11.5 11.5L12.6 12.6M12.6 3.4L11.5 4.5M4.5 11.5L3.4 12.6"
                   stroke="currentColor"
-                  stroke-width="1.2"
+                  stroke-width="1.4"
+                  stroke-linecap="round"
                 />
               </svg>
-              <span id="modeToggleLabel">Blueprint</span>
+              <span id="modeToggleLabel">Dark</span>
             </button>
             <button
               type="button"
