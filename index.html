@@ -19,8 +19,10 @@
     />
     <meta
       property="og:image"
-      content="https://hosamsemry.github.io/Portfolio/me.jpeg"
+      content="https://hosamsemry.github.io/Portfolio/og-image.png"
     />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Hosam Semry — Software Engineer" />
     <meta
@@ -29,14 +31,20 @@
     />
     <meta
       name="twitter:image"
-      content="https://hosamsemry.github.io/Portfolio/me.jpeg"
+      content="https://hosamsemry.github.io/Portfolio/og-image.png"
     />
     <script>
       (function () {
-        var saved = localStorage.getItem("hs_sheet_mode");
+        var saved = null;
+        try {
+          saved = localStorage.getItem("hs_sheet_mode");
+        } catch (e) {}
         if (saved === "dark" || saved === "paper") {
           document.documentElement.dataset.mode = saved;
-        } else if (saved === "blueprint") {
+        } else if (
+          window.matchMedia &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches
+        ) {
           document.documentElement.dataset.mode = "dark";
         }
       })();
@@ -59,7 +67,7 @@
         <nav class="nav-bar" aria-label="Primary">
           <a href="#top" class="brand">
             <span class="brand-name">Hosam Semry</span>
-            <span class="brand-code">Folio &rsquo;26</span>
+            <span class="brand-code">SWE</span>
           </a>
 
           <ul class="nav-links" id="navLinks">
@@ -177,11 +185,11 @@
     </header>
 
     <main id="top">
-      <!-- Hero: Editorial Monograph Sheet -->
+      <!-- Hero -->
       <section class="hero" aria-label="Introduction">
         <div class="container">
           <div class="sheet-meta-strip">
-            <span><strong>Maadi, Cairo</strong> &middot; 30.0&deg;N 31.2&deg;E</span>
+            <span><strong>Maadi, Cairo</strong> &middot; Egypt</span>
             <span>Software Engineer &mdash; Backend &amp; Distributed Systems</span>
             <span class="sheet-status">&bull; Open to Opportunities</span>
           </div>
@@ -195,14 +203,14 @@
 
               <p class="hero-lead">
                 I engineer <strong>high-performance backend architectures</strong>,
-                multi-tenant industrial pipelines, and resilient web &amp; mobile
+                multi-tenant integration platforms, and resilient web &amp; mobile
                 applications &mdash; taking legacy bottlenecks and rebuilding
                 them into sub-second production systems.
               </p>
 
               <div class="hero-actions">
                 <a href="#projects" class="btn btn-ink">
-                  <span>View Selected Builds</span>
+                  <span>View Projects</span>
                   <span aria-hidden="true">&rarr;</span>
                 </a>
                 <a
@@ -217,7 +225,7 @@
               </div>
             </div>
 
-            <!-- Clean Archival Portrait Plate -->
+            <!-- Portrait -->
             <figure class="hero-portrait-frame">
               <div class="portrait-mat">
                 <img
@@ -227,148 +235,113 @@
                 />
               </div>
               <figcaption class="portrait-plate-meta">
-                <span>FIG. 01 &mdash; HOSAM SEMRY</span>
-                <span>MAADI, CAIRO</span>
+                <span>Hosam Semry</span>
+                <span>Software Engineer</span>
               </figcaption>
             </figure>
           </div>
         </div>
       </section>
 
-      <!-- 01 / Technical Stack (Skills & Tooling — Museum Editorial Index) -->
+      <!-- 01 / Technical Stack -->
       <section class="section" id="skills">
         <div class="container">
           <div class="section-head reveal">
             <span class="section-index">01 / Technical Stack</span>
             <div class="section-head-main">
               <h2 class="section-title">Skills &amp; Tooling</h2>
-
-              <div
-                class="filter-strip"
-                role="group"
-                aria-label="Filter skill categories"
-              >
-                <button
-                  type="button"
-                  class="filter-tab active"
-                  data-filter="all"
-                >
-                  All
-                </button>
-                <button type="button" class="filter-tab" data-filter="backend">
-                  Backend
-                </button>
-                <button type="button" class="filter-tab" data-filter="data">
-                  Data
-                </button>
-                <button
-                  type="button"
-                  class="filter-tab"
-                  data-filter="distributed"
-                >
-                  Distributed
-                </button>
-                <button type="button" class="filter-tab" data-filter="frontend">
-                  Frontend
-                </button>
-                <button type="button" class="filter-tab" data-filter="security">
-                  Security
-                </button>
-                <button type="button" class="filter-tab" data-filter="infra">
-                  Infra
-                </button>
-              </div>
+              <p class="section-subtitle">
+                Core languages, frameworks, data stores, and engineering
+                tooling used in production.
+              </p>
             </div>
           </div>
 
           <div class="skills-ledger" id="skillsGrid">
-            <div class="skill-row reveal" data-category="backend">
+            <div class="skill-row reveal">
               <div class="skill-cat">
                 <span class="skill-cat-num">A.</span>
                 <span>Backend &amp; APIs</span>
               </div>
               <div class="skill-serif-list">
-                <span>Python</span><span class="skill-sep">/</span>
-                <span>Django</span><span class="skill-sep">/</span>
-                <span>Django REST Framework</span><span class="skill-sep">/</span>
-                <span>Flask</span><span class="skill-sep">/</span>
-                <span>REST APIs</span><span class="skill-sep">/</span>
-                <span>WebSockets</span>
+                <span class="skill-item">Python</span><span class="skill-sep" aria-hidden="true">/</span>
+                <span class="skill-item">Django</span><span class="skill-sep" aria-hidden="true">/</span>
+                <span class="skill-item">Django REST Framework</span><span class="skill-sep" aria-hidden="true">/</span>
+                <span class="skill-item">Flask</span><span class="skill-sep" aria-hidden="true">/</span>
+                <span class="skill-item">REST APIs</span><span class="skill-sep" aria-hidden="true">/</span>
+                <span class="skill-item">WebSockets</span>
               </div>
             </div>
 
-            <div class="skill-row reveal" data-category="data">
+            <div class="skill-row reveal">
               <div class="skill-cat">
                 <span class="skill-cat-num">B.</span>
-                <span>Databases &amp; Speed</span>
+                <span>Databases &amp; Caching</span>
               </div>
               <div class="skill-serif-list">
-                <span>SQL Server</span><span class="skill-sep">/</span>
-                <span>PostgreSQL</span><span class="skill-sep">/</span>
-                <span>MySQL</span><span class="skill-sep">/</span>
-                <span>Redis</span><span class="skill-sep">/</span>
-                <span>SQLite</span><span class="skill-sep">/</span>
-                <span>Query Tuning</span>
+                <span class="skill-item">SQL Server</span><span class="skill-sep" aria-hidden="true">/</span>
+                <span class="skill-item">PostgreSQL</span><span class="skill-sep" aria-hidden="true">/</span>
+                <span class="skill-item">MySQL</span><span class="skill-sep" aria-hidden="true">/</span>
+                <span class="skill-item">Redis</span><span class="skill-sep" aria-hidden="true">/</span>
+                <span class="skill-item">SQLite</span><span class="skill-sep" aria-hidden="true">/</span>
+                <span class="skill-item">Query Optimization</span>
               </div>
             </div>
 
-            <div class="skill-row reveal" data-category="distributed">
+            <div class="skill-row reveal">
               <div class="skill-cat">
                 <span class="skill-cat-num">C.</span>
-                <span>Distributed &amp; SCADA</span>
+                <span>Distributed &amp; Async</span>
               </div>
               <div class="skill-serif-list">
-                <span>Celery</span><span class="skill-sep">/</span>
-                <span>Distributed Locks</span><span class="skill-sep">/</span>
-                <span>Circuit Breakers</span><span class="skill-sep">/</span>
-                <span>Modbus &amp; DNP3</span><span class="skill-sep">/</span>
-                <span>SSRS</span><span class="skill-sep">/</span>
-                <span>Active/Standby Failover</span>
+                <span class="skill-item">Celery</span><span class="skill-sep" aria-hidden="true">/</span>
+                <span class="skill-item">Distributed Locks</span><span class="skill-sep" aria-hidden="true">/</span>
+                <span class="skill-item">Circuit Breakers</span>
               </div>
             </div>
 
-            <div class="skill-row reveal" data-category="frontend">
+            <div class="skill-row reveal">
               <div class="skill-cat">
                 <span class="skill-cat-num">D.</span>
                 <span>Frontend &amp; Mobile</span>
               </div>
               <div class="skill-serif-list">
-                <span>React</span><span class="skill-sep">/</span>
-                <span>Next.js</span><span class="skill-sep">/</span>
-                <span>TypeScript</span><span class="skill-sep">/</span>
-                <span>Flutter &amp; Dart</span><span class="skill-sep">/</span>
-                <span>Android (Java)</span><span class="skill-sep">/</span>
-                <span>Tailwind</span>
+                <span class="skill-item">React</span><span class="skill-sep" aria-hidden="true">/</span>
+                <span class="skill-item">Next.js</span><span class="skill-sep" aria-hidden="true">/</span>
+                <span class="skill-item">TypeScript</span><span class="skill-sep" aria-hidden="true">/</span>
+                <span class="skill-item">Flutter &amp; Dart</span><span class="skill-sep" aria-hidden="true">/</span>
+                <span class="skill-item">Android (Java)</span><span class="skill-sep" aria-hidden="true">/</span>
+                <span class="skill-item">Tailwind</span>
               </div>
             </div>
 
-            <div class="skill-row reveal" data-category="security">
+            <div class="skill-row reveal">
               <div class="skill-cat">
                 <span class="skill-cat-num">E.</span>
                 <span>Security &amp; Auth</span>
               </div>
               <div class="skill-serif-list">
-                <span>OAuth2</span><span class="skill-sep">/</span>
-                <span>JWT</span><span class="skill-sep">/</span>
-                <span>AES-256-GCM</span><span class="skill-sep">/</span>
-                <span>Fernet</span><span class="skill-sep">/</span>
-                <span>TLS Pinning</span><span class="skill-sep">/</span>
-                <span>OWASP</span>
+                <span class="skill-item">OAuth2</span><span class="skill-sep" aria-hidden="true">/</span>
+                <span class="skill-item">JWT</span><span class="skill-sep" aria-hidden="true">/</span>
+                <span class="skill-item">AES-256-GCM</span><span class="skill-sep" aria-hidden="true">/</span>
+                <span class="skill-item">Fernet</span><span class="skill-sep" aria-hidden="true">/</span>
+                <span class="skill-item">TLS Pinning</span><span class="skill-sep" aria-hidden="true">/</span>
+                <span class="skill-item">OWASP</span>
               </div>
             </div>
 
-            <div class="skill-row reveal" data-category="infra">
+            <div class="skill-row reveal">
               <div class="skill-cat">
                 <span class="skill-cat-num">F.</span>
-                <span>Infrastructure</span>
+                <span>Infrastructure &amp; Practices</span>
               </div>
               <div class="skill-serif-list">
-                <span>Docker</span><span class="skill-sep">/</span>
-                <span>Linux</span><span class="skill-sep">/</span>
-                <span>Git</span><span class="skill-sep">/</span>
-                <span>AWS S3</span><span class="skill-sep">/</span>
-                <span>Design Patterns</span><span class="skill-sep">/</span>
-                <span>System Design</span>
+                <span class="skill-item">Docker</span><span class="skill-sep" aria-hidden="true">/</span>
+                <span class="skill-item">Linux</span><span class="skill-sep" aria-hidden="true">/</span>
+                <span class="skill-item">Git</span><span class="skill-sep" aria-hidden="true">/</span>
+                <span class="skill-item">AWS S3</span><span class="skill-sep" aria-hidden="true">/</span>
+                <span class="skill-item">System Design</span><span class="skill-sep" aria-hidden="true">/</span>
+                <span class="skill-item">Design Patterns</span>
               </div>
             </div>
           </div>
@@ -383,8 +356,8 @@
             <div class="section-head-main">
               <h2 class="section-title">Production Engineering</h2>
               <p class="section-subtitle">
-                Modernizing critical infrastructure, industrial data pipelines,
-                and full-stack web &amp; hardware systems.
+                Modernizing legacy backends, high-throughput data pipelines,
+                and full-stack web &amp; mobile systems.
               </p>
             </div>
           </div>
@@ -394,8 +367,8 @@
             <p class="about-text">
               Software Engineer with hands-on production ownership across
               <strong>backend architecture, database performance tuning,
-              distributed multi-tenant platforms, industrial SCADA-to-ERP
-              failover, mobile POS/RFID bridges, and application security</strong>
+              distributed multi-tenant platforms, mobile POS/RFID hardware
+              bridges, and application security</strong>
               &mdash; backed by a computer engineering foundation in Linux,
               networking, and system design.
             </p>
@@ -412,34 +385,24 @@
                 <h4 class="exp-role">Software Engineer</h4>
                 <ul class="exp-list">
                   <li>
-                    Cut dashboard query latency from
-                    <strong>~3 minutes to under 250ms (~700&times;)</strong> on
-                    a 5M+ record SQL Server database through indexing, query
-                    tuning, and Django ORM refactoring.
+                    Eliminated severe reporting bottlenecks across a
+                    <strong>5M+ record SQL Server</strong> database through
+                    composite indexing, SQL query tuning, and Django ORM
+                    refactoring.
                   </li>
                   <li>
                     Independently re-architected a legacy integration service
                     into a <strong>multi-tenant Django/Celery platform</strong>
-                    for 14 oil distribution companies (~4,000 orders/day),
-                    cutting each cycle from
-                    <strong>10 minutes to 20 seconds</strong> using Redis
-                    distributed locks, per-tenant circuit breakers,
+                    serving 14 oil distribution companies (~4,000 orders/day)
+                    with Redis distributed locks, per-tenant circuit breakers,
                     Fernet-encrypted credentials, and a pluggable
-                    Adapter/Factory provider layer backed by 56 automated tests.
+                    Adapter/Factory provider layer backed by automated unit and
+                    end-to-end tests.
                   </li>
                   <li>
-                    Reduced station-table load time by
-                    <strong>95% (2.88s &rarr; 127ms)</strong> and cut
-                    <strong>4.38 MB</strong> of unused assets per page across
-                    3,800+ stations via server-side pagination, Redis caching,
-                    and KPI dashboard redesigns.
-                  </li>
-                  <li>
-                    Architected a fault-tolerant
-                    <strong>SCADA-to-ERP pipeline</strong> and SSRS reporting
-                    engine (Modbus/DNP3 &rarr; SAP/MII) with Active/Standby
-                    failover, automating daily billing, 5-minute maintenance
-                    triggers, and 10 engineering reports.
+                    Rebuilt a fuel-monitoring web interface serving
+                    <strong>3,800+ stations</strong> with server-side
+                    pagination, Redis caching, and lean frontend asset delivery.
                   </li>
                   <li>
                     Built an offline-resilient
@@ -452,7 +415,7 @@
 
                 <p class="inline-stack">
                   Python &middot; Django / DRF &middot; Celery &middot; Redis
-                  &middot; SQL Server &middot; Java / Android &middot; SSRS
+                  &middot; SQL Server &middot; Java / Android
                 </p>
               </div>
             </article>
@@ -508,11 +471,11 @@
         </div>
       </section>
 
-      <!-- 03 / Selected Builds (Architectural Plates) -->
+      <!-- 03 / Selected Projects -->
       <section class="section" id="projects">
         <div class="container">
           <div class="section-head reveal">
-            <span class="section-index">03 / Selected Builds</span>
+            <span class="section-index">03 / Selected Projects</span>
             <div class="section-head-main">
               <h2 class="section-title">Featured Projects</h2>
               <p class="section-subtitle">
@@ -525,7 +488,7 @@
           <div class="plates-list">
             <article class="plate-row reveal">
               <div>
-                <p class="plate-meta-num">Plate I</p>
+                <p class="plate-meta-num">01</p>
                 <p class="plate-meta-type">Full-Stack &middot; Docker</p>
               </div>
               <div>
@@ -567,7 +530,7 @@
 
             <article class="plate-row reveal">
               <div>
-                <p class="plate-meta-num">Plate II</p>
+                <p class="plate-meta-num">02</p>
                 <p class="plate-meta-type">ITI Graduation Project</p>
               </div>
               <div>
@@ -610,7 +573,7 @@
 
             <article class="plate-row reveal">
               <div>
-                <p class="plate-meta-num">Plate III</p>
+                <p class="plate-meta-num">03</p>
                 <p class="plate-meta-type">Mobile &middot; Encrypted</p>
               </div>
               <div>
@@ -632,6 +595,15 @@
               </div>
               <div class="plate-links">
                 <a
+                  href="https://github.com/hosamsemry/Paydial/releases/download/v2.3.0/paydial.apk"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="plate-link plate-link-primary"
+                >
+                  <span>Download APK</span>
+                  <span aria-hidden="true">&darr;</span>
+                </a>
+                <a
                   href="https://github.com/hosamsemry/Paydial"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -645,7 +617,7 @@
 
             <article class="plate-row reveal">
               <div>
-                <p class="plate-meta-num">Plate IV</p>
+                <p class="plate-meta-num">04</p>
                 <p class="plate-meta-type">Real-Time &middot; WebSockets</p>
               </div>
               <div>
@@ -671,17 +643,26 @@
                   <span>Live Site</span>
                   <span aria-hidden="true">&nearr;</span>
                 </a>
+                <a
+                  href="https://github.com/hosamsemry/Ask.hs"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="plate-link"
+                >
+                  <span>View Code</span>
+                  <span aria-hidden="true">&nearr;</span>
+                </a>
               </div>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- 04 / Production Proof (Interactive Before / After Drafting Plate) -->
+      <!-- 04 / Production Impact (Before / After Benchmarks) -->
       <section class="section" id="impact">
         <div class="container">
           <div class="section-head reveal">
-            <span class="section-index">04 / Production Proof</span>
+            <span class="section-index">04 / Production Impact</span>
             <div class="section-head-main">
               <h2 class="section-title">Measured Benchmarks</h2>
 
@@ -721,23 +702,23 @@
               <div>
                 <h3 class="proof-title">5M+ Row SQL Server Dashboard</h3>
                 <p class="proof-sub">
-                  Indexing, query tuning &amp; Django ORM refactoring
+                  Composite indexing, query tuning &amp; Django ORM refactoring
                 </p>
               </div>
               <div>
                 <div class="proof-bar-track">
                   <div
                     class="proof-bar-fill"
-                    style="--fill-leg: 98%; --fill-opt: 6%"
+                    style="--fill-leg: 100%; --fill-opt: 0.14%"
                   ></div>
                 </div>
                 <div class="proof-bar-labels">
                   <span>Query response time</span>
                   <span
                     class="bench-state-label"
-                    data-leg="Legacy bottleneck"
-                    data-opt="Sub-second production"
-                    >Sub-second production</span
+                    data-leg="Full scans &amp; N+1 queries"
+                    data-opt="Indexed SQL &amp; lean ORM"
+                    >Indexed SQL &amp; lean ORM</span
                   >
                 </div>
               </div>
@@ -747,9 +728,9 @@
                 </div>
                 <span
                   class="proof-delta"
-                  data-leg="180,000ms timeout risk"
-                  data-opt="~700× faster"
-                  >~700&times; faster</span
+                  data-leg="180,000ms baseline"
+                  data-opt="~700× faster (0.14% of legacy)"
+                  >~700&times; faster (0.14% of legacy)</span
                 >
               </div>
             </div>
@@ -758,14 +739,15 @@
               <div>
                 <h3 class="proof-title">14-Tenant Oil Integration Platform</h3>
                 <p class="proof-sub">
-                  Django/Celery, Redis locks &amp; per-tenant circuit breakers
+                  Celery concurrency, Redis locks &amp; per-tenant circuit
+                  breakers
                 </p>
               </div>
               <div>
                 <div class="proof-bar-track">
                   <div
                     class="proof-bar-fill"
-                    style="--fill-leg: 94%; --fill-opt: 10%"
+                    style="--fill-leg: 100%; --fill-opt: 3.33%"
                   ></div>
                 </div>
                 <div class="proof-bar-labels">
@@ -773,8 +755,8 @@
                   <span
                     class="bench-state-label"
                     data-leg="Serial blocking jobs"
-                    data-opt="56 automated tests"
-                    >56 automated tests</span
+                    data-opt="Parallel isolated tenant sync"
+                    >Parallel isolated tenant sync</span
                   >
                 </div>
               </div>
@@ -784,9 +766,9 @@
                 </div>
                 <span
                   class="proof-delta"
-                  data-leg="Single-tenant cascade"
-                  data-opt="30× faster cycles"
-                  >30&times; faster cycles</span
+                  data-leg="Single-tenant cascade risk"
+                  data-opt="30× faster (3.3% of legacy)"
+                  >30&times; faster (3.3% of legacy)</span
                 >
               </div>
             </div>
@@ -795,23 +777,23 @@
               <div>
                 <h3 class="proof-title">3,800+ Stations KPI Dashboard</h3>
                 <p class="proof-sub">
-                  Server-side pagination, Redis caching &amp; payload trim
+                  Server-side pagination, Redis caching &amp; asset cleanup
                 </p>
               </div>
               <div>
                 <div class="proof-bar-track">
                   <div
                     class="proof-bar-fill"
-                    style="--fill-leg: 92%; --fill-opt: 8%"
+                    style="--fill-leg: 100%; --fill-opt: 4.41%"
                   ></div>
                 </div>
                 <div class="proof-bar-labels">
                   <span>Table load &amp; page weight</span>
                   <span
                     class="bench-state-label"
-                    data-leg="+4.38 MB unused bloat"
-                    data-opt="-4.38 MB trimmed/page"
-                    >-4.38 MB trimmed/page</span
+                    data-leg="+4.38 MB unused assets"
+                    data-opt="-4.38 MB trimmed per page"
+                    >-4.38 MB trimmed per page</span
                   >
                 </div>
               </div>
@@ -822,8 +804,8 @@
                 <span
                   class="proof-delta"
                   data-leg="Heavy client render"
-                  data-opt="95% load reduction"
-                  >95% load reduction</span
+                  data-opt="95% faster (4.4% of legacy)"
+                  >95% faster (4.4% of legacy)</span
                 >
               </div>
             </div>
@@ -837,48 +819,18 @@
           <div class="section-head reveal">
             <span class="section-index">05 / Services</span>
             <div class="section-head-main">
-              <h2 class="section-title">Freelance &amp; Consulting</h2>
+              <h2 class="section-title">Consulting &amp; Freelance</h2>
               <p class="section-subtitle">
-                Available for custom websites, full-stack systems, SQL
-                performance audits, and Flutter mobile apps.
+                Alongside full-time engineering roles, available for selective
+                backend systems, SQL performance audits, mobile apps, and custom
+                websites.
               </p>
             </div>
           </div>
 
           <div class="services-spec">
             <div class="service-cell reveal">
-              <span class="service-num">SPEC 01</span>
-              <h3 class="service-title">Websites &amp; Portfolios</h3>
-              <p class="service-desc">
-                Fast, distinctive personal portfolios, landing pages, and
-                bilingual (Arabic/English) showcase websites tailored to your
-                brand.
-              </p>
-              <p class="inline-stack">
-                Portfolios &middot; Landing Pages &middot; Bilingual AR/EN
-                &middot; Responsive UI
-              </p>
-              <div class="service-links">
-                <a
-                  href="#contact"
-                  class="service-link service-inquire"
-                  data-service="Website / Portfolio"
-                >
-                  <span>Inquire via Form &rarr;</span>
-                </a>
-                <a
-                  href="https://wa.me/201092155992?text=Hi%20Hosam%2C%20I%27m%20interested%20in%20building%20a%20Website%20%2F%20Portfolio."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="service-link"
-                >
-                  <span>WhatsApp &nearr;</span>
-                </a>
-              </div>
-            </div>
-
-            <div class="service-cell reveal">
-              <span class="service-num">SPEC 02</span>
+              <span class="service-num">01</span>
               <h3 class="service-title">Full-Stack Web Apps &amp; APIs</h3>
               <p class="service-desc">
                 End-to-end web applications, admin dashboards, REST APIs,
@@ -895,52 +847,36 @@
                   class="service-link service-inquire"
                   data-service="Full-Stack Web App / API"
                 >
-                  <span>Inquire via Form &rarr;</span>
-                </a>
-                <a
-                  href="https://wa.me/201092155992?text=Hi%20Hosam%2C%20I%27m%20interested%20in%20a%20Full-Stack%20Web%20App%20%2F%20API%20project."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="service-link"
-                >
-                  <span>WhatsApp &nearr;</span>
+                  <span>Inquire &rarr;</span>
                 </a>
               </div>
             </div>
 
             <div class="service-cell reveal">
-              <span class="service-num">SPEC 03</span>
-              <h3 class="service-title">Bug Fixing &amp; Performance</h3>
+              <span class="service-num">02</span>
+              <h3 class="service-title">Performance &amp; Legacy Audits</h3>
               <p class="service-desc">
                 Debugging production issues, speeding up slow SQL and Django
                 queries, implementing Redis caching and pagination, and cleaning
                 up legacy codebases.
               </p>
               <p class="inline-stack">
-                Bug Fixes &middot; SQL Optimization &middot; Redis Caching
-                &middot; Refactoring
+                SQL Optimization &middot; Redis Caching &middot; Refactoring
+                &middot; Bug Fixes
               </p>
               <div class="service-links">
                 <a
                   href="#contact"
                   class="service-link service-inquire"
-                  data-service="Bug Fixing & Optimization"
+                  data-service="Performance & Legacy Audits"
                 >
-                  <span>Inquire via Form &rarr;</span>
-                </a>
-                <a
-                  href="https://wa.me/201092155992?text=Hi%20Hosam%2C%20I%20need%20help%20with%20Bug%20Fixing%20%2F%20Performance%20Optimization."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="service-link"
-                >
-                  <span>WhatsApp &nearr;</span>
+                  <span>Inquire &rarr;</span>
                 </a>
               </div>
             </div>
 
             <div class="service-cell reveal">
-              <span class="service-num">SPEC 04</span>
+              <span class="service-num">03</span>
               <h3 class="service-title">Mobile Applications</h3>
               <p class="service-desc">
                 Cross-platform Flutter apps with offline-first encrypted
@@ -957,15 +893,30 @@
                   class="service-link service-inquire"
                   data-service="Mobile App"
                 >
-                  <span>Inquire via Form &rarr;</span>
+                  <span>Inquire &rarr;</span>
                 </a>
+              </div>
+            </div>
+
+            <div class="service-cell reveal">
+              <span class="service-num">04</span>
+              <h3 class="service-title">Websites &amp; Portfolios</h3>
+              <p class="service-desc">
+                Fast, responsive personal portfolios, landing pages, and
+                bilingual (Arabic/English) showcase websites tailored to your
+                brand.
+              </p>
+              <p class="inline-stack">
+                Portfolios &middot; Landing Pages &middot; Bilingual AR/EN
+                &middot; Responsive UI
+              </p>
+              <div class="service-links">
                 <a
-                  href="https://wa.me/201092155992?text=Hi%20Hosam%2C%20I%27m%20interested%20in%20building%20a%20Mobile%20App."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="service-link"
+                  href="#contact"
+                  class="service-link service-inquire"
+                  data-service="Website / Portfolio"
                 >
-                  <span>WhatsApp &nearr;</span>
+                  <span>Inquire &rarr;</span>
                 </a>
               </div>
             </div>
@@ -973,11 +924,11 @@
         </div>
       </section>
 
-      <!-- 06 / Contact — Studio Dispatch -->
+      <!-- 06 / Contact -->
       <section class="section" id="contact">
         <div class="container">
           <div class="section-head reveal">
-            <span class="section-index">06 / Dispatch</span>
+            <span class="section-index">06 / Contact</span>
             <div class="section-head-main">
               <h2 class="section-title">Let&rsquo;s Build Together</h2>
             </div>
@@ -986,25 +937,15 @@
           <div class="dispatch-grid reveal">
             <div>
               <p class="dispatch-lead">
-                Based in Maadi, Egypt. Open to full-time backend/full-stack
-                engineering roles, freelance builds, custom websites, and
-                performance optimization.
+                Based in Maadi, Egypt. Open to full-time backend and full-stack
+                engineering roles, as well as selective consulting and
+                performance optimization projects.
               </p>
 
               <div class="dispatch-channels">
                 <a
-                  id="whatsappCta"
-                  href="https://wa.me/201092155992?text=Hi%20Hosam%2C%20I%27d%20like%20to%20discuss%20a%20project%20with%20you."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="channel-row"
-                >
-                  <span class="channel-label">WhatsApp</span>
-                  <span class="channel-val">+20 109 215 5992 &nearr;</span>
-                </a>
-                <a
                   id="emailCta"
-                  href="mailto:semryhosam@gmail.com?subject=Project%20Inquiry"
+                  href="mailto:semryhosam@gmail.com?subject=Engineering%20Inquiry"
                   class="channel-row"
                 >
                   <span class="channel-label">Email</span>
@@ -1027,6 +968,16 @@
                 >
                   <span class="channel-label">GitHub</span>
                   <span class="channel-val">@hosamsemry &nearr;</span>
+                </a>
+                <a
+                  id="whatsappCta"
+                  href="https://wa.me/201092155992?text=Hi%20Hosam%2C%20I%27d%20like%20to%20connect%20with%20you."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="channel-row"
+                >
+                  <span class="channel-label">WhatsApp</span>
+                  <span class="channel-val">+20 109 215 5992 &nearr;</span>
                 </a>
               </div>
             </div>
@@ -1065,38 +1016,38 @@
               </div>
 
               <div class="field">
-                <label for="contactService">Scope of Work</label>
+                <label for="contactService">Inquiry Type</label>
                 <select id="contactService" name="service" class="field-input">
-                  <option value="Website / Portfolio">
-                    Website / Portfolio
+                  <option value="Full-Time Opportunity">
+                    Full-Time Opportunity
                   </option>
                   <option value="Full-Stack Web App / API">
                     Full-Stack Web App / API
                   </option>
-                  <option value="Bug Fixing & Optimization">
-                    Bug Fixing &amp; Performance
+                  <option value="Performance & Legacy Audits">
+                    Performance &amp; Legacy Audits
                   </option>
                   <option value="Mobile App">Mobile Application</option>
-                  <option value="Full-Time Opportunity">
-                    Full-Time Opportunity
+                  <option value="Website / Portfolio">
+                    Website / Portfolio
                   </option>
                   <option value="Other">Other</option>
                 </select>
               </div>
 
               <div class="field">
-                <label for="contactMessage">Project Brief</label>
+                <label for="contactMessage">Message</label>
                 <textarea
                   id="contactMessage"
                   name="message"
                   class="field-input"
-                  placeholder="Tell me about your project, timeline, or bottleneck..."
+                  placeholder="Tell me about the role, project, timeline, or bottleneck..."
                   required
                 ></textarea>
               </div>
 
               <button type="submit" id="contactSubmit" class="btn btn-ink">
-                <span>Transmit Dispatch</span>
+                <span>Send Message</span>
                 <span aria-hidden="true">&rarr;</span>
               </button>
               <div id="formStatus" class="form-status" role="status"></div>
@@ -1111,8 +1062,8 @@
       <div class="container">
         <div class="footer-inner">
           <span
-            >&copy; <span id="year"></span> Hosam Semry &middot; Archival Folio
-            &middot; Maadi, Cairo.</span
+            >&copy; <span id="year"></span> Hosam Semry &middot; Maadi,
+            Cairo.</span
           >
           <div class="footer-links">
             <a

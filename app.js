@@ -5,7 +5,7 @@
     "(prefers-reduced-motion: reduce)",
   ).matches;
 
-  /* ─── 1. Footer Year & Top Scroll Progress Hairline ─── */
+  /* ─── 1. Footer Year & Scroll Progress Bar ─── */
   const yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
@@ -14,8 +14,8 @@
     if (!scrollMeter) return;
     const max =
       document.documentElement.scrollHeight - window.innerHeight || 1;
-    const pct = Math.max(0, Math.min(100, (window.scrollY / max) * 100));
-    scrollMeter.style.width = `${pct.toFixed(2)}%`;
+    const ratio = Math.max(0, Math.min(1, window.scrollY / max));
+    scrollMeter.style.transform = `scaleX(${ratio.toFixed(4)})`;
   };
 
   /* ─── 2. Paper ↔ Dark Mode Toggle ─── */
@@ -45,7 +45,7 @@
     }
   });
 
-  /* ─── 3. High-Contrast Mobile Navigation Drawer ─── */
+  /* ─── 3. Mobile Navigation Drawer ─── */
   const navLinks = document.getElementById("navLinks");
   const mobileMenuBtn = document.getElementById("mobileMenuBtn");
   const menuBtnLabel = mobileMenuBtn?.querySelector(".menu-btn-label");
@@ -88,7 +88,7 @@
     });
   }
 
-  /* ─── 4. Active Section Nav Highlight ─── */
+  /* ─── 4. Active Section Nav Highlight (rAF-throttled) ─── */
   const navAnchors = [...document.querySelectorAll('#navLinks a[href^="#"]')];
   const navSections = navAnchors
     .map((a) => ({
@@ -106,15 +106,26 @@
     if (atBottom) {
       active = navSections[navSections.length - 1]?.link || null;
     } else {
-      const threshold = window.scrollY + 140;
       for (const { link, section } of navSections) {
-        if (section.offsetTop <= threshold) active = link;
+        if (section.getBoundingClientRect().top <= 140) active = link;
       }
     }
     navAnchors.forEach((a) => a.classList.toggle("active", a === active));
   };
 
-  window.addEventListener("scroll", syncActiveNav, { passive: true });
+  let scrollTicking = false;
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (scrollTicking) return;
+      scrollTicking = true;
+      window.requestAnimationFrame(() => {
+        syncActiveNav();
+        scrollTicking = false;
+      });
+    },
+    { passive: true },
+  );
   syncActiveNav();
 
   /* ─── 5. Scroll Reveal ─── */
@@ -136,23 +147,7 @@
     revealEls.forEach((el) => el.classList.add("is-visible"));
   }
 
-  /* ─── 6. Skills Filter ─── */
-  const filterTabs = document.querySelectorAll(".filter-tab");
-  const skillRows = document.querySelectorAll(".skill-row");
-
-  filterTabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const selected = tab.dataset.filter;
-      filterTabs.forEach((t) => t.classList.toggle("active", t === tab));
-      skillRows.forEach((row) => {
-        const match = selected === "all" || row.dataset.category === selected;
-        row.classList.toggle("is-dimmed", !match);
-        row.classList.toggle("is-highlighted", selected !== "all" && match);
-      });
-    });
-  });
-
-  /* ─── 9. Production Proof: Interactive Before / After Switch ─── */
+  /* ─── 6. Production Impact: Before / After Switch ─── */
   const benchmarkList = document.getElementById("benchmarkList");
   const benchButtons = document.querySelectorAll(".bench-btn");
 
@@ -179,7 +174,7 @@
     btn.addEventListener("click", () => setBenchmarkMode(btn.dataset.mode));
   });
 
-  /* ─── 10. Services Inquiry Pre-Fill & Contact Form (Web3Forms) ─── */
+  /* ─── 7. Services Inquiry Pre-Fill & Contact Form (Web3Forms) ─── */
   const WEB3FORMS_KEY = "07a1fe73-1e33-49b1-b27e-55366876f37a";
   const contactForm = document.getElementById("contactForm");
   const contactService = document.getElementById("contactService");
@@ -206,7 +201,7 @@
         contactService.value = service;
         syncContactLinks(service);
       }
-      setTimeout(() => contactName?.focus(), 420);
+      setTimeout(() => contactName?.focus({ preventScroll: true }), 420);
     });
   });
 
@@ -219,19 +214,9 @@
     const data = Object.fromEntries(new FormData(contactForm));
     if (data.botcheck) return;
 
-    if (!WEB3FORMS_KEY) {
-      const subject = `${data.service} Inquiry — ${data.name}`;
-      const body = `Name: ${data.name}\nEmail: ${data.email}\nService: ${data.service}\n\n${data.message}`;
-      window.location.href = `mailto:semryhosam@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      formStatus.className = "form-status success";
-      formStatus.textContent =
-        "Opening your email app with your message pre-filled.";
-      return;
-    }
-
     contactSubmit.disabled = true;
     formStatus.className = "form-status";
-    formStatus.textContent = "Transmitting dispatch...";
+    formStatus.textContent = "Sending message...";
 
     try {
       const res = await fetch("https://api.web3forms.com/submit", {
@@ -254,15 +239,16 @@
       const result = await res.json();
       if (res.ok && result.success) {
         formStatus.className = "form-status success";
-        formStatus.textContent = "Dispatch sent! I'll get back to you soon.";
+        formStatus.textContent = "Message sent! I'll get back to you soon.";
         contactForm.reset();
+        if (contactService) syncContactLinks(contactService.value);
       } else {
         throw new Error(result.message || "Failed to send");
       }
     } catch {
       formStatus.className = "form-status error";
       formStatus.textContent =
-        "Couldn't send right now — please reach out via WhatsApp or Email.";
+        "Couldn't send right now — please reach out via Email or WhatsApp.";
     } finally {
       contactSubmit.disabled = false;
     }

@@ -1,10 +1,9 @@
 /* ═══════════════════════════════════════════════════════════
-   HOSAM SEMRY — ARCHIVAL EDITORIAL MONOGRAPH (PAPER / DARK)
-   Zero cards. Pure typography, warm cotton paper & dark inkstone.
+   HOSAM SEMRY — PORTFOLIO (PAPER / DARK)
    ═══════════════════════════════════════════════════════════ */
 
 :root {
-  /* Paper Mode (Default — Sunlit Archival Cotton Paper) */
+  /* Paper Mode (Default) */
   --paper: #f4efe6;
   --paper-deep: #ebe4d6;
   --paper-tint: rgba(244, 239, 230, 0.88);
@@ -15,12 +14,9 @@
   --rule: rgba(22, 20, 18, 0.14);
   --rule-strong: rgba(22, 20, 18, 0.32);
 
-  /* Editorial Accents */
+  /* Accents */
   --vermilion: #d1341f;
-  --vermilion-soft: rgba(209, 52, 31, 0.11);
   --cobalt: #113b8c;
-  --cobalt-deep: #0b2762;
-  --cobalt-soft: rgba(17, 59, 140, 0.1);
   --emerald: #137a52;
 
   /* Typography */
@@ -32,7 +28,7 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Warm Editorial Dark Mode (Archival Inkstone & Ivory) */
+/* Warm Dark Mode */
 [data-mode="dark"] {
   --paper: #121110;
   --paper-deep: #1a1816;
@@ -45,9 +41,7 @@
   --rule-strong: rgba(242, 236, 225, 0.28);
 
   --vermilion: #e8553f;
-  --vermilion-soft: rgba(232, 85, 63, 0.14);
   --cobalt: #d9b675;
-  --cobalt-soft: rgba(217, 182, 117, 0.14);
   --emerald: #4ade80;
 }
 
@@ -73,17 +67,6 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: background-color 0.45s var(--ease), color 0.35s var(--ease);
-}
-
-/* Fine archival paper fiber grain (subtle, tactile depth) */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 999;
-  opacity: 0.04;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 
 a {
@@ -117,16 +100,18 @@ textarea {
   padding: 0 2rem;
 }
 
-/* ─── Top Scroll Progress Hairline ─── */
+/* ─── Top Scroll Progress Bar ─── */
 .scroll-meter {
   position: fixed;
   top: 0;
   left: 0;
   height: 2.5px;
-  width: 0%;
+  width: 100%;
   background: var(--vermilion);
   z-index: 200;
-  transition: width 0.08s linear;
+  transform: scaleX(0);
+  transform-origin: left;
+  will-change: transform;
 }
 
 /* ─── Header / Architectural Sheet Masthead ─── */
@@ -322,7 +307,7 @@ textarea {
   display: block;
 }
 
-/* ─── Hero: Editorial Sheet + Live X-Ray Blueprint Lens ─── */
+/* ─── Hero ─── */
 #top,
 .section {
   scroll-margin-top: 84px;
@@ -466,7 +451,7 @@ textarea {
   border-bottom-color: var(--vermilion);
 }
 
-/* ─── Right Column: Clean Archival Portrait Plate ─── */
+/* ─── Right Column: Portrait ─── */
 .hero-portrait-frame {
   position: relative;
   width: 100%;
@@ -476,7 +461,7 @@ textarea {
 
 .portrait-mat {
   position: relative;
-  padding: 0.85rem;
+  padding: 0.75rem;
   border: 1px solid var(--rule-strong);
   background: var(--paper-deep);
   transition: border-color 0.3s ease, transform 0.35s var(--ease);
@@ -487,34 +472,12 @@ textarea {
   transform: translateY(-3px);
 }
 
-.portrait-mat::before,
-.portrait-mat::after {
-  content: "+";
-  position: absolute;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  line-height: 1;
-  color: var(--ink-muted);
-  pointer-events: none;
-}
-
-.portrait-mat::before {
-  top: 0.25rem;
-  left: 0.32rem;
-}
-
-.portrait-mat::after {
-  bottom: 0.25rem;
-  right: 0.32rem;
-}
-
 .portrait-img {
   width: 100%;
   aspect-ratio: 4 / 4.55;
   object-fit: cover;
   object-position: center 20%;
   display: block;
-  filter: contrast(1.03);
 }
 
 .portrait-plate-meta {
@@ -530,7 +493,7 @@ textarea {
   color: var(--ink-muted);
 }
 
-/* ─── Sections (Zero Cards — Pure Editorial Monograph) ─── */
+/* ─── Sections ─── */
 .section {
   padding: 4.75rem 0;
   border-top: 1px solid var(--rule-strong);
@@ -577,38 +540,7 @@ textarea {
   max-width: 420px;
 }
 
-/* ─── 01 / Skills & Tooling (Museum-Grade Editorial Index — ZERO Pill Clouds!) ─── */
-.filter-strip {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-}
-
-.filter-tab {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  padding: 0.42rem 0.75rem;
-  border: 1px solid var(--rule);
-  background: transparent;
-  color: var(--ink-muted);
-  cursor: pointer;
-  transition: all 0.18s ease;
-}
-
-.filter-tab:hover {
-  border-color: var(--ink);
-  color: var(--ink);
-}
-
-.filter-tab.active {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--paper);
-}
-
+/* ─── 01 / Skills & Tooling ─── */
 .skills-ledger {
   border-top: 1px solid var(--rule);
 }
@@ -620,19 +552,6 @@ textarea {
   align-items: baseline;
   padding: 1.45rem 0;
   border-bottom: 1px solid var(--rule);
-  transition: opacity 0.25s ease, background-color 0.25s ease;
-}
-
-.skill-row.is-dimmed {
-  opacity: 0.22;
-}
-
-.skill-row.is-highlighted {
-  background: var(--vermilion-soft);
-  padding-left: 0.75rem;
-  padding-right: 0.75rem;
-  margin-left: -0.75rem;
-  margin-right: -0.75rem;
 }
 
 .skill-cat {
@@ -660,21 +579,17 @@ textarea {
   color: var(--ink);
 }
 
-.skill-serif-list span {
+.skill-item {
   display: inline-block;
-  transition: color 0.16s ease;
-}
-
-.skill-serif-list span:hover {
-  color: var(--vermilion);
 }
 
 .skill-sep {
+  display: inline-block;
   color: var(--ink-faint);
   margin: 0 0.22rem;
 }
 
-/* ─── 02 / Experience & Education + Interactive 14-Tenant Circuit Breaker Bus ─── */
+/* ─── 02 / Experience & Education ─── */
 .about-statement {
   display: grid;
   grid-template-columns: 240px minmax(0, 1fr);
@@ -829,7 +744,7 @@ textarea {
   line-height: 1.3;
 }
 
-/* ─── 03 / Selected Builds (Architectural Plates — Zero Boxes) ─── */
+/* ─── 03 / Selected Projects ─── */
 .plates-list {
   border-top: 1px solid var(--rule-strong);
 }
@@ -908,7 +823,19 @@ textarea {
   transform: translateX(-3px);
 }
 
-/* ─── 04 / Production Proof (Interactive Before / After Drafting Plate) ─── */
+.plate-link-primary {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.plate-link-primary:hover {
+  background: var(--vermilion);
+  border-color: var(--vermilion);
+  color: #ffffff;
+}
+
+/* ─── 04 / Production Impact ─── */
 .bench-switch {
   display: inline-flex;
   border: 1.5px solid var(--ink);
@@ -954,7 +881,7 @@ textarea {
 
 .proof-row {
   display: grid;
-  grid-template-columns: 240px minmax(0, 1fr) 190px;
+  grid-template-columns: 240px minmax(0, 1fr) 220px;
   gap: 2.5rem;
   align-items: center;
   padding: 2rem 0;
@@ -986,6 +913,7 @@ textarea {
 
 .proof-bar-fill {
   height: 100%;
+  min-width: 4px;
   width: var(--fill-opt);
   background: var(--cobalt);
   transition: width 0.7s var(--ease), background-color 0.3s ease;
@@ -1100,7 +1028,7 @@ textarea {
   color: var(--vermilion);
 }
 
-/* ─── 06 / Contact — Studio Dispatch Specification Sheet ─── */
+/* ─── 06 / Contact ─── */
 .dispatch-grid {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
